@@ -1,0 +1,1 @@
+{ "type": "module", "private": true, "name": "hub-justicia", "scripts": { "start": "node front/servidor.mjs", "probar": "node pruebas/integracion.mjs", "evaluar": "node pruebas/evaluar.mjs --min 0.85" } }
