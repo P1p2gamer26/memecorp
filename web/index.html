@@ -1,24 +1,28 @@
-<!DOCTYPE html>
-<html lang="es">
+<!doctype html>
+<html lang="es-CO">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>¿A qué puerta toco? · Prototipo</title>
-  <meta name="robots" content="noindex">
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.5; color: #1a1a1a; }
-    h1 { font-size: 1.6rem; }
-    .aviso { background: #fff4d6; border-left: 4px solid #d99a00; padding: .75rem 1rem; }
-    footer { margin-top: 3rem; font-size: .9rem; color: #555; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hub Justicia (prototipo)</title>
+<meta name="description" content="Prototipo de hackathon. Cuenta tu problema y te decimos a qué autoridad ir.">
+<!-- Al conectar el back, agrega su dirección en connect-src. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' http://localhost:* https://*.hf.space https://*.endpoints.huggingface.cloud https://www.datos.gov.co https://mapas.gobiernobogota.gov.co; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0943B5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230943B5'/%3E%3Cpath d='M10 27V6h12v21z' fill='%23FFC800'/%3E%3Ccircle cx='19' cy='17' r='1.5' fill='%23021046'/%3E%3C/svg%3E">
+<link rel="preload" href="fuentes/nunito-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-  <main>
-    <h1>¿A qué puerta toco?</h1>
-    <p>Prototipo del reto A2 del GovTech Hackathon 2026. Estamos construyendo la herramienta que te dice a qué autoridad ir, por qué norma y qué llevar.</p>
-    <p class="aviso"><strong>No es un sitio oficial del Estado.</strong> No da asesoría jurídica ni calcula términos. Los casos que se muestran son de prueba.</p>
-    <p>Página en construcción. Muy pronto podrás contar tu problema aquí.</p>
-  </main>
-  <footer>Versión de prueba publicada desde la rama <code>main</code>.</footer>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<p class="aviso-prototipo">Prototipo de hackathon hecho por MemeCorp. No es un sitio oficial del Estado.</p>
+<header class="cabecera" id="cabecera"></header>
+<main id="contenido" tabindex="-1"></main>
+<footer class="pie" id="pie"></footer>
+<div class="sr" role="status" aria-live="polite" id="anuncios"></div>
+<noscript><p class="aviso-prototipo">Esta página necesita JavaScript. Si tienes una emergencia, llama al 123.</p></noscript>
+<script src="config.js"></script>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>

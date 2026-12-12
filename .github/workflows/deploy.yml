@@ -20,7 +20,7 @@ jobs:
       - name: Comprobar index.html, idioma y título
         run: |
           test -f web/index.html
-          grep -q '<html lang="es">' web/index.html
+          grep -q '<html lang="es' web/index.html
           grep -q '<title>' web/index.html
 
   desplegar:
@@ -34,4 +34,4 @@ jobs:
       - name: Comprobar que responde en localhost
         run: |
           sleep 2
-          curl -fsS http://127.0.0.1:8080/ | grep -q 'lang="es"'
+          curl -fsS http://127.0.0.1:8080/ | grep -q 'lang="es'
