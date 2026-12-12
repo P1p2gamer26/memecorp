@@ -25,12 +25,30 @@ Persona → [Agente 1: Orientador] → [Filtro Jev (TypeSafe)] → Respuesta
 - **Filtro Jev (TypeSafe):** decide sí o no con un porcentaje de confianza. Es la compuerta: si la confianza es baja o el caso no encaja en las rutas, no responde y remite a una persona. Umbral inicial 70 %, ajustable.
 - **Agente 2, Datos abiertos:** consulta fuentes públicas de Bogotá y Colombia (datos.gov.co, Croma) para dar contexto útil: dónde queda la comisaría o la inspección por localidad, y qué documentos piden. Cada dato lleva su fuente.
 
-## Decisión pendiente: modelo del Agente 1
+## Decisión: modelo del Agente 1 con Hugging Face
 
-- **Claude API** (opción recomendada para hoy): los créditos de Claude Community ya están disponibles y es lo que usan las plantillas de los sponsors.
-- **Hugging Face** (modelo abierto): cumple mejor si el jurado valora "IA abierta", pero requiere token, probar latencia y elegir un modelo en español. Lo dejaría como reemplazo si sobra tiempo.
+Decidido por el equipo: **Hugging Face** en lugar de Claude, para no gastar tokens y porque el jurado puede valorar un modelo abierto.
 
-Recomendación: arrancar con Claude API y dejar el modelo detrás de una interfaz para cambiarlo por uno de Hugging Face sin reescribir el sistema.
+**Alerta antes de comprometerse:** el plan gratuito de Hugging Face Inference tiene un crédito muy pequeño (menos de $0,10 al mes según su documentación oficial). Al agotarse, cada llamada se cobra o se bloquea. Para una demo con cientos de consultas eso no alcanza.
+
+Por eso, antes de construir sobre Hugging Face hay que hacer una prueba de costo y latencia:
+
+1. Probar un modelo abierto en español con 20 casos y medir costo y tiempo por respuesta.
+2. Si no alcanza el crédito gratuito, elegir una de estas salidas:
+   - Cuenta PRO de Hugging Face (pago fijo mensual; hay que aprobarlo como gasto del equipo).
+   - Modelo pequeño que corra en un Space gratuito o en CPU propia.
+   - Respaldo con Claude API, usando los créditos de Claude Community, solo para el demo.
+3. Dejar el modelo detrás de una interfaz para cambiarlo sin reescribir el sistema.
+
+## Fase actual: investigación (sin producto)
+
+Por ahora no se construye producto. Se trabaja en:
+
+- Confirmar costo y límites de Hugging Face con la prueba de la sección anterior.
+- Elegir dos o tres modelos abiertos en español para comparar.
+- Cerrar la tabla de rutas (deuda, convivencia y plazos de arriendo sin verificar).
+- Armar el set de 50 casos sintéticos con la autoridad correcta.
+- Confirmar si el jurado valora un modelo abierto (preguntar en el grupo general o a la organización).
 
 ## Riesgos y cómo se mitigan
 
