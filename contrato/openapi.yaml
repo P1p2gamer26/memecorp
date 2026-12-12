@@ -1,0 +1,249 @@
+openapi: 3.0.3
+info:
+  title: Hub Justicia
+  version: 0.1.0
+  description: |
+    Contrato entre el front (`front/js/servicio.js`) y el back del agente.
+    Es REST con JSON para poder publicarse detrás de un Servidor de Seguridad X-Road sin reescribirlo.
+
+    Estado: el front ya consume `/v1/orientar` y `/v1/tablero`. `/v1/objeciones` y `/v1/salud` están definidos, pero el front no los usa todavía.
+
+    En X-Road, quien consume llama a su propio Servidor de Seguridad:
+    `POST https://{servidor}/r1/{instancia}/GOV/{codigoEntidad}/{subsistema}/orientar/v1/orientar`
+    con el encabezado `X-Road-Client: {instancia}/GOV/{codigoEntidad}/{subsistema}`.
+    X-Road firma, sella en el tiempo y registra el mensaje. Este servicio no implementa nada de eso.
+servers:
+  - url: http://localhost:8000
+    description: Desarrollo
+paths:
+  /v1/orientar:
+    post:
+      operationId: orientar
+      summary: Sugiere la autoridad competente para un relato
+      description: |
+        Reglas que el back debe cumplir:
+        1. Elegir `ruta` solo del enum. El front descarta cualquier otra.
+        2. Si no hay certeza, devolver `certeza: baja` o una pregunta. No adivinar.
+        3. No devolver textos legales. La autoridad, la norma y los pasos salen de la tabla revisada por personas (`front/js/motor/rutas.js`).
+        4. No guardar `relato` en registros ni en bases de datos.
+        5. Responder en menos de 20 segundos. Después de ese tiempo el front usa sus reglas locales.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SolicitudOrientar' }
+            example: { relato: El vecino pone música toda la noche, respuestas: {}, preguntar: true }
+      responses:
+        '200':
+          description: Una respuesta o una pregunta
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - { $ref: '#/components/schemas/Respuesta' }
+                  - { $ref: '#/components/schemas/Pregunta' }
+                discriminator:
+                  propertyName: tipo
+                  mapping:
+                    respuesta: '#/components/schemas/Respuesta'
+                    pregunta: '#/components/schemas/Pregunta'
+        default: { $ref: '#/components/responses/Problema' }
+  /v1/tablero:
+    get:
+      operationId: tablero
+      summary: Novedades, accesos, solicitudes y audiencias de los procesos de quien entra
+      description: |
+        Devuelve solo metadatos. Nunca el contenido de un expediente ni un proceso con reserva, que solo se cuenta en `reservados`.
+        Quien consulta ve únicamente sus procesos.
+      security:
+        - autenticacionDigital: []
+        - perfilDePrueba: []
+      responses:
+        '200':
+          description: Estado de la última revisión
+          content: { application/json: { schema: { $ref: '#/components/schemas/Tablero' } } }
+        default: { $ref: '#/components/responses/Problema' }
+  /v1/objeciones:
+    post:
+      operationId: objetar
+      summary: Registra que una respuesta está mal y pide revisión humana
+      description: Canal del artículo 12 de la Directiva Conjunta 007 de 2025. La entidad que adopte el sistema define el plazo.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [motivo, ruta]
+              properties:
+                motivo: { type: string, maxLength: 200 }
+                ruta: { $ref: '#/components/schemas/Ruta' }
+                detalle: { type: string, maxLength: 1000, description: 'Opcional. Se anonimiza antes de enviarse.' }
+      responses:
+        '201':
+          description: Objeción recibida
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [numero, respondeAntesDe]
+                properties:
+                  numero: { type: string }
+                  respondeAntesDe: { type: string, format: date }
+        default: { $ref: '#/components/responses/Problema' }
+  /v1/salud:
+    get:
+      operationId: salud
+      summary: Versión del modelo y de la tabla de rutas en uso
+      responses:
+        '200':
+          description: En servicio
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [modelo, tablaRutas]
+                properties:
+                  modelo: { type: string, example: Qwen3-30B-A3B-Instruct-2507 }
+                  tablaRutas: { type: string, description: Commit de la tabla de rutas }
+components:
+  securitySchemes:
+    autenticacionDigital:
+      type: openIdConnect
+      openIdConnectUrl: https://por-definir.invalid/.well-known/openid-configuration
+      description: Servicio Ciudadano Digital de Autenticación. La dirección la entrega el articulador al vincular a la entidad.
+    perfilDePrueba:
+      type: apiKey
+      in: header
+      name: x-perfil-prueba
+      description: Solo con datos sintéticos. Debe rechazarse en producción.
+  responses:
+    Problema:
+      description: Error. El front vuelve a sus reglas locales.
+      content:
+        application/problem+json:
+          schema:
+            type: object
+            required: [title, status]
+            properties:
+              title: { type: string }
+              status: { type: integer }
+              detail: { type: string, description: No incluir el relato. }
+  schemas:
+    Ruta:
+      type: string
+      description: Los mismos valores de `ruta_esperada` en puerta/set_casos.csv
+      enum: [alimentos_ordinario, violencia_intrafamiliar, arriendo_restitucion, convivencia_inspector, convivencia_policia_en_sitio, deuda_ejecutiva, deuda_declarativa, deuda_entidad_vigilada, hurto_celular, remitir_persona]
+    SolicitudOrientar:
+      type: object
+      required: [relato]
+      properties:
+        relato: { type: string, minLength: 1, maxLength: 2000, description: 'Ya sin teléfonos, correos, documentos ni direcciones reconocibles.' }
+        respuestas:
+          type: object
+          description: Respuestas a preguntas anteriores, por id.
+          additionalProperties: { type: string }
+        preguntar: { type: boolean, default: true, description: 'Si es false, hay que responder sin preguntar. Se usa en la evaluación.' }
+    Respuesta:
+      type: object
+      required: [tipo, ruta, certeza, emergencia]
+      properties:
+        tipo: { type: string, enum: [respuesta] }
+        ruta: { $ref: '#/components/schemas/Ruta' }
+        certeza: { type: string, enum: [alta, media, baja] }
+        emergencia: { type: boolean, description: Muestra primero las líneas de ayuda. }
+        remite: { type: boolean, description: Pide confirmar con una persona. }
+        senales:
+          type: array
+          maxItems: 4
+          items: { type: string }
+          description: Lo que se tuvo en cuenta, en palabras simples. Se muestra a la persona.
+        lineas:
+          type: array
+          items: { type: string, enum: ['123', '155', '141', '106', '122', '165'] }
+    Pregunta:
+      type: object
+      required: [tipo, id, texto, opciones]
+      properties:
+        tipo: { type: string, enum: [pregunta] }
+        id: { type: string }
+        texto: { type: string }
+        ayuda: { type: string }
+        opciones:
+          type: array
+          minItems: 1
+          description: Pares [valor, texto].
+          items: { type: array, minItems: 2, maxItems: 2, items: { type: string } }
+    Tablero:
+      type: object
+      required: [actualizado, sintetico, reservados, conectores, procesos]
+      properties:
+        actualizado: { type: string, format: date-time }
+        sintetico: { type: boolean, description: Si es true el front avisa que los datos son inventados. }
+        reservados: { type: integer, minimum: 0 }
+        conectores: { type: array, items: { $ref: '#/components/schemas/Conector' } }
+        procesos: { type: array, items: { $ref: '#/components/schemas/Proceso' } }
+    Conector:
+      type: object
+      required: [id, nombre, que, como, login, vinculado, estado]
+      properties:
+        id: { type: string, enum: [CPNU, Publicaciones, SAMAI, SGDE, Correo, SIUGJ] }
+        nombre: { type: string }
+        que: { type: string, description: Qué información trae. }
+        como: { type: string, description: Cómo la obtiene. }
+        login: { type: boolean, description: La persona autoriza en la plataforma oficial. El hub nunca recibe su contraseña. }
+        lee: { type: array, items: { type: string } }
+        vinculado: { type: boolean }
+        estado: { type: string, example: al día }
+        detalle: { type: string }
+        ultima: { type: string, format: date-time }
+        url: { type: string, format: uri }
+    Proceso:
+      type: object
+      required: [id, alias, radicado, clase, jurisdiccion, despacho, ciudad, fuente, novedades, ultima]
+      properties:
+        id: { type: string }
+        alias: { type: string }
+        radicado: { type: string, pattern: '^[0-9]{23}$' }
+        clase: { type: string }
+        jurisdiccion: { type: string, enum: [Civil, Laboral, Contencioso] }
+        despacho: { type: string }
+        ciudad: { type: string }
+        fuente: { type: string }
+        ultima: { type: string, format: date-time }
+        novedades: { type: array, items: { $ref: '#/components/schemas/Novedad' } }
+        acceso:
+          type: object
+          nullable: true
+          properties:
+            recibido: { type: string, format: date-time }
+            vence: { type: string, format: date-time }
+            dias: { type: integer }
+            estado: { type: string, enum: [vigente, por vencer, vencido] }
+        solicitud:
+          type: object
+          nullable: true
+          properties:
+            que: { type: string }
+            etapa: { type: integer, minimum: 0, maximum: 4, description: 'Posición en: radicada, recibida, incorporada, en revisión, tramitada.' }
+            radicada: { type: string, format: date-time }
+            cambio: { type: string, format: date-time }
+            diasSinCambio: { type: integer }
+        audiencia:
+          type: object
+          nullable: true
+          properties:
+            tipo: { type: string }
+            cuando: { type: string, format: date-time }
+            dias: { type: integer }
+            medio: { type: string }
+            origen: { type: string }
+    Novedad:
+      type: object
+      required: [id, que, fuente, publicada, url]
+      properties:
+        id: { type: string }
+        que: { type: string, description: 'Nombre de la actuación, como lo publica la fuente.' }
+        fuente: { type: string }
+        publicada: { type: string, format: date-time }
+        url: { type: string, format: uri, description: Fuente oficial. }
