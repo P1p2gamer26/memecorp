@@ -25,9 +25,9 @@ jobs:
           node-version: 20
       - name: Comprobar index.html, idioma y título
         run: |
-          test -f web/index.html
-          grep -q '<html lang="es' web/index.html
-          grep -q '<title>' web/index.html
+          test -f front/index.html
+          grep -q '<html lang="es' front/index.html
+          grep -q '<title>' front/index.html
       - name: Pruebas de integración del front
         run: node pruebas/integracion.mjs
       - name: Evaluación de casos (umbral 85 %)
@@ -41,8 +41,13 @@ jobs:
     runs-on: [self-hosted, linux, memecorp-pc]
     steps:
       - uses: actions/checkout@v4
-      - name: Copiar web/ al servidor local
-        run: bash deploy/desplegar.sh web
+      - name: Preparar front sin el servidor de desarrollo
+        run: |
+          rm -rf build
+          cp -r front build
+          rm -f build/servidor.mjs
+      - name: Copiar build al servidor local
+        run: bash deploy/desplegar.sh build
       - name: Comprobar que responde en localhost
         run: |
           sleep 2
