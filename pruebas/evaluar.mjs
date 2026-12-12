@@ -3,7 +3,7 @@
 //       node pruebas/evaluar.mjs --api http://host     (agente del back, POST /v1/orientar)
 //       node pruebas/evaluar.mjs --min 0.85            (sale con error si algún set queda por debajo)
 import fs from 'node:fs';
-import { orientar } from '../front/js/motor/clasificador.js';
+import { orientar } from '../web/js/motor/clasificador.js';
 
 const arg = (n) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
 const api = arg('--api'), min = Number(arg('--min') ?? 0);

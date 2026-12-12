@@ -22,8 +22,8 @@ await new Promise((ok) => srv.once('listening', ok));
 const nada = { getItem: () => null, setItem() {}, removeItem() {} };
 Object.assign(globalThis, { localStorage: nada, sessionStorage: nada, window: { CONFIG: { api: `http://127.0.0.1:${srv.address().port}`, tiempoMaximoMs: 500 } } });
 console.warn = () => {};
-const { orientar } = await import('../front/js/servicio.js');
-const { RUTAS } = await import('../front/js/motor/rutas.js');
+const { orientar } = await import('../web/js/servicio.js');
+const { RUTAS } = await import('../web/js/motor/rutas.js');
 R.bien.ruta = Object.keys(RUTAS).find((k) => /convivencia/.test(k));
 
 const ruido = 'el vecino pone música toda la noche';
