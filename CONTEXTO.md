@@ -104,6 +104,24 @@ Entidades: Rama Judicial y MinJusticia.
 - La Alcaldía entrena servidores con la estrategia "Cuidadores de la Confianza". Se busca que el servidor practique lo aprendido en su trabajo diario y que las entidades puedan seguir la estrategia por su cuenta, con medición de si el entrenamiento mejora la atención.
 - Stack sugerido (de preferencia): Python o Node.js, React o Angular, PostgreSQL o MongoDB. Docker, Kubernetes y Azure solo hay que documentarlos.
 
+### Ficha oficial de A2 "¿A qué puerta toco?" (hack.usecroma.com)
+
+- **Pregunta del reto:** ¿cómo orientar a una persona hacia la autoridad correcta para su conflicto, a partir del problema contado con sus propias palabras?
+- **Contexto:** personas con conflictos cotidianos (arriendo, deudas, cuota de alimentos, convivencia) no saben a qué autoridad acudir. Consecuencias citadas: visitas a la entidad equivocada, demandas inadmitidas por no agotar la conciliación previa (Ley 2220 de 2022). LegalApp existe, pero exige que la persona elija la categoría de su problema; este reto explora el paso anterior.
+- **Las seis "puertas":** comisaría de familia (Ley 2126 de 2021); inspección de policía (Ley 1801 de 2016); centro de conciliación (Ley 2220 de 2022); conciliador en equidad y juez de paz (justicia alternativa, sin ley citada); juez de la República (Ley 1564 de 2012).
+- **Métricas del jurado:** set de 50 a 100 casos sintéticos etiquetados por un consultorio jurídico. Meta: 85 % o más de acierto en la autoridad correcta, y menos de 2 minutos para que la persona sepa a dónde ir (medido con prueba de usuarios durante el evento).
+- **Recorrido esperado:** 1) cuenta el problema; 2) responde pocas preguntas; 3) recibe la autoridad; 4) sabe qué llevar; 5) entiende por qué (norma citada); 6) tiene salida si hay duda.
+- **Criterios (según la ficha de Croma, cada uno de 1 a 5):** impacto público 30 %; solución técnica 25 % (funciona, entiende lenguaje cotidiano, cita la norma, reconoce incertidumbre); innovación 20 %; viabilidad 15 % (la entidad podría adoptarla y sostenerla); pitch 10 % (caso real de principio a fin).
+- **Entregables según la ficha:** video con pitch y demo, "idealmente" de 1 a 1,5 minutos; publicación en LinkedIn o X; opcional repositorio de GitHub y documentos de apoyo. La demo debe responder la pregunta del reto.
+- **Reglas de viabilidad:** sin datos personales reales (Ley 1581 de 2012); orienta, no presta asesoría ni decide por la persona; cita la norma y explica por qué sugiere esa ruta; remite a una persona cuando no tiene certeza; lenguaje claro y accesible.
+- **Datos y herramientas:** no hay APIs ni sistemas del Ministerio. Sí hay normas públicas (las cuatro leyes de referencia) y el set de casos sintéticos.
+- **Jurados:** Ministerio de Justicia y Rama Judicial (nombres en la ficha de Croma; no se copian aquí).
+- **Contradicciones con la página de retos de latamgovtech:**
+  - **Criterios:** la página general usa cuatro criterios (pertinencia 30, viabilidad 25, impacto 25, ejecución 20). La ficha de Croma usa cinco (impacto 30, solución técnica 25, innovación 20, viabilidad 15, pitch 10). **Preparar el pitch para los dos esquemas.**
+  - **Duración del video:** la ficha dice 1 a 1,5 minutos "idealmente"; la página general, máximo 2 minutos.
+  - **Entregables:** la página general exige link del producto (obligatorio) y no menciona publicación ni repo; la ficha pide publicación en LinkedIn o X y no menciona el link. **Hacer las tres cosas: link, publicación y repo.**
+  - **Cierre:** la ficha no da fecha ni hora. La página general dice domingo 13 a las 13:00; Croma (plataforma) dice 9:50 a. m. Sin zona horaria confirmada. Ver sección 9.
+
 ## 8. Herramientas y perks (aliados)
 
 Activar en https://hack.usecroma.com/perks.
