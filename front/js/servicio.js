@@ -98,7 +98,7 @@ export async function tablero(perfil) {
     if (!Array.isArray(t.procesos) || !Array.isArray(t.conectores)) throw new Error('Respuesta incompleta');
     return t;
   } catch (e) { console.warn('Sin back para el tablero; datos sintéticos.', e.message); } }
-  const { generar } = await import('./datos/procesos.js');
+  const { generar } = await import('./sinteticos/procesos.js');
   return generar(perfil);
 }
 const clave = (p, k) => `hub:${p}:${k}`;
