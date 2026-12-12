@@ -1,0 +1,37 @@
+name: Desplegar desde el PC
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: despliegue-pc
+  cancel-in-progress: false
+
+jobs:
+  verificar:
+    name: Verificar sitio
+    runs-on: [self-hosted, linux, memecorp-pc]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comprobar index.html, idioma y título
+        run: |
+          test -f web/index.html
+          grep -q '<html lang="es">' web/index.html
+          grep -q '<title>' web/index.html
+
+  desplegar:
+    name: Publicar en el PC
+    needs: verificar
+    runs-on: [self-hosted, linux, memecorp-pc]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copiar web/ al servidor local
+        run: bash deploy/desplegar.sh web
+      - name: Comprobar que responde en localhost
+        run: |
+          sleep 2
+          curl -fsS http://127.0.0.1:8080/ | grep -q 'lang="es"'
