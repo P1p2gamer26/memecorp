@@ -1,0 +1,11 @@
+[Unit]
+Description=Sitio memecorp (estático, solo local)
+After=network-online.target
+
+[Service]
+# Escucha solo en localhost; el túnel de ngrok es lo que lo expone.
+ExecStart=/usr/bin/python3 -m http.server 8080 --bind 127.0.0.1 --directory %h/sitios/memecorp/actual
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

@@ -1,4 +1,4 @@
-name: Desplegar a GitHub Pages
+name: Desplegar desde el PC
 
 on:
   push:
@@ -7,38 +7,32 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: despliegue-pc
   cancel-in-progress: false
 
 jobs:
   verificar:
     name: Verificar sitio
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, memecorp-pc]
     steps:
       - uses: actions/checkout@v4
-      - name: Comprobar que existe index.html
-        run: test -f web/index.html
-      - name: Comprobar que el HTML tiene idioma y título
+      - name: Comprobar index.html, idioma y título
         run: |
+          test -f web/index.html
           grep -q '<html lang="es">' web/index.html
           grep -q '<title>' web/index.html
 
   desplegar:
-    name: Publicar
+    name: Publicar en el PC
     needs: verificar
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.despliegue.outputs.page_url }}
+    runs-on: [self-hosted, linux, memecorp-pc]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: web
-      - id: despliegue
-        uses: actions/deploy-pages@v4
+      - name: Copiar web/ al servidor local
+        run: bash deploy/desplegar.sh web
+      - name: Comprobar que responde en localhost
+        run: |
+          sleep 2
+          curl -fsS http://127.0.0.1:8080/ | grep -q 'lang="es"'

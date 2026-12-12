@@ -1,38 +1,52 @@
-# Despliegue · cómo sale la rama main a internet
+# Despliegue · main se publica desde este PC
 
-Cada cambio que entra a `main` se publica solo, con GitHub Actions, en **GitHub Pages**. No hace falta dominio ni IP fija, y no depende de que este PC esté encendido.
+Cada push a `main` ejecuta el workflow [deploy.yml](.github/workflows/deploy.yml). Un **runner de GitHub Actions** instalado en este PC lo corre aquí mismo. Así el PC es un proceso más de CI/CD, y lo que se agregue después (motores, jobs pesados) corre en el mismo lugar.
 
-La URL queda en esta forma (la confirma el propio workflow al terminar):
+## Piezas
 
-```
-https://p1p2gamer26.github.io/memecorp/
-```
+| Pieza | Dónde | Qué hace |
+|---|---|---|
+| Runner `memecorp-pc` | `~/actions-runner` (servicio de usuario) | Recibe los jobs de `main` desde GitHub |
+| [deploy/desplegar.sh](deploy/desplegar.sh) | repo | Copia `web/` a una release nueva y cambia el enlace `actual` |
+| Sitio local | `~/sitios/memecorp/actual` | Lo sirve `memecorp-web` en `127.0.0.1:8080` |
+| [memecorp-web.service](deploy/systemd/memecorp-web.service) | `~/.config/systemd/user/` | Mantiene el servidor de archivos arriba |
 
-Esa dirección sirve como enlace temporal hasta tener dominio.
+## Instalar en este PC (una sola vez)
 
-## Qué hace el workflow
+1. Servidor del sitio:
 
-Archivo: [.github/workflows/deploy.yml](.github/workflows/deploy.yml)
+   ```bash
+   mkdir -p ~/sitios/memecorp
+   cp /home/Pipe/Downloads/hackton_GOV/memecorp/deploy/systemd/memecorp-web.service ~/.config/systemd/user/
+   systemctl --user daemon-reload
+   systemctl --user enable --now memecorp-web.service
+   ```
 
-1. **Verificar:** comprueba que exista `web/index.html` y que tenga idioma y título.
-2. **Publicar:** sube la carpeta `web/` a GitHub Pages.
+2. Runner. Pide un token de registro en **Settings > Actions > Runners > New self-hosted runner** (o con `gh api -X POST repos/P1p2gamer26/memecorp/actions/runners/registration-token --jq .token`) y luego:
 
-Se dispara con cada `push` a `main` y también a mano desde la pestaña **Actions**.
+   ```bash
+   cd ~/actions-runner
+   ./config.sh --url https://github.com/P1p2gamer26/memecorp --token TOKEN_AQUI --name memecorp-pc --labels memecorp-pc --unattended
+   sudo ./svc.sh install && sudo ./svc.sh start
+   ```
 
-## Pasos de una sola vez (hacerlos en el repo de GitHub)
+   > `svc.sh` necesita `sudo`. Si no hay sudo, usar `./run.sh` en una terminal o un servicio de usuario propio.
 
-1. Entrar a **Settings > Pages**.
-2. En **Build and deployment > Source**, elegir **GitHub Actions**.
-3. Hacer un push a `main` (o correr el workflow a mano en **Actions > Desplegar a GitHub Pages > Run workflow**).
+## Qué pasa en cada push a main
 
-Después de eso, todo lo que llegue a `main` se publica solo.
+1. **Verificar:** existe `web/index.html`, con `lang="es"` y `<title>`.
+2. **Publicar:** `deploy/desplegar.sh` crea `~/sitios/memecorp/releases/<fecha>-<sha>`, cambia `actual` y guarda las últimas 5.
+3. **Comprobar:** el sitio responde en `http://127.0.0.1:8080/`.
 
-## Dónde poner el front del compañero
+## Lo que falta para que sea público
 
-Por ahora la página vive en `web/`. Cuando el front esté listo, puede reemplazar ese contenido, o cambiar la ruta `path: web` en [deploy.yml](.github/workflows/deploy.yml) para apuntar a otra carpeta que tenga su `index.html`.
+**El PC ya sirve el sitio en local.** Para que salga a internet hay que exponerlo, y hay dos caminos:
+
+- **Redirección de puertos** en el router (o FortiGate) que da la IP pública `201.234.181.226`: puerto externo 80 o 8080 hacia `<IP-local-del-PC>:8080`. Hay que confirmar que esa red lo permite y que la IP no cambia.
+- **Túnel (ngrok):** en esta red el túnel falla. El certificado de `tunnel.ngrok.com` lo emite un FortiGate, y el agente de ngrok no lo confía. No se ha tocado ese control de red.
 
 ## Notas
 
-- El sitio público es un prototipo. Lleva `noindex` para que buscadores no lo indexen mientras no sea la versión final.
+- El runner solo recibe jobs de `push` a `main` y de ejecución manual. Los PR de forks no corren en este PC.
+- El sitio lleva `noindex` mientras sea prototipo.
 - El motor de IA (Hugging Face) va por separado. Ver [MODELOS.md](MODELOS.md) y [PLAN_PUERTA.md](PLAN_PUERTA.md).
-- La IP de este PC no se usa para publicar: tener un servidor en casa exige abrir puertos del router y la IP puede cambiar. Pages evita eso.
