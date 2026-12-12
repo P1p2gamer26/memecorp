@@ -54,3 +54,30 @@ No probé una API. Según la búsqueda previa, el Gestor Normativo de Función P
 - Casas de justicia: directorio con contacto y horario (bmcc-69wd).
 - Inspecciones de policía: solo mapa en Bogotá; hay que buscar el directorio de forma distinta (portal de la Secretaría de Gobierno o de la Alcaldía).
 - Jueces y despachos: directorio de la Rama Judicial, que ya se revisó y no sirve para comisarías.
+
+## 5. Inspecciones de policía y estaciones en Bogotá · **hay directorio por otro lado**
+
+El conjunto de Datos Abiertos Bogotá solo trae geometría, pero cada conjunto también tiene un **servicio de mapa (Esri REST)** con los atributos completos. Ahí están los datos de contacto.
+
+**Inspecciones de policía (Bogotá):**
+- Servicio: `https://mapas.gobiernobogota.gov.co/waserver/rest/services/inspeccionpolicia/MapServer/0/query` (capa 0).
+- Consulta: `?where=1=1&outFields=*&returnGeometry=false&f=json`.
+- Campos útiles: localidad, tipo, nombre de la inspección, dirección, teléfono y horario.
+- **209 registros, todos con dirección y horario. Ninguno con teléfono.** Para contactar a una inspección sin teléfono hay que usar la dirección o el canal de la Alcaldía.
+- **Cuidado:** el campo del nombre del inspector es un dato personal de un servidor público. No se publica en el demo ni en el repo.
+
+**Estaciones de policía (Bogotá):**
+- Servicio: `https://oaiee.scj.gov.co/agc/rest/services/Tematicos_NR/EquipamientoPMSDSCJ/MapServer/23/query`.
+- **21 estaciones** con dirección, coordenadas, horario (24 horas en los casos revisados), teléfono, correo electrónico y función.
+- Ejemplos: Estación de Policía Antonio Nariño (horario 24 h, teléfono y correo), Barrios Unidos y Bosa.
+- **Sirve para la ruta de hurto:** "ir a la estación más cercana" con teléfono y dirección.
+
+**Cuadrantes de policía (nacional, datos.gov.co `jwvi-unqh`):** tienen número celular del cuadrante. En Bogotá la consulta por ciudad no devolvió filas; hay que revisar cómo está escrito el nombre de la ciudad en ese conjunto antes de descartarlo.
+
+## Qué queda para la tabla de rutas
+
+- Comisarías de familia: directorio con teléfono y horario (7tuu-upb2).
+- Centros de conciliación: directorio con teléfono (7p9a-zd9k).
+- Casas de justicia: directorio con teléfono y horario (bmcc-69wd).
+- Inspecciones de policía en Bogotá: dirección y horario (mapa de la Secretaría de Seguridad, sin teléfono).
+- Estaciones de policía en Bogotá: teléfono, correo y horario (mapa de la Secretaría de Seguridad).
