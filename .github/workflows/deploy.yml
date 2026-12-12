@@ -1,36 +1,53 @@
-name: Desplegar desde el PC
+name: Probar y desplegar
 
 on:
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
 
 permissions:
   contents: read
 
 concurrency:
-  group: despliegue-pc
-  cancel-in-progress: false
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  verificar:
-    name: Verificar sitio
-    runs-on: [self-hosted, linux, memecorp-pc]
+  probar:
+    name: Probar sitio y reglas
+    # En GitHub, no en el PC: los PR de forks corren aquí sin acceso al runner.
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
       - name: Comprobar index.html, idioma y título
         run: |
-          test -f web/index.html
-          grep -q '<html lang="es' web/index.html
-          grep -q '<title>' web/index.html
+          test -f front/index.html
+          grep -q '<html lang="es' front/index.html
+          grep -q '<title>' front/index.html
+      - name: Pruebas de integración del front
+        run: node pruebas/integracion.mjs
+      - name: Evaluación de casos (umbral 85 %)
+        run: node pruebas/evaluar.mjs --min 0.85
 
   desplegar:
     name: Publicar en el PC
-    needs: verificar
+    needs: probar
+    # Solo pushes a main; nunca PR ni forks.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: [self-hosted, linux, memecorp-pc]
     steps:
       - uses: actions/checkout@v4
-      - name: Copiar web/ al servidor local
-        run: bash deploy/desplegar.sh web
+      - name: Preparar front sin el servidor de desarrollo
+        run: |
+          rm -rf build
+          cp -r front build
+          rm -f build/servidor.mjs
+      - name: Copiar build al servidor local
+        run: bash deploy/desplegar.sh build
       - name: Comprobar que responde en localhost
         run: |
           sleep 2

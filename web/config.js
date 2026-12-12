@@ -1,5 +1,0 @@
-// Único lugar donde se conecta el front con el back.
-// api: ''  -> el front usa el motor de reglas local y datos sintéticos.
-// api: 'https://mi-back' -> usa contrato/openapi.yaml; si falla, vuelve a lo local.
-// Si el back no está en localhost ni en Hugging Face, agrega su dominio a connect-src en index.html.
-window.CONFIG = { api: '', tiempoMaximoMs: 20000 };
