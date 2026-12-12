@@ -34,3 +34,23 @@ No probé una API. Según la búsqueda previa, el Gestor Normativo de Función P
 2. Usar 7tuu-upb2 como directorio de comisarías (dirección, teléfono, horario) y el conjunto de Bogotá para el mapa.
 3. Armar un script que consulte 7tuu-upb2 y guarde una copia con fecha, para que el demo no dependa del portal en vivo.
 4. Para inspecciones de policía y centros de conciliación, buscar conjuntos equivalentes con la misma consulta de búsqueda.
+
+## 4. Búsqueda de otros directorios (inspecciones, conciliación, casas de justicia)
+
+| Puerta | Conjunto | Qué trae | Veredicto |
+|---|---|---|---|
+| Centros de conciliación | datos.gov.co 7p9a-zd9k (directorio nacional) | Nombre, ciudad, dirección, teléfono, correo, clase de centro | **Útil**: directorio con contacto. Incluye Bogotá. |
+| Casas de justicia | datos.gov.co mcc-69wd (directorio nacional) | Municipio, dirección, teléfono, correos institucionales, horario de atención | **Útil**: directorio con contacto y horario. |
+| Inspección de policía (Bogotá) | Datos Abiertos Bogotá inspeccion-de-policia-sdg-bogota-d-c (actualizado en enero de 2026) | Solo geometría (GeoJSON, SHP, GPKG) y servicios Esri REST, WMS y WFS | **Solo mapa**. Sin teléfono ni horario. |
+| Inspección de policía nacional | Búsqueda en datos.gov.co | Solo aparecen conjuntos de Barranquilla y de servicios atendidos | **Sin directorio nacional**. |
+| Casa de Justicia (casos) | datos.gov.co ac9-t9r4 | Registros de solicitudes con datos demográficos por caso (sexo, estrato, ocupación) | **No usar**: no es un directorio y tiene datos sensibles por caso. |
+| Conciliadores en equidad | datos.gov.co hjfm-ynaz | Cantidad de conciliadores por municipio | **Solo estadística**. Sin contacto. |
+
+**Lección:** no todos los conjuntos llamados "inspección" o "casas de justicia" sirven como directorio. Hay que mirar los campos antes de usarlos.
+
+**Resumen de cobertura para la tabla de rutas:**
+- Comisarías de familia: directorio con contacto y horario (7tuu-upb2).
+- Centros de conciliación: directorio con contacto (7p9a-zd9k).
+- Casas de justicia: directorio con contacto y horario (bmcc-69wd).
+- Inspecciones de policía: solo mapa en Bogotá; hay que buscar el directorio de forma distinta (portal de la Secretaría de Gobierno o de la Alcaldía).
+- Jueces y despachos: directorio de la Rama Judicial, que ya se revisó y no sirve para comisarías.
