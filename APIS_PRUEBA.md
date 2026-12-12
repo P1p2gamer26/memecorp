@@ -40,10 +40,10 @@ No probé una API. Según la búsqueda previa, el Gestor Normativo de Función P
 | Puerta | Conjunto | Qué trae | Veredicto |
 |---|---|---|---|
 | Centros de conciliación | datos.gov.co 7p9a-zd9k (directorio nacional) | Nombre, ciudad, dirección, teléfono, correo, clase de centro | **Útil**: directorio con contacto. Incluye Bogotá. |
-| Casas de justicia | datos.gov.co mcc-69wd (directorio nacional) | Municipio, dirección, teléfono, correos institucionales, horario de atención | **Útil**: directorio con contacto y horario. |
+| Casas de justicia | datos.gov.co bmcc-69wd (directorio nacional) | Municipio, dirección, teléfono, correos institucionales, horario de atención | **Útil**: directorio con contacto y horario. |
 | Inspección de policía (Bogotá) | Datos Abiertos Bogotá inspeccion-de-policia-sdg-bogota-d-c (actualizado en enero de 2026) | Solo geometría (GeoJSON, SHP, GPKG) y servicios Esri REST, WMS y WFS | **Solo mapa**. Sin teléfono ni horario. |
 | Inspección de policía nacional | Búsqueda en datos.gov.co | Solo aparecen conjuntos de Barranquilla y de servicios atendidos | **Sin directorio nacional**. |
-| Casa de Justicia (casos) | datos.gov.co ac9-t9r4 | Registros de solicitudes con datos demográficos por caso (sexo, estrato, ocupación) | **No usar**: no es un directorio y tiene datos sensibles por caso. |
+| Casa de Justicia (casos) | datos.gov.co fac9-t9r4 | Registros de solicitudes con datos demográficos por caso (sexo, estrato, ocupación) | **No usar**: no es un directorio y tiene datos sensibles por caso. |
 | Conciliadores en equidad | datos.gov.co hjfm-ynaz | Cantidad de conciliadores por municipio | **Solo estadística**. Sin contacto. |
 
 **Lección:** no todos los conjuntos llamados "inspección" o "casas de justicia" sirven como directorio. Hay que mirar los campos antes de usarlos.
