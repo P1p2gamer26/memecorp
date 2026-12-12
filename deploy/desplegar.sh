@@ -11,6 +11,13 @@ ID="$(date +%Y%m%d-%H%M%S)-${SHA:0:7}"
 
 test -f "$ORIGEN/index.html" || { echo "Falta $ORIGEN/index.html"; exit 1; }
 
+# Un enlace simbólico dentro de web/ haría que el sitio sirviera archivos del PC
+# fuera del repo. Se rechaza el despliegue si aparece alguno.
+if find "$ORIGEN" -type l | grep -q .; then
+  echo "Error: $ORIGEN contiene enlaces simbólicos; no se despliega."
+  exit 1
+fi
+
 mkdir -p "$RAIZ/releases"
 DESTINO="$RAIZ/releases/$ID"
 cp -r "$ORIGEN" "$DESTINO"
