@@ -60,6 +60,35 @@ Por ahora no se construye producto. Se trabaja en:
 | Créditos agotados | Datos guardados en MotherDuck; llamadas en vivo solo en el demo. |
 | Enlaces rotos a normas | Firecrawl los revisa antes de la demo. |
 
+## Enfoque de datos: RAG, no entrenamiento
+
+Lo que se quiere es que el modelo responda con la información correcta y citada, no que la "aprenda". Para eso se usa **RAG** (recuperación + respuesta): el modelo consulta un índice de normas y rutas, y responde con esos fragmentos y su fuente.
+
+Por qué no entrenar:
+- Entrenar o ajustar un modelo (fine-tuning) necesita GPU, y en el plan gratuito de Hugging Face no es viable en 24 horas.
+- Si cambia una norma, con RAG se actualiza el índice; con entrenamiento habría que volver a entrenar.
+- El jurado pide que cada respuesta cite la norma. Con RAG la cita sale del índice, no de la memoria del modelo.
+
+Qué se necesita para RAG gratis:
+- Modelo abierto en español que corra en Hugging Face (Space gratuito o inferencia) o en local.
+- Índice pequeño: texto de las normas de referencia y las rutas validadas, en un archivo o en una base simple.
+- Un buscador simple sobre ese índice (sin servicios de pago).
+
+**Sobre los datos de Croma:** el conector de Croma está pensado para que Claude consulte datos en vivo, no para entrenar modelos. Antes de guardar o usar datos de Croma en un índice o en un modelo hay que revisar sus términos de uso. Hasta confirmarlo, Croma se usa solo para consultas en vivo en el demo.
+
+## Agente 2: búsqueda y scraping de datos abiertos
+
+Función: buscar en fuentes públicas de Bogotá y Colombia información útil para orientar (dónde queda la comisaría o inspección por localidad, qué documentos piden, qué normas aplican).
+
+Reglas para el scraping:
+- Solo páginas públicas de entidades del Estado. Revisar `robots.txt` y los términos de cada sitio antes de scrapear.
+- Nada de datos personales: si una página lo muestra, no se guarda.
+- Guardar la URL y la fecha de consulta junto a cada dato.
+- Preferir APIs abiertas (datos.gov.co) sobre scraping cuando existan.
+- Scraping con límite de velocidad para no sobrecargar los sitios.
+
+Fuentes candidatas para revisar: datos.gov.co (API), sitios de alcaldías y secretarías de Bogotá, normograma de Función Pública, Rama Judicial (directorio de despachos y sedes).
+
 ## Set de prueba
 
 - 50 a 100 casos sintéticos, con la autoridad correcta etiquetada.
