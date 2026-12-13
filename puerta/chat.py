@@ -389,6 +389,13 @@ def redactar(relato, entendido, ficha, respuestas):
     return qwen(sistema, usuario, esquema, 650)
 
 
+# En los datos abiertos muchas sedes se llaman solo por el barrio («CHAPINERO»): se dice qué oficina es.
+TIPO_NOMBRE = {"comisaria_familia": "la Comisaría de Familia", "inspeccion_policia": "la Inspección de Policía",
+               "centro_conciliacion": "el centro de conciliación", "denuncia_policia": "la estación de Policía",
+               "fiscalia_ura": "la Fiscalía", "icbf": "el ICBF", "consultorio_juridico": "el consultorio jurídico",
+               "casa_justicia": "la Casa de Justicia", "notaria": "la notaría"}
+
+
 def paso_a_paso(texto, ficha, sedes, emergencia):
     """Pasos numerados para alguien que nunca ha hecho esto: papeles, a dónde ir (sede real), qué decir y qué sigue."""
     pasos = []
@@ -399,8 +406,10 @@ def paso_a_paso(texto, ficha, sedes, emergencia):
         pasos.append("Alista estos papeles y guárdalos en una bolsa: " + "; ".join(llevar).rstrip(".") + ".")
     if sedes:
         s = sedes[0]
-        donde = ", ".join(x for x in (s.get("direccion"), s.get("municipio")) if x)
-        pasos.append(f"Ve a {s['nombre']}." + (f" Queda en {donde}." if donde else "") + " Abajo está el mapa.")
+        donde = ", ".join(x for x in (s.get("direccion"), s.get("municipio")) if x).rstrip(".")
+        nombre = s["nombre"] if normalizar(TIPO_NOMBRE.get(s.get("tipo"), "x x").split(" ", 1)[1])[:6] in normalizar(s["nombre"]) \
+            else f"{TIPO_NOMBRE.get(s.get('tipo'), 'la oficina')} {s['nombre'].title()}"
+        pasos.append(f"Ve a {nombre}." + (f" Queda en {donde}." if donde else "") + " Abajo está el mapa.")
     else:
         pasos.append(f"Ve a {ficha['autoridad']} de tu municipio. Si no sabes dónde queda, pregunta en la alcaldía.")
     if texto.get("que_decir"):
@@ -473,6 +482,10 @@ def responder(peticion, cat, sedes):
     respuestas = validar_respuestas(peticion.get("respuestas"), cat)
     tipo_riesgo, lineas = riesgo(relato)
     emergencia = tipo_riesgo is not None
+    seg = peticion.get("seguimiento")
+    if isinstance(seg, dict) and seg.get("tramite") in cat and seg["tramite"] != REMITIR:
+        tipo_riesgo, lineas = riesgo(relato + "\n" + str(seg.get("texto") or ""))
+        return responder_seguimiento(relato, seg, peticion, cat, sedes, tipo_riesgo is not None, tipo_riesgo, lineas)
     try:
         return _responder(relato, respuestas, peticion, cat, sedes, emergencia, tipo_riesgo, lineas)
     except Exception as err:  # si el modelo falla, la persona en peligro igual ve sus líneas
@@ -588,6 +601,65 @@ def _responder(relato, respuestas, peticion, cat, sedes, emergencia, tipo_riesgo
             "menores": ficha.get("menores") if e.get("es_menor") == "si" else None,
             "tipo_sede": ficha.get("tipo_sede"), "sedes": cerca, "pasos_simples": paso_a_paso(texto, ficha, cerca, emergencia),
             "fuentes": ficha.get("fuentes", [])}
+
+
+# ---- Seguimiento: la persona elige una opción o pregunta algo después de la respuesta ----------------
+# Puerta de una alternativa -> tipo de sede en sedes.json. Para el juez no hay sedes: el consultorio arma la demanda gratis.
+SEDE_DE = {"comisaria_familia": "comisaria_familia", "inspeccion_policia": "inspeccion_policia",
+           "centro_conciliacion": "centro_conciliacion", "conciliador_equidad_juez_paz": "casa_justicia",
+           "notaria": "notaria", "fiscalia": "fiscalia_ura", "policia": "denuncia_policia",
+           "icbf_defensoria_familia": "icbf", "consultorio_juridico": "consultorio_juridico", "juez": "consultorio_juridico"}
+
+
+def seguir(relato, pregunta, ficha, opcion):
+    """Respuesta corta a una pregunta de seguimiento, o qué pasa si escoge una opción (y si sale bien o no)."""
+    esquema = {"type": "object", "required": ["otro_problema", "respuesta", "pasos", "si_sale_bien", "si_no_sale"],
+               "properties": {"otro_problema": {"type": "boolean"}, "respuesta": {"type": "string"},
+                              "pasos": {"type": "array", "maxItems": 5, "items": {"type": "string"}},
+                              "si_sale_bien": {"type": "string"}, "si_no_sale": {"type": "string"}}}
+    base = {k: ficha.get(k) for k in ("titulo", "autoridad", "pasos", "llevar", "alternativas", "conciliacion_previa",
+                                      "costo", "necesita_abogado", "en_linea")}
+    sistema = ("Le hablas a una abuelita en Colombia que no sabe de leyes. Usa SOLO la ficha. Tutéala con cariño, "
+               "frases de máximo 15 palabras, sin palabras de abogado. "
+               "otro_problema: true solo si la pregunta cuenta un problema distinto que no tiene que ver con la ficha. "
+               "respuesta: contesta su pregunta en dos o tres frases. "
+               "pasos: qué hacer ahora, máximo 5, uno por frase. "
+               "si_sale_bien: qué pasa si en esa oficina le resuelven. "
+               "si_no_sale: qué hacer si no le resuelven o le dicen que no (otra oficina de la ficha). "
+               "Al documento de identidad dile «cédula», nunca «DNI». "
+               "Si le dijeron que sus papeles no sirven: dile que pida por escrito qué papel falta y que vuelva, "
+               "o que vaya a un consultorio jurídico gratis. "
+               "No inventes plazos, teléfonos, costos, direcciones, normas ni oficinas que no estén en la ficha.\n"
+               "Ficha: " + json.dumps(base, ensure_ascii=False))
+    usuario = f"Lo que contó: {relato}\n" + (f"Escogió ir a: {opcion}\n" if opcion else "") + f"Ahora pregunta: {pregunta}"
+    return qwen(sistema, usuario, esquema, 550)
+
+
+def responder_seguimiento(relato, seg, peticion, cat, sedes, emergencia, tipo_riesgo, lineas):
+    ficha = cat[seg["tramite"]]
+    alts = ficha.get("alternativas") or []
+    i = seg.get("opcion")
+    alt = alts[i] if isinstance(i, int) and not isinstance(i, bool) and 0 <= i < len(alts) else None
+    autoridad = alt.get("autoridad") if alt else ficha["autoridad"]
+    pregunta = str(seg.get("texto") or "")[:500] or f"¿Qué pasa si voy a {autoridad}?"
+    tipo = SEDE_DE.get(alt.get("puerta"), "consultorio_juridico") if alt else ficha.get("tipo_sede")
+    cerca = sedes_cercanas(tipo, ubicacion_valida(peticion.get("ubicacion")), sedes)
+    base = {"tipo": "seguimiento", "emergencia": emergencia, "tipo_riesgo": tipo_riesgo, "lineas": lineas,
+            "tramite": seg["tramite"], "autoridad": autoridad, "sedes": cerca}
+    try:
+        t = seguir(relato, pregunta, ficha, autoridad if alt or seg.get("opcion") == -1 else None)
+        if t.get("otro_problema") and not alt:
+            return {**base, "otro_problema": True}
+        t.pop("otro_problema", None)
+        # El consultorio jurídico siempre es salida válida en seguimiento (lo pide el prompt cuando no resuelven).
+        if verificar(t, ficha, relato + " " + pregunta) and autoridades_ok(t, {**ficha, "pasos": [*(ficha.get("pasos") or []), "consultorio juridico"]}):
+            return {**base, **t, "generado_por": "modelo"}
+    except Exception as err:
+        print(f"seguir falló: {type(err).__name__}")
+    return {**base, "generado_por": "plantilla",
+            "respuesta": (alt or {}).get("cuando") or f"{ficha['autoridad']} es la oficina que te ayuda con esto.",
+            "pasos": [x for x in ficha.get("pasos") or [] if not normalizar(x).startswith("si hay peligro")][:4],
+            "si_sale_bien": "", "si_no_sale": "Si no te resuelven, ve a un consultorio jurídico: te orientan gratis."}
 
 
 # ---- Estadística: una fila sin datos de la persona por cada respuesta entregada ----------------------

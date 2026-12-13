@@ -228,3 +228,20 @@ def test_registrar_falla_sin_romper(monkeypatch):
     monkeypatch.setattr(chat.urllib.request, "urlopen", caido)
     chat.registrar({"tramite": "x"}).join(2)
     assert enviados and "INSERT" in enviados[0][0] and enviados[0][1] == b'{"tramite": "x"}' and enviados[0][2] == 3
+
+
+def test_seguimiento_opcion_y_plantilla(monkeypatch):
+    cat = chat.cargar_catalogo()
+    t = "cuota_alimentos"
+    alts = cat[t].get("alternativas") or []
+    monkeypatch.setattr(chat, "seguir", lambda *a: (_ for _ in ()).throw(RuntimeError("caído")))
+    o = chat.responder({"mensajes": [{"rol": "persona", "texto": "el papá no da plata para el niño"}],
+                        "seguimiento": {"tramite": t, "opcion": 0, "texto": ""}}, cat, [])
+    assert o["tipo"] == "seguimiento" and o["autoridad"] == alts[0]["autoridad"] and o["si_no_sale"]
+    # Índice fuera de rango o booleano: vuelve a la principal, no revienta.
+    o = chat.responder({"mensajes": [{"rol": "persona", "texto": "x"}], "seguimiento": {"tramite": t, "opcion": True}}, cat, [])
+    assert o["autoridad"] == cat[t]["autoridad"]
+    # El riesgo se mira también en la pregunta nueva.
+    o = chat.responder({"mensajes": [{"rol": "persona", "texto": "el papá no da plata"}],
+                        "seguimiento": {"tramite": t, "texto": "y ahora me amenazó con matarme"}}, cat, [])
+    assert o["emergencia"]

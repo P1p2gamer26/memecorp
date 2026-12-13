@@ -1,14 +1,15 @@
 import { $, $$, e, icono, anunciar } from '../util.js';
-import { orientar, buscarSedes, LOCALIDADES } from '../servicio.js';
+import { orientar, buscarSedes, LOCALIDADES, seguirCaso } from '../servicio.js';
 import { RUTAS, PUERTAS, NORMAS, LINEAS } from '../motor/rutas.js';
 import { cuadro, conectarCuadro } from './cuadro.js';
 import { puerta as dibujo } from './inicio.js';
-import { responderChat } from './respuesta_chat.js';
+import { responderChat, responderSeguimiento } from './respuesta_chat.js';
 
 export const titulo = '¿A qué puerta toco?';
 let hilo, caso, inicio;
 // Ubicación aproximada (3 decimales, ~100 m) solo para buscar la oficina más cercana; no se guarda.
 let ubicacion = {};
+let ubicacionLista = Promise.resolve();
 const quieto = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function montar(main) {
@@ -22,26 +23,25 @@ export function montar(main) {
   conectarCuadro(main, nuevo);
   const pendiente = sessionStorage.getItem('relato-pendiente');
   sessionStorage.removeItem('relato-pendiente');
+  ubicacionLista = pedirUbicacion();
   if (pendiente) nuevo(pendiente);
   else saludo();
 }
 
-function saludo() {
-  const b = burbuja(`Hola. Cuéntame con tus palabras qué te pasa. Yo te digo a qué oficina ir, qué llevar y qué decir.
-    <p>Para decirte cuál oficina te queda más cerca, ¿me dejas ver dónde estás?</p>
-    <p><button type="button" class="btn btn--azul" data-ubicar>Sí, usar dónde estoy</button></p>`);
-  $('[data-ubicar]', b).addEventListener('click', (ev) => {
-    const btn = ev.currentTarget;
-    if (!navigator.geolocation) { btn.replaceWith(Object.assign(document.createElement('p'), { textContent: 'Tu teléfono no lo permite. Igual te ayudo: cuéntame tu problema y dime en qué municipio vives.' })); return; }
-    btn.disabled = true; btn.textContent = 'Buscando dónde estás…';
+// La ubicación se pide de una vez al entrar: así la primera respuesta ya trae la oficina más cercana y su mapa.
+function pedirUbicacion() {
+  if (!navigator.geolocation || ubicacion.lat) return Promise.resolve();
+  return new Promise((listo) => {
     navigator.geolocation.getCurrentPosition(({ coords }) => {
       ubicacion = { lat: coords.latitude.toFixed(3), lon: coords.longitude.toFixed(3) };
-      btn.replaceWith(Object.assign(document.createElement('p'), { textContent: 'Listo, ya sé por dónde estás. Ahora cuéntame qué te pasa.' }));
-      $('#relato')?.focus();
-    }, () => {
-      btn.replaceWith(Object.assign(document.createElement('p'), { textContent: 'No pude ver dónde estás. No importa: cuéntame tu problema y dime en qué municipio vives.' }));
-    }, { timeout: 15000, maximumAge: 600000 });
+      listo();
+    }, () => listo(), { timeout: 15000, maximumAge: 600000 });
   });
+}
+
+function saludo() {
+  burbuja(`Hola. Cuéntame con tus palabras qué te pasa. Yo te digo a qué oficina ir, qué llevar y qué decir.
+    <p>Para mostrarte la oficina más cercana, tu teléfono te va a preguntar si puedo ver dónde estás. Dale «Permitir».</p>`);
 }
 
 function burbuja(html, quien = 'sistema') {
@@ -51,6 +51,7 @@ function burbuja(html, quien = 'sistema') {
 
 function nuevo(relato) {
   // Si ya hubo respuesta del chat, lo que escribe la persona se suma al mismo caso: no se empieza de cero.
+  if (caso?.seguir && caso.tramite) { inicio = performance.now(); $('#zona-cuadro').hidden = true; burbuja(e(relato), 'persona'); return seguimiento(relato); }
   if (caso?.seguir) caso.relato += `\n${relato}`;
   else caso = { relato, respuestas: {} };
   inicio = performance.now();
@@ -66,6 +67,25 @@ function seguirConversando() {
   z.hidden = false;
   const t = $('textarea', z);
   if (t) t.placeholder = 'Agrega un dato, corrige algo o pregunta lo que quieras sobre tu caso';
+}
+
+/** Pregunta después de la respuesta («ya fui y me dijeron…») o una opción elegida: el chat sigue el mismo caso. */
+async function seguimiento(texto, opcion) {
+  const mio = caso;
+  const b = burbuja('<span>Pensando tu respuesta…</span>');
+  b.classList.add('espera');
+  let o;
+  try { o = await seguirCaso(mio.relato, mio.tramite, texto, opcion, ubicacion); } catch { o = null; }
+  b.remove();
+  if (mio !== caso) return;
+  if (o?.otro_problema) { caso.relato += `\n${texto}`; caso.respuestas = {}; caso.tramite = null; caso.seguir = false; return avanzar(); }
+  if (!o || o.tipo !== 'seguimiento') burbuja('No pude responder ahora. Intenta de nuevo en un momento o llama a la línea gratuita del Ministerio de Justicia.');
+  else {
+    const nodo = responderSeguimiento(o, hilo);
+    nodo.scrollIntoView({ block: 'start', behavior: quieto() ? 'auto' : 'smooth' });
+    if (!o.otro_problema) caso.relato += texto ? `\n${texto}` : '';
+  }
+  seguirConversando();
 }
 
 /** La persona eligió otra opción (otro trámite): se pide su detalle sin perder lo ya contado. */
@@ -90,6 +110,7 @@ async function avanzar() {
       if (s === 20) b.insertAdjacentHTML('beforeend', '<p>Está tardando un poco. Si es urgente, llama al <a href="tel:123">123</a>.</p>');
     }, 1000);
   }, 400);
+  await Promise.race([ubicacionLista, new Promise((r) => setTimeout(r, 8000))]);
   const o = await orientar(mio.relato, mio.respuestas, ubicacion);
   clearTimeout(espera); clearInterval(reloj);
   $('.espera', hilo)?.remove();
@@ -107,7 +128,14 @@ async function avanzar() {
       if (ev.target.closest('[data-a="otro"]')) { caso = null; hilo.innerHTML = ''; $('#zona-cuadro').hidden = false; $('#relato')?.focus(); }
       const op = ev.target.closest('[data-tramite]');
       if (op) elegir(op.dataset.tramite, op.dataset.titulo);
+      const alt = ev.target.closest('[data-opcion]');
+      if (alt) {
+        burbuja(e(`Quiero ir a: ${alt.dataset.autoridad}. ¿Qué pasa allá?`), 'persona');
+        $('#zona-cuadro').hidden = true;
+        seguimiento('', Number(alt.dataset.opcion));
+      }
     });
+    if (o.tramite && o.tramite !== 'remitir_persona') mio.tramite = o.tramite;
     seguirConversando();
     nodo.scrollIntoView({ block: 'start', behavior: quieto() ? 'auto' : 'smooth' });
     $('#res-titulo', nodo)?.focus({ preventScroll: true });

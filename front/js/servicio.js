@@ -27,6 +27,13 @@ async function conversar(relato, respuestas, ubicacion, sugerida) {
   return null;
 }
 
+/** Pregunta de seguimiento o elección de una opción sobre un caso ya orientado. */
+export async function seguirCaso(relato, tramite, texto, opcion, ubicacion = {}) {
+  return pedir('/v1/chat', { method: 'POST', base: cfg().chat, body: JSON.stringify({
+    mensajes: [{ rol: 'persona', texto: anonimizar(relato) }], ubicacion,
+    seguimiento: { tramite, texto: anonimizar(texto || ''), ...(Number.isInteger(opcion) ? { opcion } : {}) } }) });
+}
+
 /** Sedes cercanas del catálogo del back, por coordenadas o municipio. Nunca se envía el relato. */
 export async function sedesCercanas(tipo, ubicacion) {
   const q = new URLSearchParams({ tipo, ...Object.fromEntries(Object.entries(ubicacion).filter(([, v]) => v != null && v !== '')) });

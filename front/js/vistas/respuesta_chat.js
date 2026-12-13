@@ -2,7 +2,6 @@
 // Todo texto pasa por e(); las URL solo se aceptan si son http(s).
 import { $, e, icono } from '../util.js';
 import { LINEAS } from '../motor/rutas.js';
-import { sedesCercanas } from '../servicio.js';
 
 const URGENTE = {
   vida: ['No tienes que pasar por esto a solas', 'Llama ahora a la línea 106 o al 123. Te escucha una persona, es gratis y atiende todo el día.'],
@@ -25,28 +24,44 @@ function mapa(s) {
     <p><a href="https://www.openstreetmap.org/directions?to=${lat},${lon}" target="_blank" rel="noreferrer">Cómo llegar${icono('externo')}<span class="sr"> (abre otra página)</span></a></p>`;
 }
 
+const TIPO = { comisaria_familia: 'Comisaría de Familia', inspeccion_policia: 'Inspección de Policía', denuncia_policia: 'Policía', icbf: 'ICBF', casa_justicia: 'Casa de Justicia' };
+
 function sedesHtml(sedes, conMapa = true) {
   if (!sedes?.length) return '';
   const [p, ...resto] = sedes;
-  const fila = (s) => `<li><strong>${e(s.nombre)}</strong><br>${e(s.direccion || '')}${s.municipio ? `<br>${e(s.municipio)}` : ''}${s.telefono ? `<br>Teléfono: <a href="tel:${e(String(s.telefono).replace(/[^\d+]/g, ''))}">${e(s.telefono)}</a>` : ''}</li>`;
+  const fila = (s) => `<li>${TIPO[s.tipo] && !s.nombre.toLowerCase().includes(TIPO[s.tipo].slice(0, 6).toLowerCase()) ? `${e(TIPO[s.tipo])} ` : ''}<strong>${e(s.nombre)}</strong><br>${e(s.direccion || '')}${s.municipio ? `<br>${e(s.municipio)}` : ''}${s.telefono ? `<br>Teléfono: <a href="tel:${e(String(s.telefono).replace(/[^\d+]/g, ''))}">${e(s.telefono)}</a>` : ''}</li>`;
   return `<ul class="sedes">${fila(p)}</ul>${conMapa ? mapa(p) : ''}${resto.length ? `<details><summary>Otras ${resto.length} cerca</summary><ul class="sedes">${resto.map(fila).join('')}</ul></details>` : ''}
     <p class="menor">Datos abiertos del Estado. Confirma horario antes de ir.</p>`;
 }
 
-// Siempre hay más de una salida: la recomendada, las otras autoridades posibles y los otros problemas contados.
-const SEDE_DE = { comisaria_familia: 'comisaria_familia', inspeccion_policia: 'inspeccion_policia', centro_conciliacion: 'centro_conciliacion',
-  conciliador_equidad_juez_paz: 'casa_justicia', notaria: 'notaria', fiscalia: 'fiscalia_ura', policia: 'denuncia_policia',
-  icbf_defensoria_familia: 'icbf', consultorio_juridico: 'consultorio_juridico', juez: 'consultorio_juridico' };
-
+// Siempre hay más de una salida: cada opción se puede tocar y el chat explica qué pasa allá, si sale bien y si no.
 function opcionesHtml(o) {
   const ops = o.opciones || [];
   if (ops.length < 2) return '';
-  const tarjeta = (x, i) => {
-    if (x.tipo === 'principal') return `<li class="opcion opcion--principal"><strong>${e(x.autoridad)}</strong><span>Recomendada: ${e(x.titulo)}. Abajo tienes el paso a paso.</span></li>`;
+  const tarjeta = (x) => {
     if (x.tipo === 'otro_problema') return `<li class="opcion"><button type="button" class="opcion__btn" data-tramite="${e(x.tramite)}" data-titulo="${e(x.titulo)}"><strong>${e(x.titulo)}</strong><span>${e(x.autoridad)} · también lo contaste. Ver sus pasos</span></button></li>`;
-    return `<li class="opcion"><button type="button" class="opcion__btn" data-alt="${i}"><strong>${e(x.autoridad)}</strong><span>${e(x.cuando || 'Otra puerta posible')}</span></button><div class="opcion__det" id="alt-${i}" hidden></div></li>`;
+    const i = x.tipo === 'principal' ? -1 : (o.alternativas || []).findIndex((a) => a.autoridad === x.autoridad);
+    const texto = x.tipo === 'principal' ? `Recomendada: ${x.titulo}.` : (x.cuando || 'Otra puerta posible.');
+    return `<li class="opcion${x.tipo === 'principal' ? ' opcion--principal' : ''}"><button type="button" class="opcion__btn" data-opcion="${i}" data-autoridad="${e(x.autoridad)}"><strong>${e(x.autoridad)}</strong><span>${e(texto)} Toca para saber qué pasa allá.</span></button></li>`;
   };
-  return `<section><h3>Tienes ${ops.length} opciones</h3><ul class="opciones-chat">${ops.map(tarjeta).join('')}</ul></section>`;
+  return `<section><h3>Tienes ${ops.length} opciones</h3><p class="menor">Toca una y te explico qué pasa si vas allá.</p><ul class="opciones-chat">${ops.map(tarjeta).join('')}</ul></section>`;
+}
+
+/** Respuesta a una pregunta de seguimiento o a una opción elegida: qué hacer, si sale bien, si no, y dónde queda. */
+export function responderSeguimiento(o, hilo) {
+  const nodo = document.createElement('div');
+  nodo.className = 'burbuja burbuja--sistema seguimiento';
+  nodo.innerHTML = `<span class="sr">Sistema: </span>
+    ${o.emergencia ? `<p class="urgente"><strong>Si estás en peligro, llama ya:</strong> ${(o.lineas || ['123']).map(linea).join('')}</p>` : ''}
+    <p><strong>${e(o.autoridad)}</strong></p>
+    ${o.respuesta ? `<p>${conTel(o.respuesta)}</p>` : ''}
+    ${o.pasos?.length ? `<h3>Qué hacer ahora</h3><ol class="pasos-simples">${o.pasos.map((x) => `<li>${conTel(x)}</li>`).join('')}</ol>` : ''}
+    ${o.si_sale_bien ? `<p><strong>Si te resuelven:</strong> ${conTel(o.si_sale_bien)}</p>` : ''}
+    ${o.si_no_sale ? `<p><strong>Si no te resuelven:</strong> ${conTel(o.si_no_sale)}</p>` : ''}
+    ${o.sedes?.length ? `<h3>La más cercana</h3>${sedesHtml(o.sedes)}` : ''}
+    <p class="menor">Es orientación, no asesoría jurídica. Puedes seguir preguntando abajo.</p>`;
+  hilo.append(nodo);
+  return nodo;
 }
 
 export function responderChat(o, hilo, segundos) {
@@ -76,8 +91,7 @@ export function responderChat(o, hilo, segundos) {
         ${o.normas?.length ? `<details><summary>Normas en que se basa (${o.normas.length})</summary><ul class="normas">${o.normas.map((n) => `<li>${enlace(n.url, `${n.norma}${n.articulo ? `, ${n.articulo}` : ''}`)}</li>`).join('')}</ul></details>` : ''}</section>
       ${opcionesHtml(o)}
       ${(t.llevar || []).length && !o.pasos_simples?.length ? `<section><h3>Qué llevar</h3><ul class="llevar">${t.llevar.map((x) => `<li><label><input type="checkbox"> ${e(x)}</label></li>`).join('')}</ul></section>` : ''}
-      ${o.tramite_probable || !o.sedes ? '' : `<section class="no-imprimir"><h3>${o.sedes.length ? 'La oficina más cercana y otras' : 'Dónde queda'}</h3><div id="sedes-chat" aria-live="polite">${sedesHtml(o.sedes, !o.pasos_simples?.length) || `<p>Dinos dónde estás para mostrarte la sede más cercana.</p>
-        <p><button type="button" class="btn btn--azul" data-a="ubicar">Usar mi ubicación</button></p>${formMunicipio()}`}</div></section>`}
+      ${o.sedes?.length && !o.tramite_probable ? `<section class="no-imprimir"><h3>La oficina más cercana y otras</h3>${sedesHtml(o.sedes, !o.pasos_simples?.length)}</section>` : ''}
       <details><summary>Todo el trámite paso a paso</summary>
         ${o.pasos?.length ? `<ol class="pasos">${o.pasos.map((x) => `<li>${e(x)}</li>`).join('')}</ol>` : ''}
         ${o.llevar_todo?.length ? `<h4>Lista completa de documentos</h4>${lista(o.llevar_todo)}` : ''}
@@ -109,49 +123,6 @@ export function responderChat(o, hilo, segundos) {
       u.lang = 'es-CO'; u.rate = 0.9; u.onend = () => { et.textContent = 'Escuchar los pasos'; };
       voz.speak(u); et.textContent = 'Detener';
     }
-    if (a === 'ubicar') ubicar(o.tipo_sede || 'consultorio_juridico', $('#sedes-chat', nodo));
-    const alt = ev.target.closest('[data-alt]');
-    if (alt) {
-      const x = o.opciones[Number(alt.dataset.alt)], det = $(`#alt-${alt.dataset.alt}`, nodo);
-      det.hidden = !det.hidden;
-      alt.setAttribute('aria-expanded', String(!det.hidden));
-      if (!det.hidden && !det.innerHTML) {
-        det.innerHTML = `<p>${e(x.cuando || '')}</p><div class="sedes-alt" aria-live="polite">${o.municipio ? '<p>Buscando sedes…</p>' : formMunicipio()}</div>`;
-        const caja = $('.sedes-alt', det), tipo = SEDE_DE[x.puerta] || 'consultorio_juridico';
-        if (o.municipio) porMunicipio(tipo, caja, o.municipio);
-        det.addEventListener('submit', (ev2) => { if (!ev2.target.matches('.sede-muni')) return; ev2.preventDefault(); porMunicipio(tipo, caja, $('input', ev2.target).value.trim()); });
-      }
-    }
-  });
-  nodo.addEventListener('submit', (ev) => {
-    if (!ev.target.matches('.sede-muni') || ev.target.closest('.opcion__det')) return;
-    ev.preventDefault();
-    porMunicipio(o.tipo_sede || 'consultorio_juridico', $('#sedes-chat', nodo), $('input', ev.target).value.trim());
   });
   return nodo;
-}
-
-function ubicar(tipo, caja) {
-  if (!navigator.geolocation) { caja.innerHTML = '<p>Tu navegador no comparte la ubicación. Pregunta en la alcaldía de tu municipio.</p>'; return; }
-  caja.innerHTML = '<p>Buscando la sede más cercana…</p>';
-  // La ubicación solo se usa para esta búsqueda y no se guarda.
-  navigator.geolocation.getCurrentPosition(async ({ coords }) => {
-    try {
-      const sedes = await sedesCercanas(tipo, { lat: coords.latitude.toFixed(4), lon: coords.longitude.toFixed(4) });
-      caja.innerHTML = sedesHtml(sedes) || '<p>No tenemos sedes de este tipo cerca en los datos públicos. Pregunta en la alcaldía.</p>';
-    } catch { caja.innerHTML = '<p>No pudimos buscar sedes ahora. Intenta más tarde.</p>'; }
-  }, () => { caja.innerHTML = `<p>No pudimos usar tu ubicación. Escribe tu municipio:</p>${formMunicipio()}`; }, { timeout: 10000 });
-}
-
-let nForm = 0;
-const formMunicipio = () => { const id = `muni-${++nForm}`; return `<form class="sede-muni sede-form" novalidate><label for="${id}">Tu municipio</label>
-  <input id="${id}" autocomplete="address-level2"><button class="btn btn--linea">Buscar sedes</button></form>`; };
-
-async function porMunicipio(tipo, caja, municipio) {
-  if (municipio.length < 3) { caja.insertAdjacentHTML('beforeend', '<p class="cuadro__error">Escribe el nombre de tu municipio.</p>'); return; }
-  caja.innerHTML = '<p>Buscando…</p>';
-  try {
-    const sedes = await sedesCercanas(tipo, { municipio });
-    caja.innerHTML = sedesHtml(sedes) || `<p>No encontramos sedes en ${e(municipio)} en los datos públicos. Pregunta en la alcaldía.</p>${formMunicipio()}`;
-  } catch { caja.innerHTML = `<p>No pudimos buscar sedes ahora. Intenta más tarde.</p>${formMunicipio()}`; }
 }
