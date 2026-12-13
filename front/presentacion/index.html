@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>¿A qué puerta toco? · Presentación de MemeCorp</title>
+<meta name="description" content="Presentación del prototipo Mi Justicia de MemeCorp para el reto ¿A qué puerta toco? del GovTech Hackathon 2026.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#121418">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23121418'/%3E%3Cpath d='M81 30A38 38 0 1 0 81 74' fill='none' stroke='%23FF9500' stroke-width='12' stroke-linecap='round'/%3E%3Cpath d='M35 70V53a7.5 7.5 0 0 1 15 0v17M50 53a7.5 7.5 0 0 1 15 0v17' fill='none' stroke='%23FFAA00' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="../fuentes/nunito-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<svg width="0" height="0" class="sr" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-ambar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFAA00"/><stop offset="1" stop-color="#FF7700"/></linearGradient>
+    <symbol id="logo" viewBox="0 0 100 100">
+      <path d="M81.1 30.2A38 38 0 1 0 81.1 73.8" fill="none" stroke="url(#g-ambar)" stroke-width="12" stroke-linecap="round"/>
+      <path d="M35 70V53a7.5 7.5 0 0 1 15 0v17M50 53a7.5 7.5 0 0 1 15 0v17" fill="none" stroke="url(#g-ambar)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M36 35Q50 24 66 31" fill="none" stroke="#00E5FF" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="barra">
+  <a class="barra__marca" href="../"><svg aria-hidden="true"><use href="#logo"/></svg> MemeCorp <small>· ¿A qué puerta toco?</small></a>
+  <button class="btn" type="button" id="b-notas" aria-pressed="true" aria-controls="notas"><span aria-hidden="true">🗒</span><span class="txt">Notas</span></button>
+  <button class="btn" type="button" id="b-pantalla"><span aria-hidden="true">⛶</span><span class="txt">Pantalla completa</span></button>
+  <a class="btn btn--ambar" href="memecorp-pitch.pdf" download="MemeCorp - A que puerta toco - presentacion.pdf"><span aria-hidden="true">⬇</span><span class="txt">Descargar PDF</span></a>
+</header>
+
+<main>
+<div class="escenario">
+<div class="marco" id="marco">
+<div class="mazo" id="mazo" aria-roledescription="carrusel" aria-label="Diapositivas">
+
+<!-- 1 · Portada -->
+<section class="slide portada" aria-roledescription="diapositiva" aria-label="1 de 9: Portada">
+  <p class="eyebrow">Reto MinJusticia · Track Justicia</p>
+  <h1 class="titulo">¿A qué <em>puerta</em> toco?</h1>
+  <p class="lead">Mi Justicia: cuentas tu problema con tus palabras y te decimos a qué autoridad ir, por qué y qué llevar.</p>
+  <div class="chips"><span class="chip">GovTech Hackathon 2026</span><span class="chip">Bogotá, Colombia</span><span class="chip">Prototipo, no es un sitio oficial</span></div>
+  <svg class="logo-grande" aria-hidden="true"><use href="#logo"/></svg>
+  <div class="slide__pie"><span><b>MemeCorp AI</b> · Unidad mínima de transmisión, máxima velocidad de adopción.</span><span>01</span></div>
+  <aside>Somos MemeCorp, de Bogotá. Este es Mi Justicia, nuestra respuesta al reto «¿A qué puerta toco?» del Ministerio de Justicia.</aside>
+</section>
+
+<!-- 2 · Problema -->
+<section class="slide" aria-roledescription="diapositiva" aria-label="2 de 9: El problema">
+  <p class="eyebrow">El problema</p>
+  <h2 class="titulo">La persona no sabe a qué autoridad acudir, y <em>se rinde</em>.</h2>
+  <div class="dos">
+    <div>
+      <p class="cifra">48,9 %</p>
+      <p class="cifra-texto">de las personas con un problema jurídico no hizo nada para resolverlo.</p>
+    </div>
+    <ol class="lista-num">
+      <li><b>1</b><span>Llega a la entidad equivocada y pierde el viaje.</span></li>
+      <li><b>2</b><span>Le inadmiten la demanda por no conciliar antes (Ley 2220 de 2022).</span></li>
+      <li><b>3</b><span>Para preguntar tendría que traducir su problema a categorías jurídicas que no conoce.</span></li>
+    </ol>
+  </div>
+  <p class="fuente">Fuente: DANE, Encuesta de Convivencia y Seguridad Ciudadana 2024 (problemas de 2022 y 2023).</p>
+  <div class="slide__pie"><span><b>MemeCorp</b> · ¿A qué puerta toco?</span><span>02</span></div>
+  <aside>Una persona tiene un problema con un arriendo, una deuda o la cuota de su hijo, y no sabe a qué autoridad ir. Llega a la entidad equivocada, le inadmiten la demanda por no conciliar antes o se rinde. Casi la mitad de quienes tienen un problema jurídico no hace nada.</aside>
+</section>
+
+<!-- 3 · Campo -->
+<section class="slide" aria-roledescription="diapositiva" aria-label="3 de 9: Lo que aprendimos en campo">
+  <p class="eyebrow">Lo que aprendimos en campo</p>
+  <h2 class="titulo">Preguntamos a abogados qué casos llegan más: <em>alimentos</em> encabeza la lista.</h2>
+  <div class="dos">
+    <div>
+      <p class="lead">Con sus casos ambiguos y con los mentores del Track Justicia armamos las pruebas del motor.</p>
+    </div>
+    <ul class="barras" aria-label="Solicitudes de conciliación 2021 a 2025">
+      <li><span>Alimentos para hijos <b>132.729</b></span><i class="w100"></i></li>
+      <li class="cian"><span>Daños entre particulares <b>74.899</b></span><i class="w56"></i></li>
+      <li class="cian"><span>Arriendo de vivienda <b>53.245</b></span><i class="w40"></i></li>
+    </ul>
+  </div>
+  <p class="fuente">Solicitudes de conciliación por tema, 2021 a 2025. Análisis del equipo sobre datos abiertos de datos.gov.co.</p>
+  <div class="slide__pie"><span><b>MemeCorp</b> · ¿A qué puerta toco?</span><span>03</span></div>
+  <aside>Les preguntamos a abogados qué casos llegan más. Alimentos encabeza la lista. Con sus casos ambiguos y con los mentores del Track Justicia armamos las pruebas.</aside>
+</section>
+
+<!-- 4 · Cómo funciona -->
+<section class="slide" aria-roledescription="diapositiva" aria-label="4 de 9: Cómo funciona">
+  <p class="eyebrow">Cómo funciona</p>
+  <h2 class="titulo">La IA escucha. <em>Las reglas deciden.</em></h2>
+  <div class="flujo">
+    <div class="paso"><small>1 · Persona</small><h3>Cuenta su problema</h3><p>Con sus palabras, sin elegir una categoría jurídica.</p></div>
+    <div class="flecha" aria-hidden="true">→</div>
+    <div class="paso"><small>2 · Agente de IA</small><h3>Extrae los hechos</h3><p>No decide. Si faltan datos, pregunta: máximo cinco preguntas.</p></div>
+    <div class="flecha" aria-hidden="true">→</div>
+    <div class="paso paso--clave"><small>3 · Motor de reglas</small><h3>Elige la puerta</h3><p>Reglas escritas desde normas oficiales. Cada una cita su ley.</p></div>
+    <div class="flecha" aria-hidden="true">→</div>
+    <div class="paso"><small>4 · Respuesta</small><h3>Autoridad, por qué y qué llevar</h3><p>En lenguaje claro, con la norma enlazada.</p></div>
+  </div>
+  <div class="salida"><span class="chip chip--ambar">Mismos hechos, misma respuesta</span><span class="chip chip--cian">Sin certeza → una persona</span></div>
+  <div class="slide__pie"><span><b>MemeCorp</b> · ¿A qué puerta toco?</span><span>04</span></div>
+  <aside>La persona cuenta su problema con sus palabras. Un agente de IA extrae solo los hechos; no decide. Decide un motor de reglas escrito a partir de normas oficiales, y cada regla cita su ley. Los mismos hechos dan siempre la misma respuesta. Si no hay certeza, no inventamos: la remitimos a una persona.</aside>
+</section>
+
+<!-- 5 · Caso 1 -->
+<section class="slide" aria-roledescription="diapositiva" aria-label="5 de 9: Caso 1, violencia y cuota">
+  <p class="eyebrow">Caso 1 · Un relato, dos puertas</p>
+  <div class="dos">
+    <div class="chat">
+      <p class="burbuja">mi ex me golpea y no me da plata para mi hijo</p>
+      <p class="lead">El motor separa los dos problemas y responde a cada uno, con su norma.</p>
+    </div>
+    <div class="chat">
+      <div class="respuesta">
+        <small>Ve a</small>
+        <h3>Comisaría de Familia</h3>
+        <p>Atiende la violencia en la familia y puede ordenar medidas para protegerte. Si estás en peligro ahora, llama al 123.</p>
+        <span class="ley">Ley 2126 de 2021, art. 5 · Ley 294 de 1996</span>
+        <ul class="llevar"><li>Tu documento de identidad</li><li>Nombre y datos de quien te agrede</li><li>Mensajes, fotos o denuncias, si las tienes</li></ul>
+      </div>
+      <div class="respuesta respuesta--persona">
+        <small>También</small>
+        <h3>Cuota de alimentos</h3>
+        <p>En la misma Comisaría puedes pedir que fijen una cuota provisional.</p>
+        <span class="ley">Ley 2126 de 2021, art. 13, núm. 10</span>
+      </div>
+    </div>
+  </div>
+  <div class="slide__pie"><span><b>MemeCorp</b> · ¿A qué puerta toco?</span><span>05</span></div>
+  <aside>[En el prototipo, escribir: «mi ex me golpea y no me da plata para mi hijo».] Aquí salen dos puertas: la Comisaría de Familia, para la protección, con la Ley 2126 de 2021, y la cuota de alimentos, que se puede pedir en la misma comisaría. Con pasos y qué llevar.</aside>
+</section>
+
+<!-- 6 · Caso 2 -->
+<section class="slide" aria-roledescription="diapositiva" aria-label="6 de 9: Caso 2, deuda sin documento">
+  <p class="eyebrow">Caso 2 · Si faltan datos, pregunta</p>
+  <div class="dos">
+    <div class="chat">
+      <p class="burbuja">le presté plata a un amigo por Nequi y no me paga</p>
+      <div class="pregunta">¿Quien te debe firmó algún documento?
+        <div class="opciones"><span>Sí, hay un documento</span><span class="si">No, solo mensajes</span><span>No sé</span></div>
+      </div>
+    </div>
+    <div class="rama">
+      <div><span class="etq">Si responde «No»</span>
+        <div class="respuesta"><small>Ve a</small><h3>Centro de conciliación</h3><p>Primero se intenta un acuerdo; la ley lo pide antes de ir al juez. En consultorios jurídicos es gratis.</p><span class="ley">Ley 2220 de 2022, arts. 67 y 68</span></div>
+      </div>
+      <div><span class="etq">Si responde «No sé»</span>
+        <div class="respuesta respuesta--persona"><small>Sin certeza</small><h3>Una persona que te oriente</h3><p>No adivinamos. La remitimos para que no pierda el viaje, con lo que debe llevar.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="slide__pie"><span><b>MemeCorp</b> · ¿A qué puerta toco?</span><span>06</span></div>
+  <aside>[En el prototipo, escribir: «le presté plata a un amigo por Nequi y no me paga».] Si faltan datos, pregunta: ¿firmó algún documento? Si no, va a un centro de conciliación, por la Ley 2220 de 2022. Si la persona no sabe, la remite a alguien que la oriente.</aside>
+</section>
+
+<!-- 7 · Resultados -->
+<section class="slide" aria-roledescription="diapositiva" aria-label="7 de 9: Resultados">
+  <p class="eyebrow">Lo medimos</p>
+  <h2 class="titulo">Acierta la puerta sin <em>inventar</em> normas.</h2>
+  <div class="tres">
+    <div class="tarjeta"><p class="cifra">93 %</p><h3>84 de 90 relatos</h3><p>bien orientados: relato → modelo → reglas. Meta del reto: 85 %.</p></div>
+    <div class="tarjeta"><p class="cifra cifra--cian">0</p><h3>normas inventadas</h3><p>La norma la pone la regla, no el modelo.</p></div>
+    <div class="tarjeta"><p class="cifra">&lt;4 s</p><h3>por respuesta</h3><p>p95 de 3,75 s. Meta del reto: menos de 2 minutos para saber a dónde ir.</p></div>
+  </div>
+  <p class="fuente">Banco de casos del equipo con claude-haiku-5-5, 13 de diciembre de 2026. Con solo reglas, los relatos coloquiales pasaron de 5/20 a 19/20. Son casos propios: falta el set ciego del consultorio jurídico.</p>
+  <div class="slide__pie"><span><b>MemeCorp</b> · ¿A qué puerta toco?</span><span>07</span></div>
+  <aside>Lo medimos: 84 de 90 relatos bien orientados, 93 %, sin una sola norma inventada y en menos de cuatro segundos. Son casos de nuestro equipo; el siguiente paso es el set ciego del consultorio jurídico.</aside>
+</section>
+
+<!-- 8 · Confianza y viabilidad -->
+<section class="slide" aria-roledescription="diapositiva" aria-label="8 de 9: Confianza y viabilidad">
+  <p class="eyebrow">Confianza y viabilidad</p>
+  <h2 class="titulo">Lista para que el Ministerio la <em>adopte</em>.</h2>
+  <div class="cuatro">
+    <div class="tarjeta"><span class="icono" aria-hidden="true">⚖️</span><h3>Orienta, no asesora</h3><p>Sugiere la puerta y explica por qué. No decide por la persona.</p></div>
+    <div class="tarjeta"><span class="icono" aria-hidden="true">🔒</span><h3>Sin datos personales</h3><p>No guarda el relato ni usa datos reales (Ley 1581 de 2012).</p></div>
+    <div class="tarjeta"><span class="icono" aria-hidden="true">🧩</span><h3>Independiente</h3><p>No depende de los sistemas del Ministerio. Reglas versionadas y revisables.</p></div>
+    <div class="tarjeta"><span class="icono" aria-hidden="true">🚨</span><h3>Primero la vida</h3><p>Ante riesgo, muestra las líneas 123, 155 y 141 antes que cualquier ruta.</p></div>
+  </div>
+  <div class="slide__pie"><span><b>MemeCorp</b> · ¿A qué puerta toco?</span><span>08</span></div>
+  <aside>No guarda datos personales, no depende de los sistemas del Ministerio y, si hay riesgo para la vida, muestra las líneas 123 y 155.</aside>
+</section>
+
+<!-- 9 · Cierre -->
+<section class="slide cierre" aria-roledescription="diapositiva" aria-label="9 de 9: Cierre">
+  <svg class="logo-mediano" aria-hidden="true"><use href="#logo"/></svg>
+  <h2 class="titulo">¿A qué puerta toco? <em>Ahora lo sabes.</em></h2>
+  <p class="lead">Orientamos; no damos asesoría jurídica. Cada sugerencia se puede comprobar en la norma que cita.</p>
+  <p class="enlace-grande">starr-priceable-lisha.ngrok-free.dev</p>
+  <div class="slide__pie"><span><b>MemeCorp AI</b> · Bogotá, Colombia</span><span>09</span></div>
+  <aside>Orientamos; no damos asesoría jurídica. ¿A qué puerta toco? Ahora lo sabes.</aside>
+</section>
+
+</div>
+</div>
+</div>
+
+<nav class="controles" aria-label="Navegación de diapositivas">
+  <button class="btn" type="button" id="b-ant" aria-label="Diapositiva anterior">←</button>
+  <span class="contador" id="contador" aria-live="polite">1 / 9</span>
+  <button class="btn" type="button" id="b-sig" aria-label="Diapositiva siguiente">→</button>
+</nav>
+
+<section class="notas" id="notas" aria-labelledby="t-notas">
+  <h2 id="t-notas">Guion para decir</h2>
+  <p id="texto-notas"></p>
+</section>
+</main>
+
+<script src="deck.js"></script>
+</body>
+</html>

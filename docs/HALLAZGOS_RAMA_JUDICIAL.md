@@ -4,7 +4,7 @@
 
 Este repositorio es público. Por eso aquí no aparecen el radicado, las partes, la placa ni el enlace al expediente.
 
-**Límite de este documento:** el audio del video no está transcrito. Lo que sigue sale de las pantallas que se ven en el video (0:00 a 3:32) y de las pruebas hechas en las plataformas. Entre 3:32 y 5:40 la cámara solo muestra una libreta: lo que se dijo ahí falta por recoger.
+**Límite de este documento:** el audio se transcribió con un modelo automático en un computador del equipo. Hay ruido y partes que no se entienden, sobre todo entre 4:15 y 5:00. No distingue quién habla. Lo que aquí se atribuye al audio es un resumen y conviene confirmarlo con la Rama Judicial.
 
 ## 1. Lo que hace hoy la persona, según el video
 
@@ -20,13 +20,24 @@ Este repositorio es público. Por eso aquí no aparecen el radicado, las partes,
 
 **La necesidad de fondo:** la CPNU avisa que hubo un auto, pero para leerlo hay que ir a otra plataforma y buscarlo a mano con la fecha y el despacho. Con 200 procesos por persona, ese cruce es el trabajo que se debe quitar.
 
+### Lo que agrega el audio
+
+| Minuto | Qué se dijo | Qué implica |
+|---|---|---|
+| 0:24 a 0:44 | En Publicaciones se busca por juzgado. En la CPNU se busca por radicado. | Confirma el cruce: el hub debe traducir el radicado a despacho y fecha. |
+| 2:20 a 3:07 | El despacho llena cada día una planilla con radicado, tipo de proceso, partes y actuación, y le pone la fecha en que sale al público. | La planilla del estado es una segunda forma de encontrar el proceso. |
+| 3:07 a 3:20 | La planilla no está estandarizada. Unos despachos ponen en ella el enlace a la providencia; otros suben los PDF aparte. | Hay que buscar el auto en dos lugares: los enlaces de la planilla y la lista de archivos. |
+| 3:39 a 4:08 | Los memoriales son otro tema: unos llegan por correo y otros por otras plataformas. Aquí interesa sobre todo lo que el juez le comunica al abogado. | Las decisiones del despacho van primero. Los memoriales van en un segundo nivel. |
+| 4:30 a 4:50 | El ciudadano también consulta el estado de su proceso, con el mismo radicado. | Es un segundo público posible. No cambia el alcance de este reto. |
+| 5:03 a 5:30 | Son dos necesidades distintas: seguir actuaciones y saber a dónde ir. La segunda es una etapa inicial, anterior al proceso judicial. | Respalda mantener «¿A qué puerta toco?» y «Mis procesos al día» como secciones separadas. |
+
 ## 2. Cruce comprobado con un proceso real
 
 | Paso | Resultado |
 |---|---|
-| CPNU (a través de Croma) | Auto del 5 de noviembre, anotación «Admite llamamiento», y fijación en estado del 6 de noviembre. |
-| Publicaciones, con ese despacho y esas fechas | «Notificación por Estado No. 168 de 06 de noviembre de 2026». |
-| Detalle de la publicación | Contiene un PDF con el año y número del proceso y el nombre «AutoAdmiteLlamamiento…». |
+| CPNU (a través de Croma) | Un auto, con una anotación breve de lo que decidió, y su fijación en estado al día siguiente. |
+| Publicaciones, con ese despacho y esas fechas | La notificación por estado de ese mismo día. |
+| Detalle de la publicación | Contiene un PDF con el año y número del proceso, y un nombre que coincide con la anotación de la CPNU. |
 
 El cruce se puede automatizar sin iniciar sesión. Es una sola prueba, con un solo despacho: falta repetirla con más.
 
@@ -35,7 +46,7 @@ El cruce se puede automatizar sin iniciar sesión. Es una sola prueba, con un so
 1. El radicado trae el despacho: sus primeros 12 dígitos son el código, y los 2 primeros son el departamento.
 2. La búsqueda de Publicaciones acepta los filtros en la dirección (GET): `action=busqueda`, `idDepto`, `idEntidad`, `idEspecialidad`, `idDespacho`, `fechaInicio`, `fechaFin`. Cada uno lleva el prefijo del portlet.
 3. Con la fecha de «Fijación estado» de la CPNU se pide solo ese despacho y ese día.
-4. En el detalle se busca el archivo del proceso.
+4. En el detalle se busca el archivo del proceso. Si no está, se buscan los enlaces dentro de la planilla del estado.
 
 ### Cuidados
 
@@ -102,5 +113,5 @@ El hub necesita:
 3. ¿Hay una regla para nombrar los PDF del estado, o cada despacho decide?
 4. ¿Hay despachos que publican en otro sitio o que no registran la fijación en la CPNU?
 5. ¿Qué frecuencia de consulta aceptan la CPNU y Publicaciones para unos 400 procesos al día?
-6. ¿Qué debe ir primero en «requiere atención»: autos que requieren, audiencias, traslados o accesos vencidos?
+6. Dentro de lo que comunica el juez, ¿qué debe ir primero en «requiere atención»: autos que requieren, audiencias o traslados?
 7. ¿Qué le falta a la hoja de cálculo para dejar de usarla?

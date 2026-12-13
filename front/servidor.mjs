@@ -8,7 +8,7 @@ const raiz = process.env.SITIO || path.dirname(fileURLToPath(import.meta.url)); 
 const puerto = Number(process.argv[2] || process.env.PORT || 4173);
 const TIPOS = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
-  '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8',
+  '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.pdf': 'application/pdf',
 };
 
 // /v1/* va al chat (puerta/chat.py): una sola dirección para el front y el chat, también detrás de un túnel.
@@ -35,4 +35,4 @@ http.createServer(async (q, r) => {
   } catch {
     r.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }).end('No encontrado');
   }
-}).listen(puerto, '127.0.0.1', () => console.log(`Hub Justicia en http://localhost:${puerto}`));
+}).listen(puerto, '127.0.0.1', () => console.log(`Mi Justicia en http://localhost:${puerto}`));
