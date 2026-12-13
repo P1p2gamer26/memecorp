@@ -49,6 +49,8 @@ El front está preparado para un back que falla. `node pruebas/integracion.mjs` 
 
 **Front sin compilación ni dependencias.** Cabe en un Space estático gratuito de Hugging Face y no trae paquetes de terceros que auditar.
 
+**Estadísticas de la V2 desde ClickHouse, solo lectura.** La pestaña Estadísticas de la V2 (`v2/stats/estadisticas.mjs`) consulta la misma tabla `casos` de ClickHouse que llena la V1, con una credencial que solo lee y los mismos agregados (mínimo 5 y redondeo a 5). La V2 guarda sus decisiones en Neon y no escribe en ClickHouse. Las coordenadas y los títulos van en `v2/stats/estadisticas-base.json` porque Render solo despliega `v2/`.
+
 **Una sola base analítica.** Para guardar resultados de pruebas basta una de las dos que el equipo ha considerado, MotherDuck o ClickHouse. Guarda identificador del caso, ruta esperada, ruta obtenida, tiempo y versión del modelo. Nunca el relato de una persona real.
 
 ## Conectores de procesos

@@ -67,6 +67,7 @@ Los PR de forks no reciben secretos. Un job que los necesite debe ir con `if: gi
    - `ANTHROPIC_API_KEY`: la clave de Render.
    - `DATABASE_URL`: la cadena pooled de `pruebas` con el rol `puerta_app` y la base `puerta`.
    - `RELATO_KEY`: 32 bytes en base64.
+   - `CLICKHOUSE_URL` y `CLICKHOUSE_LEE`: la URL HTTPS de ClickHouse Cloud y un `usuario:clave` **de solo lectura** sobre `casos`, para la pestaña Estadísticas. No uses `CLICKHOUSE_ESCRIBE` en la V2. En un servicio que ya existe, agrégalas a mano en *Environment*, porque el blueprint no las crea solo. Sin ellas, `/api/estadisticas` responde 503 y el resto de la app sigue igual.
 3. Despliega en cada push a la rama `v2` (servicio en `v2/`, arranca con `node server.mjs`, escucha en `0.0.0.0` y `PORT`; salud en `/api/salud`).
 
 

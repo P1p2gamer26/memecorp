@@ -47,6 +47,7 @@ Cada push a `main` ejecuta el workflow [deploy.yml](.github/workflows/deploy.yml
 
 ## Notas
 
+- La pestaña Estadísticas de la V2 necesita `CLICKHOUSE_URL` y `CLICKHOUSE_LEE` (solo lectura) en el servicio `memecorp-v2` de Render (ver [SECRETOS.md](SECRETOS.md)). Sin ellas la vista dice «no disponible» y el resto funciona.
 - La V2 se publica con `noindex` a propósito, porque es un prototipo y no un sitio oficial. Lleva Open Graph y canonical (`https://memecorp-v2.onrender.com/`) solo para que el enlace se vea bien al compartirlo.
 
 - El runner solo recibe jobs de `push` a `main` y de ejecución manual. Los PR de forks no corren en este PC.

@@ -6,9 +6,10 @@ const VISTAS = {
   revision: () => import('./vistas/revisor.js'),
   transparencia: () => import('./vistas/transparencia.js'),
   panel: () => import('./vistas/panel.js'),
+  estadisticas: () => import('./vistas/estadisticas.js'),
 };
 // La persona ve primero lo suyo; lo del jurado y el equipo va aparte, a un clic.
-const MENU = [['', 'Orientarme'], ['caso', 'Consultar mi caso']];
+const MENU = [['', 'Orientarme'], ['caso', 'Consultar mi caso'], ['estadisticas', 'Estadísticas']];
 const EQUIPO = [['transparencia', 'Cómo funciona'], ['panel', 'Panel de confianza'], ['revision', 'Panel de revisión']];
 const enlace = ([r, t], actual) => `<li><a href="#/${r}" ${r === actual ? 'aria-current="page"' : ''}>${e(t)}</a></li>`;
 

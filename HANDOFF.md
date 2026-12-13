@@ -58,6 +58,7 @@ Pruebas (desde `memecorp/`): `node pruebas/integracion.mjs` (9 pruebas) y `node 
 - **Git:** `git pull` antes de cambiar; correr las dos pruebas después; **no hacer push a `main` sin preguntar.**
 - **Sin indexar a propósito:** la V2 lleva `noindex` porque es un prototipo y no un sitio oficial. Solo tiene metadatos para compartir el enlace (Open Graph, canonical y descripción por vista); sin sitemap ni robots.txt.
 - **Diseño:** solo se destacan la puerta, los pasos y el sello de la norma, y la alerta de seguridad cuando aplica. Lo demás va en gris y plegado. Tipografía de 6 tamaños con nombre (mínimo 14 px) y 4 pesos.
+- **Estadísticas de la V2:** salen del ClickHouse de la V1, en solo lectura (decisión del equipo, 13 dic 2026). Muestran los casos de la V1; los de la V2 (Neon) todavía no se suman.
 - **Documentación viva:** ver sección 8.
 
 ## 7. Estado y pendientes
@@ -71,6 +72,7 @@ Pruebas (desde `memecorp/`): `node pruebas/integracion.mjs` (9 pruebas) y `node 
   - Haiku no da la misma salida en cada corrida: en `desarrollo` cambiaron unos 4 casos que no tenían que ver con el cambio. Diferencias de 1 o 2 casos son ruido.
   - **Deudas y conciliación siguen en 0/11 correctas en el ciego** (9 remitidas, 2 equivocadas). Lo que queda no es del prompt: el motor remite cuando no sabe el monto (que decide el juez) o si ya hay demanda, y la simulación contesta «no sé». **Decisión pendiente del equipo y de un abogado:** si en reglas civiles por cuantía con conciliación previa (`DEUDA_SIN_TITULO`, `ARRIENDO_OTROS`, etc.) se responde con el paso de conciliación y la tabla de jueces por monto en vez de remitir.
 - **Despliegue de la V2: manual, por la API de Render.** Servicio `memecorp-v2`, rama `v2`, URL https://memecorp-v2.onrender.com. Un push a `v2` no publica nada: después de subir el commit hay que lanzar el despliegue (herramienta `trigger_deploy` de Render) y comprobar que quede `live`. `render.yaml` todavía dice `autoDeploy: true`; no coincide con cómo se despliega en la práctica.
+- **Pendiente (13 dic 2026):** cargar `CLICKHOUSE_URL` y `CLICKHOUSE_LEE` (solo lectura) en Render para la pestaña Estadísticas de la V2. Sin ellas, la pestaña dice «no disponible». No se ha probado contra el ClickHouse real; solo con uno falso en local.
 - Croma no tiene comisarías, inspecciones de policía, casas de justicia ni centros de conciliación: esas puertas salen con `fuente = fuera_de_croma` (fuentes: datos.gov.co / MinJusticia).
 - Pendiente: revisar la rama remota `propuesta/front-hub-justicia`, revisar si hay trabajo en la rama `v2` no reflejado en `docs/COMO_FUNCIONA.md`.
 - Para cerrar la entrega: video de 2 min, link público del prototipo (hoy ngrok; Render para V2), post en redes, lista de verificación en `docs/oficial/`.

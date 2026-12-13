@@ -28,3 +28,7 @@ services:
         sync: false         # cadena "Pooled" de la rama pruebas de Neon, rol puerta_app, base puerta
       - key: RELATO_KEY
         sync: false         # 32 bytes en base64 (cifra relatos y contactos)
+      - key: CLICKHOUSE_URL
+        sync: false         # URL HTTPS de ClickHouse Cloud (la misma de la V1), para la pestaña Estadísticas
+      - key: CLICKHOUSE_LEE
+        sync: false         # usuario:clave de SOLO LECTURA sobre la tabla casos; sin esto /api/estadisticas responde 503

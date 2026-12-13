@@ -17,6 +17,7 @@ import { engineRecord } from './audit/record.mjs';
 import { replay } from './audit/replay.mjs';
 import * as review from './review/service.mjs';
 import { HttpError } from './review/service.mjs';
+import { estadisticas } from './stats/estadisticas.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const FRONT = join(ROOT, 'front');
@@ -167,6 +168,35 @@ async function transparency() {
   };
 }
 
+// Puertas de la portada: por cada puerta, las normas (legalBasis) de las reglas que mandan a esa misma puerta
+// según bench/mapa-puertas-v1.json. Solo se usa la lista «si»; lo discutible no se muestra. Se calcula una vez.
+const PUERTA_A_MAPA = { comisaria: 'comisaria_familia', inspeccion: 'inspeccion_policia', conciliacion: 'centro_conciliacion', juez: 'juez' };
+// Reglas que van primero porque son las del texto «qué atiende» de la puerta (el sello muestra la primera cita).
+const PRIMERO = { comisaria: ['VIOLENCIA', 'ALIMENTOS_MENORES'], inspeccion: ['CONVIVENCIA'], juez: ['ARRIENDO_RESTITUCION', 'DEUDA_TITULO_VALOR'] };
+let puertasCache = null;
+function puertas() {
+  if (puertasCache) return puertasCache;
+  const mapa = JSON.parse(readFileSync(join(ROOT, 'bench', 'mapa-puertas-v1.json'), 'utf8'));
+  const byId = new Map(L.ruleset.rules.filter((r) => r.status !== 'retired').map((r) => [r.id, r]));
+  const out = {};
+  for (const [puerta, clave] of Object.entries(PUERTA_A_MAPA)) {
+    const vistas = new Set(), citas = [];
+    const si = mapa.puertas[clave]?.si ?? [];
+    const orden = [...(PRIMERO[puerta] ?? []).filter((id) => si.includes(id)), ...si.filter((id) => !(PRIMERO[puerta] ?? []).includes(id))];
+    for (const id of orden) {
+      for (const b of byId.get(id)?.legalBasis ?? []) {
+        const k = `${b.sourceId}|${b.article ?? b.articleLabel ?? ''}`;
+        if (vistas.has(k)) continue;
+        vistas.add(k);
+        const s = getSource(b.sourceId);
+        citas.push({ sourceId: b.sourceId, norm: b.norm, article: b.article ?? null, articleLabel: b.articleLabel ?? null, quote: b.quote, sourceTitle: s?.title, url: s?.url, consultedAt: s?.consultedAt });
+      }
+    }
+    out[puerta] = citas;
+  }
+  return (puertasCache = { rulesetVersion: L.ruleset.version, nota: 'Normas de las reglas del motor que mandan a esta puerta. Equivalencias pendientes de visto bueno jurídico.', puertas: out });
+}
+
 async function api(req, res, path, ip) {
   const m = req.method;
   const group = path.startsWith('/api/orientar') ? 'orientar' : path.startsWith('/api/casos') && m === 'POST' ? 'casos' : path.startsWith('/api/revision') ? 'revision' : path.includes('/verificar') || path.includes('/camino') ? 'verificar' : 'otros';
@@ -179,6 +209,8 @@ async function api(req, res, path, ip) {
   if (m === 'GET' && (p = path.match(/^\/api\/decisiones\/([^/]+)\/verificar$/))) return send(res, 200, await verificar(p[1]));
   if (m === 'POST' && path === '/api/casos') return send(res, 201, await review.createCase(await readJson(req)));
   if (m === 'GET' && (p = path.match(/^\/api\/casos\/([^/]+)$/))) return send(res, 200, await review.publicCase(p[1]));
+  if (m === 'GET' && path === '/api/puertas') return send(res, 200, puertas());
+  if (m === 'GET' && path === '/api/estadisticas') { const d = await estadisticas(); return d ? send(res, 200, d) : send(res, 503, { error: 'Las estadísticas no están disponibles ahora.' }); }
   if (m === 'GET' && path === '/api/transparencia') return send(res, 200, await transparency());
   if (m === 'GET' && path === '/api/panel') return send(res, 200, await computeKpis(L));
   if (m === 'GET' && path === '/api/panel/flujo') return send(res, 200, flowData(L));

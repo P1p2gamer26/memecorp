@@ -3,6 +3,7 @@ import { api } from '../api.js';
 import { cuadro, conectarCuadro } from './cuadro.js';
 import { HECHOS, nombreHecho, valorHecho, CANAL } from '../etiquetas.js';
 import { sello, fichas, contarRespaldo } from '../citas.js';
+import { calle, conectarCalle } from '../puertas.js';
 
 export const titulo = '¿A qué puerta toco?';
 export const descripcion = 'Cuenta tu problema con tus palabras y te decimos a qué autoridad ir, qué hacer paso a paso y qué norma lo respalda.';
@@ -21,10 +22,12 @@ export function montar(main, _sub, relatoPrevio = '') {
       <div><h1 tabindex="-1">¿A qué puerta toco?</h1>
       <p class="entrada-v2">Cuéntanos qué pasa con tus palabras. Te decimos a qué autoridad ir y qué hacer, paso a paso.</p></div>
     </div>
+    <div id="zona-puertas">${calle()}</div>
     <div id="hilo" class="hilo" role="log" aria-label="Conversación"></div>
     <div id="zona-cuadro">${cuadro({ id: 'relato' })}</div>
   </div>`;
   hilo = $('#hilo');
+  conectarCalle($('#zona-puertas'));
   conectarCuadro(main, nuevo);
   burbuja('Hola. ¿Qué te pasa? Por ejemplo: «el papá de mi hijo no da la cuota».');
   if (relatoPrevio) {
@@ -57,6 +60,7 @@ async function esperar(promesa) {
 async function nuevo(relato) {
   caso = { relato, t0: performance.now(), preguntas: 0 };
   $('#zona-cuadro').hidden = true;
+  $('#zona-puertas').hidden = true;
   burbuja(e(relato), 'persona');
   pedir(() => api('POST', '/api/orientar', { relato }));
 }

@@ -98,6 +98,11 @@ systemctl --user start memecorp-qwen memecorp-chat memecorp-web memecorp-tunel
 
 Más detalle: [PLAN_MODELO.md](../PLAN_MODELO.md) (decisiones y rondas de mejora), [DESPLIEGUE.md](../DESPLIEGUE.md), [arquitectura](ARQUITECTURA.md).
 
+## Puertas y estadísticas en la V2
+
+- **Puertas en la portada:** encima del chat de la V2 están las 5 puertas del reto, con el mismo dibujo y el mismo texto «qué atiende» de la V1. Al tocar una, se muestra también el sello de la norma de las reglas del motor que mandan a esa puerta (`GET /api/puertas`, según `v2/bench/mapa-puertas-v1.json`, equivalencias pendientes de visto bueno jurídico). Es información preliminar: la puerta de cada caso la sigue decidiendo el motor de reglas.
+- **Estadísticas:** la V2 tiene la misma pestaña de la V1. Lee en solo lectura la tabla `casos` de ClickHouse, que llena la V1, con el mínimo de 5 y el redondeo a 5 (`v2/stats/estadisticas.mjs`). Los casos de la V2 viven en Neon (`decision_log`) y todavía no se suman a este tablero.
+
 ## Cómo se ve la evidencia (V2)
 
 Cada paso de la respuesta lleva un **sello de la norma**, una pastilla siempre visible:

@@ -34,14 +34,23 @@ npm start                     # http://127.0.0.1:4174
 
 `v2/front/` solo muestra lo que responde el motor; no decide nada.
 
-- **Menú:** «Orientarme» y «Consultar mi caso» siempre a la vista. «Cómo funciona», «Panel de confianza» y «Panel de revisión» van en el desplegable «Transparencia y equipo» (también en el pie).
-- **Portada:** una frase, un ejemplo y un cuadro de texto. La explicación de privacidad está plegada en «Qué pasa con lo que escribes».
+- **Menú:** «Orientarme», «Consultar mi caso» y «Estadísticas» siempre a la vista. «Cómo funciona», «Panel de confianza» y «Panel de revisión» van en el desplegable «Transparencia y equipo» (también en el pie).
+- **Portada:** una frase, las 5 puertas del reto (traídas de la V1, `front/js/puertas.js`), un ejemplo y un cuadro de texto. Al tocar una puerta, se abre y dice qué atiende; si el motor la tiene, muestra también el sello de la norma que la respalda (`GET /api/puertas`: normas de las reglas `si` de `bench/mapa-puertas-v1.json`; equidad no está en el mapa). Las puertas se ocultan al enviar el relato. La explicación de privacidad está plegada en «Qué pasa con lo que escribes».
 - **Preguntas:** cada una dice «Pregunta N de máximo M» (M sale de `questionsLeft`). «No sé» va aparte. El motor no deja responder dos veces el mismo turno, así que corregir significa volver a contar el caso: el relato queda precargado en el cuadro.
 - **Respuesta:** puerta (con «Antes» y «Si no hay acuerdo» cuando aplica) → «Qué hacer», en pasos numerados, cada uno con su **sello de la norma** (pastilla siempre visible: ley · artículo · +N · ✓; al tocarla abre la ficha con la cita literal y el enlace al texto oficial) → conciliación (destacada solo si es obligatoria; cumplida o exenta queda como nota gris) → Imprimir, Copiar la hoja de ruta y Contar otro caso. Bajo la puerta, una línea discreta: «Respaldado por N citas de M normas oficiales, verificadas palabra por palabra». El agente del chat tiene cara: el personaje de la puerta (`front/img/`) va junto a la primera burbuja de cada grupo del sistema (por CSS, sin cambiar la estructura de las burbujas) y en la bienvenida. El sello y la ficha viven en `front/js/citas.js` y se usan igual en «Consultar mi caso», «Cómo funciona» y el revisor. Tipografía: 6 tamaños con nombre en `css/estilos.css` (`--t-meta` 14 px … `--t-display`) y 4 pesos (400 texto, 600 lo que se toca, 800 títulos, 900 marca); lo secundario va en gris y plegado. Al final, plegados: «Por qué te dimos esta respuesta» (hechos entendidos y la norma de la puerta) y «Datos técnicos y verificación» (regla, versión, extractor, tiempo y el botón «Verificar esta decisión»). Si hay riesgo, el bloque «Primero, tu seguridad» va antes y es lo primero que se ve.
 - **Imprimir:** sale solo la hoja de ruta, con las normas desplegadas y sus URL.
 - **Abrir caso:** el campo de contacto cambia según el canal y se valida antes de enviar (teléfono con al menos 7 dígitos o correo). El código se puede copiar.
 - **Consultar mi caso:** acepta el código con o sin guiones y en minúsculas, y muestra el estado como línea de tiempo (recibido → en revisión → resuelto o remitido).
 - Las etiquetas en español de hechos, estados y canales están en `front/js/etiquetas.js`. Las usan la conversación, «Consultar mi caso», el revisor y «Cómo funciona».
+
+## Estadísticas
+
+`#/estadisticas` es la vista de la V1, portada sin cambios de contenido: cifras, mapa por municipio, trámites, calor día/hora (todos o violencia y riesgo), señales de riesgo y oficinas faltantes. La sirve `GET /api/estadisticas` (`stats/estadisticas.mjs`), que traduce a Node las 6 consultas de `puerta/chat.py`:
+- **Fuente:** tabla `casos` de ClickHouse, que son los casos de la V1. La V2 no escribe allí, así que sus casos no se suman. Queda pendiente si se quieren sumar.
+- **Credencial:** solo lectura, con las variables `CLICKHOUSE_URL` y `CLICKHOUSE_LEE`. Sin ellas, el endpoint responde 503 y la vista dice «no disponible».
+- **Privacidad:** todo grupo con menos de 5 casos sale como null («menos de 5») y los conteos se redondean a múltiplos de 5.
+- **Caché:** 5 minutos. Si ClickHouse falla, sirve lo último que tenga.
+- **Coordenadas, títulos y sedes:** salen de `stats/estadisticas-base.json`. Render solo despliega `v2/`, así que se genera desde la raíz con `python3 v2/tools/build-estadisticas-base.py` (Python 3.12 o más nuevo), que usa las mismas funciones de la V1. Hay que volver a generarlo si cambian `puerta/datos/sedes.json` o `puerta/tramites/`.
 
 ## Panel de confianza
 
