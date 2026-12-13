@@ -198,3 +198,16 @@ Corte mínimo si el tiempo no alcanza: conjunto ciego + `api.py` con entender y 
 | Latencia de dos llamadas al modelo | Entender produce poco texto; si pasa de 8 s, se muestra primero la decisión y luego el texto. |
 | El proveedor se cae en la demo | El front ya cae a reglas locales; además, respuestas del ciego guardadas para mostrar. |
 | No alcanza el tiempo del hackathon | Corte mínimo de la sección 7. |
+
+## Resultados finales (13-dic-2026, ronda 5, etiquetas revisadas en `puerta/etiquetas_catalogo.csv`)
+
+| Conjunto | n | Puerta correcta | Trámite | Con «¿te refieres a…?» |
+|---|---|---|---|---|
+| casos_dificiles | 20 | 85 % | 85 % | 90 % |
+| casos_nuevos | 30 | 97 % | 97 % | 97 % |
+| set_casos | 50 | 90 % | 90 % | 90 % |
+| ciego (Reddit, nunca visto) | 78 | 68 % | 63 % | 78 % |
+
+Unos 5 s por caso para entender (Qwen3-4B local); respuesta completa ~25 s. El conjunto ciego es el punto débil: la mayoría de sus errores son remisiones que la pregunta «¿te refieres a…?» recupera.
+
+Despliegue público: túnel ngrok → `memecorp-web` (node `front/servidor.mjs` en el puerto 8080, sirve la release publicada y reenvía `/v1/*` al chat en 127.0.0.1:8092).
