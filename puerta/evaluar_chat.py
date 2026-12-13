@@ -54,7 +54,7 @@ ETIQUETAS = {r["id"]: r["tramite"] for r in csv.DictReader(open(os.path.join(os.
 
 
 def esperado(fila, cat):
-    t = ETIQUETAS.get(fila.get("id")) or fila.get("tramite") or fila["ruta_esperada"]
+    t = ETIQUETAS.get(fila.get("id")) or fila.get("tramite") or fila.get("ruta_esperada") or fila["ruta"]
     return t if t in cat or t == chat.REMITIR else EQUIV.get(t, t)
 
 

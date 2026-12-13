@@ -230,8 +230,9 @@ def parecidos(relato, cat, k=K_EJEMPLOS):
         if not _emb["ej"]:
             return []
         q = m.encode([f"query: {relato}"], normalize_embeddings=True)[0]
-        orden = (_emb["ej_v"] @ q).argsort()[::-1][:k]
-        return [_emb["ej"][i] for i in orden]
+        orden = (_emb["ej_v"] @ q).argsort()[::-1][:k + 1]
+        # Nunca el mismo relato como ejemplo de sí mismo: así se puede medir con los casos de ejemplo (dejar uno fuera).
+        return [_emb["ej"][i] for i in orden if _emb["ej"][i][0] != relato.strip()][:k]
     except Exception as err:
         print(f"parecidos: {type(err).__name__}")
         return []
