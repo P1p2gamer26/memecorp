@@ -113,3 +113,19 @@ Límite conocido: el chat no tiene sesión, así que si la persona pide otra opc
 - Con ClickHouse apagado o la clave mal escrita, el chat responde igual y sin demora.
 - `estadisticas.json` no tiene ningún grupo con número menor a 5.
 - El aviso se ve en el saludo y los documentos oficiales están actualizados.
+
+## Datos oficiales (tabla `casos_oficiales`)
+
+`puerta/cargar_oficiales.py` carga totales agregados de datos.gov.co; nunca filas de personas. Tabla en `puerta/casos_oficiales.sql`. Recargar es seguro: consultar siempre con `FINAL`.
+
+| Conjunto | Fuente | Mide | Período | Hora |
+|---|---|---|---|---|
+| `vuyt-mqpw` | Policía | Denuncias de violencia intrafamiliar | 2024 a 2026 | Solo fecha |
+| `fpe5-yrmw` | Policía | Delitos sexuales (menor de edad → `derechos_menor_icbf`) | 2024 a 2026 | Solo fecha |
+| `ers2-kerr` | Medicina Legal | Exámenes por violencia intrafamiliar | 2022 a 2024 | Día y rango de 3 h |
+| `hyqu-diue` | Medicina Legal | Exámenes por presunto delito sexual | 2022 a 2024 | Día y rango de 3 h |
+| `4rxi-8m8d` | Policía | Hurto a personas, todas las modalidades (no solo celulares) | 2024 a 2026 | Solo fecha |
+| `xm4c-2rks` | MinJusticia SICAAC | Solicitudes de conciliación por tema | 2018 a 2025 | Solo año |
+| `3mr9-57sy` | Policía RNMC | Comparendos por riñas y ruido | Sin fecha | No |
+
+Cada fuente mide algo distinto: no se suman entre sí. El mapeo a trámites del chat es aproximado y la categoría original queda en `detalle`.
