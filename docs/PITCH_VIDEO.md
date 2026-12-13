@@ -12,7 +12,7 @@ Escribimos a un foro de abogados para saber qué casos llegan más. Alimentos en
 *(Sin cifras por ahora. Cuando las tengamos: «X de N abogados» y cuántas preguntas o reglas nacieron de sus casos.)*
 
 **[0:30 · Solución]**
-Aquí la persona cuenta su problema como quiera: escrito o con la voz, en cualquier idioma. Un agente extrae solo los hechos. Y el agente no decide nada. Decide un motor de reglas, hechas por nosotros a partir de fuentes oficiales: las APIs de Croma, la Secretaría del Senado y las fuentes que nos dieron los mentores del Track Justicia. Cada regla lleva la ley que la respalda y se versiona a mano. Por eso los mismos hechos siempre dan la misma respuesta. Y si no existe una regla oficial, no inventamos: la persona pasa con un humano.
+Aquí la persona cuenta su problema como quiera: escrito o con la voz. Un agente extrae solo los hechos. Y el agente no decide nada. Decide un motor de reglas, hechas por nosotros a partir de fuentes oficiales: las APIs de Croma, la Secretaría del Senado y las fuentes que nos dieron los mentores del Track Justicia. Cada regla lleva la ley que la respalda y se versiona a mano. Por eso los mismos hechos siempre dan la misma respuesta. Y si no existe una regla oficial, no inventamos: la persona pasa con un humano.
 
 **[0:58 · Caso 1]**
 Ejemplo: «mi ex me golpea y no me da dinero para mi hijo». Responde con las dos puertas a tocar: la protección ante la violencia y la cuota de alimentos. Si hay una hoja de ruta oficial, la entrega paso a paso, con dónde consultar y dónde denunciar. Esa mejora nos la propusieron los mentores.
