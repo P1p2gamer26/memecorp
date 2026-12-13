@@ -68,7 +68,7 @@ flowchart TD
 
 ## Resultados medidos
 
-Acierto = la autoridad («puerta») correcta. Meta del reto: 85 %. Medido el 13 de diciembre de 2026 (ronda 5, `puerta/evaluar_chat.py`).
+Acierto = la autoridad («puerta») correcta. Meta del reto: 85 %. Medido el 13 de diciembre de 2026 (rondas 5 y 6, `puerta/evaluar_chat.py`).
 
 | Conjunto | Casos | Acierto | Con la pregunta «¿te refieres a…?» |
 |---|---|---|---|
@@ -76,7 +76,13 @@ Acierto = la autoridad («puerta») correcta. Meta del reto: 85 %. Medido el 13 
 | Set de casos del equipo | 50 | **90 %** | 90 % |
 | Casos difíciles (relatos coloquiales) | 20 | **85 %** | 90 % |
 | Ciego: relatos reales nunca vistos | 78 | 68 % | **78 %** |
-| **Total** | **178** | **81 %** (144) | **86 %** (153) |
+| Total de casos nunca usados | 178 | 81 % (144) | 86 % (153) |
+| Relatos reales de desarrollo* | 78 | 64 % | 76 % |
+| Casos sintéticos* | 150 | 81 % | 87 % |
+| Relatos de entrenamiento* | 70 | 84 % | 87 % |
+| **Total medido** | **476** | **79 %** (374) | **85 %** (404) |
+
+\* Dejar uno fuera: estos casos sirven como ejemplos al modelo, así que al medir cada uno se le quita su propia copia de los ejemplos. El modelo no se reentrena con ellos; solo los ve como ejemplos parecidos.
 
 Otras pruebas que corren en cada cambio:
 

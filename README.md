@@ -13,6 +13,7 @@ Prototipo de MemeCorp para el GovTech Hackathon 2026. **No es un sitio oficial d
 | Set del equipo | 50 | 90 % |
 | Difíciles | 20 | 85 % (90 % con «¿te refieres a…?») |
 | Relatos reales nunca vistos | 78 | 68 % (78 % con «¿te refieres a…?») |
+| **Total, 476 casos** | 476 | **79 %** (85 % con «¿te refieres a…?») |
 
 ## Verlo
 

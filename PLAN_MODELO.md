@@ -211,3 +211,7 @@ Corte mínimo si el tiempo no alcanza: conjunto ciego + `api.py` con entender y 
 Unos 5 s por caso para entender (Qwen3-4B local); respuesta completa ~25 s. El conjunto ciego es el punto débil: la mayoría de sus errores son remisiones que la pregunta «¿te refieres a…?» recupera.
 
 Despliegue público: túnel ngrok → `memecorp-web` (node `front/servidor.mjs` en el puerto 8080, sirve la release publicada y reenvía `/v1/*` al chat en 127.0.0.1:8092).
+
+### Ronda 6: 476 casos (13-dic-2026)
+
+Se sumaron 298 casos con dejar uno fuera (78 relatos reales de desarrollo, 150 sintéticos, 70 de entrenamiento): 230/298 puerta correcta (77 %), 251/298 con «¿te refieres a…?» (84 %). Total con los 178 anteriores: 374/476 (79 %), 404/476 con la pregunta (85 %).
