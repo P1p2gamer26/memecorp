@@ -48,7 +48,7 @@ def test_responder_pregunta_y_respuesta(monkeypatch):
             return {"tramite": "divorcio_mutuo_acuerdo", "certeza": "alta", "es_menor": "no", "municipio": "Soacha",
                     "resumen": "Quieres divorciarte y los dos están de acuerdo."}
         if "siguiente_paso" in esquema["properties"]:
-            return {"siguiente_paso": "Pide cita en una notaría.",
+            return {"siguiente_paso": "Pide cita en una notaría.", "que_decir": "Vengo a divorciarme", "pasos": ["Pide cita."],
                     "por_que": "La notaría lo hace si están de acuerdo.", "llevar": ["Cédulas"]}
         return {"acuerdo": "si", "hijos": "nose"}
     monkeypatch.setattr(chat, "qwen", falso)
@@ -170,3 +170,10 @@ def test_te_refieres_a(monkeypatch):
     assert r["tipo"] == "pregunta" and r["pregunta"]["id"] == "tramite" and r["pregunta"]["opciones"][-1][0] == "otro"
     r = chat.responder({"mensajes": [{"rol": "persona", "texto": "problema con mi esposo"}], "respuestas": {"tramite": "divorcio_contencioso"}}, cat, [])
     assert r["tipo"] == "respuesta" and r["tramite"] == "divorcio_contencioso" and r["opciones"][0]["tipo"] == "principal"
+
+
+def test_paso_a_paso():
+    sedes = [{"nombre": "Notaría 1", "direccion": "Calle 1 # 2-3", "municipio": "Soacha"}]
+    p = chat.paso_a_paso({"llevar": ["Cédula"], "que_decir": "Vengo a divorciarme", "pasos": ["Firma."]}, FICHA, sedes, False)
+    assert p[0].startswith("Alista") and "Notaría 1" in p[1] and "Calle 1" in p[1] and p[2].startswith("Cuando llegues")
+    assert chat.paso_a_paso({}, FICHA, [], True)[0].startswith("Si estás en peligro")

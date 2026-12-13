@@ -362,25 +362,53 @@ def con_respuestas(respuestas, cat):
 # ---- 3. Redactar y verificar -------------------------------------------------------------------
 
 def redactar(relato, entendido, ficha, respuestas):
-    esquema = {"type": "object", "required": ["siguiente_paso", "por_que", "llevar"],
-               "properties": {"siguiente_paso": {"type": "string"},
-                              "por_que": {"type": "string"},
-                              "llevar": {"type": "array", "items": {"type": "string", "enum": ficha.get("llevar") or [""]}}}}
+    pasos = ficha.get("pasos") or []
+    esquema = {"type": "object", "required": ["por_que", "llevar", "que_decir", "pasos"],
+               "properties": {"por_que": {"type": "string"},
+                              "llevar": {"type": "array", "items": {"type": "string", "enum": ficha.get("llevar") or [""]}},
+                              "que_decir": {"type": "string"},
+                              "pasos": {"type": "array", "maxItems": len(pasos) or 1, "items": {"type": "string"}}}}
     base = {k: ficha.get(k) for k in ("titulo", "autoridad", "cuando_aplica", "pasos", "llevar", "conciliacion_previa", "menores")}
-    sistema = ("Escribes para una persona en Colombia que no sabe de leyes. Usa SOLO la ficha. Tutea, frases cortas. "
-               "siguiente_paso: toma el primer paso de la ficha que le aplica a su caso (si un paso es sobre peligro y no "
-               "contó peligro, sáltalo) y adáptalo: qué hacer, dónde y con qué, en "
-               "una o dos frases, nombrando solo la autoridad de la ficha. por_que: por qué esa autoridad, en dos frases, sin citar leyes ni números. llevar: elige de la "
-               "lista solo lo que le aplica según lo que contó. No inventes plazos, teléfonos, costos ni normas.\n"
+    sistema = ("Le hablas a una abuelita en Colombia que nunca ha hecho un trámite y no sabe de leyes. Usa SOLO la ficha. "
+               "Tutéala con cariño. Palabras muy sencillas, frases de máximo 15 palabras, sin siglas ni palabras de "
+               "abogado (no digas «requisito», «procedibilidad», «jurisdicción», «trámite»). "
+               "por_que: en una o dos frases, por qué esa es la oficina que le ayuda. "
+               "llevar: elige de la lista solo lo que le sirve según lo que contó. "
+               "que_decir: la frase exacta que puede decir al llegar a la oficina, en primera persona, sin nombres "
+               "(ej.: «Buenos días, vengo a poner una queja porque mi vecino hace mucho ruido de noche»). "
+               "pasos: reescribe los pasos de la ficha que le aplican, en el mismo orden, uno por frase, muy fácil de "
+               "entender (si un paso es sobre peligro y no contó peligro, sáltalo). No agregues pasos nuevos. "
+               "No inventes plazos, teléfonos, costos, direcciones ni normas.\n"
                "Ficha: " + json.dumps(base, ensure_ascii=False))
     usuario = (f"Relato: {relato}\nResumen: {entendido['resumen']}\n"
                f"Respuestas a preguntas: {json.dumps(respuestas, ensure_ascii=False)}")
-    return qwen(sistema, usuario, esquema, 450)
+    return qwen(sistema, usuario, esquema, 650)
+
+
+def paso_a_paso(texto, ficha, sedes, emergencia):
+    """Pasos numerados para alguien que nunca ha hecho esto: papeles, a dónde ir (sede real), qué decir y qué sigue."""
+    pasos = []
+    if emergencia:
+        pasos.append("Si estás en peligro, primero llama al 123. Es gratis.")
+    llevar = texto.get("llevar") or ficha.get("llevar") or []
+    if llevar:
+        pasos.append("Alista estos papeles y guárdalos en una bolsa: " + "; ".join(llevar).rstrip(".") + ".")
+    if sedes:
+        s = sedes[0]
+        donde = ", ".join(x for x in (s.get("direccion"), s.get("municipio")) if x)
+        pasos.append(f"Ve a {s['nombre']}." + (f" Queda en {donde}." if donde else "") + " Abajo está el mapa.")
+    else:
+        pasos.append(f"Ve a {ficha['autoridad']} de tu municipio. Si no sabes dónde queda, pregunta en la alcaldía.")
+    if texto.get("que_decir"):
+        pasos.append(f"Cuando llegues, di: «{texto['que_decir'].strip('«»\" ')}»")
+    pasos += [p for p in texto.get("pasos") or [] if p]
+    pasos.append("Guarda todos los papeles que te entreguen. Si no entiendes algo, pide que te lo expliquen otra vez.")
+    return pasos
 
 
 NUMEROS = re.compile(r"\d+")
 PROHIBIDO = re.compile(r"https?://|www\.|@|\.(co|com|org|gov)\b|\b(ley|decreto|articulo|art|cuenta|nequi|daviplata|bancolombia)\b")
-NUM_PALABRAS = re.compile(r"\b(cero|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|quince|treinta|cien|mil|millon\w*|dias?|meses|anos|horas)\b")
+NUM_PALABRAS = re.compile(r"\b(cero|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|quince|treinta|cien|mil|millon\w*)\b")  # el número delata el plazo; «buenos días» no
 MAX_CAMPO = 450
 
 
@@ -527,6 +555,7 @@ def _responder(relato, respuestas, peticion, cat, sedes, emergencia, tipo_riesgo
     if not ficha or tramite == REMITIR or e["certeza"] == "baja":
         return {**salida, "tramite": REMITIR, "remite": True, **REMISION, "tipo_sede": "consultorio_juridico",
                 "sedes": sedes_cercanas("consultorio_juridico", ubic, sedes) or sedes_cercanas("casa_justicia", ubic, sedes)}
+    cerca = sedes_cercanas(ficha.get("tipo_sede"), ubic, sedes)
     texto, generado = None, "plantilla"
     try:
         t = redactar(relato, e, ficha, respuestas)
@@ -534,9 +563,10 @@ def _responder(relato, respuestas, peticion, cat, sedes, emergencia, tipo_riesgo
             texto, generado = {**t, "entendimos": e["resumen"]}, "modelo"
     except Exception as err:  # modelo caído o JSON roto: la ficha sola sigue sirviendo
         print(f"redactar falló: {type(err).__name__}")
-    texto = texto or {"entendimos": e["resumen"], "siguiente_paso": primer_paso(ficha, emergencia),
-                      "por_que": f"{ficha['autoridad']} es la autoridad que atiende casos como el tuyo.",
-                      "llevar": ficha.get("llevar") or []}
+    texto = texto or {"entendimos": e["resumen"], "por_que": f"{ficha['autoridad']} es la oficina que ayuda con casos como el tuyo.",
+                      "llevar": ficha.get("llevar") or [], "pasos": [x for x in ficha.get("pasos") or []
+                                                                    if emergencia or not normalizar(x).startswith("si hay peligro")]}
+    texto["siguiente_paso"] = primer_paso({"pasos": texto.get("pasos")} if texto.get("pasos") else ficha, emergencia)
     concil = ficha.get("conciliacion_previa")
     opciones = ([{"tipo": "principal", "tramite": tramite, "titulo": ficha["titulo"], "autoridad": ficha["autoridad"],
                   "cuando": "La que te recomendamos por lo que contaste."}]
@@ -552,7 +582,7 @@ def _responder(relato, respuestas, peticion, cat, sedes, emergencia, tipo_riesgo
             "conciliacion_previa": concil if concil and normalizar(concil).startswith("si") else None,
             "en_linea": ficha.get("en_linea"),
             "menores": ficha.get("menores") if e.get("es_menor") == "si" else None,
-            "tipo_sede": ficha.get("tipo_sede"), "sedes": sedes_cercanas(ficha.get("tipo_sede"), ubic, sedes),
+            "tipo_sede": ficha.get("tipo_sede"), "sedes": cerca, "pasos_simples": paso_a_paso(texto, ficha, cerca, emergencia),
             "fuentes": ficha.get("fuentes", [])}
 
 

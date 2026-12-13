@@ -7,6 +7,8 @@ import { responderChat } from './respuesta_chat.js';
 
 export const titulo = '¿A qué puerta toco?';
 let hilo, caso, inicio;
+// Ubicación aproximada (3 decimales, ~100 m) solo para buscar la oficina más cercana; no se guarda.
+let ubicacion = {};
 const quieto = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function montar(main) {
@@ -21,7 +23,25 @@ export function montar(main) {
   const pendiente = sessionStorage.getItem('relato-pendiente');
   sessionStorage.removeItem('relato-pendiente');
   if (pendiente) nuevo(pendiente);
-  else burbuja('Hola. Cuéntanos qué te pasa y te decimos a qué autoridad ir. Puede que te hagamos una o dos preguntas.');
+  else saludo();
+}
+
+function saludo() {
+  const b = burbuja(`Hola. Cuéntame con tus palabras qué te pasa. Yo te digo a qué oficina ir, qué llevar y qué decir.
+    <p>Para decirte cuál oficina te queda más cerca, ¿me dejas ver dónde estás?</p>
+    <p><button type="button" class="btn btn--azul" data-ubicar>Sí, usar dónde estoy</button></p>`);
+  $('[data-ubicar]', b).addEventListener('click', (ev) => {
+    const btn = ev.currentTarget;
+    if (!navigator.geolocation) { btn.replaceWith(Object.assign(document.createElement('p'), { textContent: 'Tu teléfono no lo permite. Igual te ayudo: cuéntame tu problema y dime en qué municipio vives.' })); return; }
+    btn.disabled = true; btn.textContent = 'Buscando dónde estás…';
+    navigator.geolocation.getCurrentPosition(({ coords }) => {
+      ubicacion = { lat: coords.latitude.toFixed(3), lon: coords.longitude.toFixed(3) };
+      btn.replaceWith(Object.assign(document.createElement('p'), { textContent: 'Listo, ya sé por dónde estás. Ahora cuéntame qué te pasa.' }));
+      $('#relato')?.focus();
+    }, () => {
+      btn.replaceWith(Object.assign(document.createElement('p'), { textContent: 'No pude ver dónde estás. No importa: cuéntame tu problema y dime en qué municipio vives.' }));
+    }, { timeout: 15000, maximumAge: 600000 });
+  });
 }
 
 function burbuja(html, quien = 'sistema') {
@@ -70,7 +90,7 @@ async function avanzar() {
       if (s === 20) b.insertAdjacentHTML('beforeend', '<p>Está tardando un poco. Si es urgente, llama al <a href="tel:123">123</a>.</p>');
     }, 1000);
   }, 400);
-  const o = await orientar(mio.relato, mio.respuestas);
+  const o = await orientar(mio.relato, mio.respuestas, ubicacion);
   clearTimeout(espera); clearInterval(reloj);
   $('.espera', hilo)?.remove();
   if (mio !== caso) return;
