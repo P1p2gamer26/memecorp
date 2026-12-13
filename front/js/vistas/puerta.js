@@ -172,6 +172,9 @@ async function cerca(caja) {
         .sort((a, b) => a.km - b.km);
       caja.innerHTML = s
         ? `<p>La comisaría más cercana a donde estás:</p><ul class="sedes"><li><strong>${e(s.nombre)}</strong> (a unos ${s.km.toFixed(1)} km)<br>${e(s.direccion)}${s.horario ? `<br>${e(s.horario)}` : ''}${s.telefono ? `<br>Teléfono: ${e(s.telefono)}` : ''}</li></ul>
+           <!-- El mapa solo muestra la comisaría: la ubicación de la persona no va en la URL. -->
+           <iframe class="cerca__mapa" title="Mapa de ${e(s.nombre)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.google.com/maps?q=${Number(s.lat)},${Number(s.lon)}&amp;hl=es&amp;z=16&amp;output=embed"></iframe>
+           <p><a href="https://www.google.com/maps?q=${Number(s.lat)},${Number(s.lon)}" target="_blank" rel="noreferrer">Abrir en Google Maps</a></p>
            <p class="menor">Tu ubicación se usa solo en tu navegador: no se guarda ni se envía. Datos de <a href="${e(fuente.url)}" target="_blank" rel="noreferrer">${e(fuente.nombre)}</a>. Confirma antes de ir.</p>`
         : '<p>No encontramos comisarías con coordenadas.</p>';
     } catch { caja.innerHTML = '<p>No pudimos consultar los datos. Intenta de nuevo o escribe tu municipio arriba.</p>'; }

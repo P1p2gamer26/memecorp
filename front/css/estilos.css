@@ -190,3 +190,6 @@ dialog > * + * { margin-top: 1rem; } dialog h2 { font-size: 1.5rem; font-weight:
 }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition-duration: .01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; } }
 @media print { .cabecera, .pie, .burbuja, .no-imprimir, .charla > h1, #zona-cuadro { display: none !important; } .resultado__cabeza { color: #000; background: none; padding-left: 0; } .resultado__cabeza .puerta { display: none; } .resultado__tema { color: #000; } .normas a::after { content: ' ' attr(href); font-weight: 400; } }
+
+/* Mapa de la comisaría más cercana (solo muestra la sede, no la ubicación de la persona). */
+.cerca__mapa { display: block; width: 100%; height: 260px; border: 0; border-radius: 8px; margin: .5rem 0; }
