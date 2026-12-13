@@ -1,5 +1,6 @@
 import { e, $, fecha, hora, anunciar } from '../util.js';
 import { api } from '../api.js';
+import { flujo, camino } from './arbol.js';
 
 export const titulo = 'Panel de confianza';
 
@@ -33,7 +34,7 @@ function banco(b) {
 
 export async function montar(main) {
   main.innerHTML = '<div class="ancho pagina charla"><h1 tabindex="-1">Panel de confianza</h1><p>Cargando…</p></div>';
-  const [k, rec] = await Promise.all([api('GET', '/api/panel'), api('GET', '/api/panel/recientes')]);
+  const [k, rec, tree] = await Promise.all([api('GET', '/api/panel'), api('GET', '/api/panel/recientes'), api('GET', '/api/panel/flujo')]);
   if (k.error) { main.querySelector('p').textContent = k.error; return; }
   const d = k.db, dec = d.available ? d.decisions : null;
   const bAll = k.bench.current;
@@ -67,8 +68,14 @@ export async function montar(main) {
       ${rec.error || !rec.length ? '<p class="menor">Aún no hay decisiones recientes para verificar. Haz una consulta en «¿A qué puerta toco?» y vuelve.</p>' : `<div class="verif">
         <label for="dec">Decisión reciente</label>
         <select id="dec">${rec.map((r) => `<option value="${e(r.id)}">${e(fecha(r.createdAt))}, ${e(hora(r.createdAt))} · ${e(r.hash)}</option>`).join('')}</select>
-        <button type="button" class="btn" id="verificar">Verificar</button></div>
+        <button type="button" class="btn btn--azul" id="verificar">Verificar</button> <button type="button" class="btn btn--linea" id="ver-camino">Ver su camino</button></div>
         <div id="verif-res" role="status" aria-live="polite" class="menor"></div>`}
+    </section>
+
+    <section aria-labelledby="h-arb"><h2 id="h-arb">Flujo y camino de una decisión</h2>
+      ${tree.error ? '<p class="menor">No se pudo cargar el árbol.</p>' : `<p>Así llega una consulta a una respuesta. Los umbrales salen de las reglas vigentes.</p>
+      <h3>Flujo de una consulta</h3>${flujo(tree.config)}
+      <h3 id="h-camino" tabindex="-1">Camino de una decisión</h3><div id="camino-host" aria-live="polite"><p class="menor">Elige una decisión en «Verifícalo tú» y pulsa «Ver su camino»: verás qué entendió el sistema, qué reglas revisó y cuál decidió.</p></div>`}
     </section>
 
     <section aria-labelledby="h-ban"><h2 id="h-ban">Confiabilidad: banco de pruebas</h2>
@@ -108,6 +115,15 @@ export async function montar(main) {
     </section>
   </div>`;
 
+  const bc = $('#ver-camino', main);
+  if (bc) bc.addEventListener('click', async () => {
+    const host = $('#camino-host', main);
+    if (!host) return;
+    host.innerHTML = '<p class="menor">Calculando el camino…</p>';
+    const p = await api('GET', `/api/decisiones/${encodeURIComponent($('#dec', main).value)}/camino`);
+    host.innerHTML = p.error ? `<p class="aviso-panel" role="alert">${e(p.error)}</p>` : camino(p);
+    $('#h-camino', main).focus();
+  });
   const btn = $('#verificar', main);
   if (btn) btn.addEventListener('click', async () => {
     const out = $('#verif-res', main), id = $('#dec', main).value;

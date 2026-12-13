@@ -30,6 +30,12 @@ npm start                     # http://127.0.0.1:4174
 6. **Revisión humana** (`review/`): código PTA-XXXX-XX, ETA, canal y alternativa presencial. El relato se guarda solo con consentimiento, cifrado (AES-256-GCM), con TTL de 72 h, y se borra al resolver; el contacto va en otra tabla, también cifrado. Cada acceso queda en `access_log`.
 7. **Proponer regla**: solo con causa COVERAGE_GAP. Valida esquema, cita literal, solapamiento y banco completo sin regresiones. Quien propone no aprueba (lo exige el back y un CHECK en la base). Una regla aprobada entra solo al congelar una versión nueva (`tools/freeze.mjs`).
 
+## Panel de confianza
+
+`#/panel` (menú «Panel de confianza»). Lo calcula `audit/kpis.mjs` y lo entrega `GET /api/panel` (y `/api/panel/recientes` para elegir una decisión que verificar). Sale de `decision_log`, `cases`, `access_log`, `rule_drafts`, `bench/results/*.json` y el ruleset cargado; caché de 30 s. Solo agregados: sin relatos, contactos ni códigos de caso, y los conteos menores de 5 salen como «<5». Los indicadores con meta (acierto ≥ 90 %, normas inventadas 0, citas 100 %, replay 100 %, p95 < 120 s) se marcan en verde o ámbar según la última medición; si no cumplen, se muestran así y no se ajusta la meta. No mide satisfacción de la persona (no se guarda).
+
+**Flujo y camino.** La misma página trae el flujo de una consulta (`GET /api/panel/flujo`, con los umbrales de las reglas vigentes) y el «camino» de una decisión: `GET /api/decisiones/:id/camino` vuelve a ejecutar el motor 2.x con los hechos registrados y devuelve las reglas revisadas, en orden, hasta la que decidió (`audit/arbol.mjs`, dibujado en `front/js/vistas/arbol.js`). No se guarda nada nuevo. Solo muestra nombres de hechos, si se usaron y valores categóricos (tema, rol, sí/no); montos y municipio salen como «informado». Las decisiones del motor 1.x no guardaron ese recorrido y muestran un aviso. No hay árbol de las reglas: se quitó por exceso de información; las reglas completas están en «Cómo funciona».
+
 ## Pruebas
 
 ```powershell
@@ -37,6 +43,7 @@ node rules/validate.mjs --report      # citas literales + SOURCE_GAPS.md
 node bench/run.mjs --facts            # reglas con hechos dados
 node bench/run.mjs --e2e --fallback   # relatos → extractor de respaldo → reglas
 npm run bench:claude                  # relatos → Claude → reglas (requiere la key)
+# Un caso con `e2e: false` solo se mide con hechos dados; `expectedE2e` y `answers` ajustan la expectativa de la corrida con modelo.
 ```
 
 ## Seguridad

@@ -32,7 +32,7 @@
       "ruleId": "DEUDA_SIN_TITULO",
       "reviewReason": null,
       "invented": [],
-      "ms": 22
+      "ms": 20
     },
     {
       "id": "MR-02",
@@ -266,7 +266,7 @@
       "ruleId": null,
       "reviewReason": null,
       "invented": [],
-      "ms": 0
+      "ms": 1
     },
     {
       "id": "MR-20",

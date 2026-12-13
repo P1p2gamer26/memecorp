@@ -12,6 +12,7 @@ import { extract } from './engine/extract.mjs';
 import { cleanRelato, looksLikeInjection } from './engine/sanitize.mjs';
 import { append, getEntry, verifyChain, recent } from './audit/log.mjs';
 import { computeKpis } from './audit/kpis.mjs';
+import { flowData, decisionPath } from './audit/arbol.mjs';
 import { engineRecord } from './audit/record.mjs';
 import { replay } from './audit/replay.mjs';
 import * as review from './review/service.mjs';
@@ -122,6 +123,13 @@ async function recentForPanel() {
   return rows.filter((r) => r.type === 'ENGINE_DECISION').map((r) => ({ id: r.id, createdAt: r.createdAt, hash: `${r.hash.slice(0, 16)}…` }));
 }
 
+async function camino(id) {
+  if (!/^[0-9a-f-]{36}$/.test(id)) throw new HttpError(404, 'Decisión no encontrada.');
+  const d = await getEntry(id);
+  if (!d || d.type !== 'ENGINE_DECISION') throw new HttpError(404, 'Decisión no encontrada.');
+  return decisionPath(d.payload);
+}
+
 async function transparency() {
   const rs = L.ruleset;
   const resultsDir = join(ROOT, 'bench', 'results');
@@ -161,7 +169,7 @@ async function transparency() {
 
 async function api(req, res, path, ip) {
   const m = req.method;
-  const group = path.startsWith('/api/orientar') ? 'orientar' : path.startsWith('/api/casos') && m === 'POST' ? 'casos' : path.startsWith('/api/revision') ? 'revision' : path.includes('/verificar') ? 'verificar' : 'otros';
+  const group = path.startsWith('/api/orientar') ? 'orientar' : path.startsWith('/api/casos') && m === 'POST' ? 'casos' : path.startsWith('/api/revision') ? 'revision' : path.includes('/verificar') || path.includes('/camino') ? 'verificar' : 'otros';
   if (limited(ip, group)) return send(res, 429, { error: 'Demasiadas solicitudes. Espera un minuto.' }, { 'retry-after': '60' });
   const rev = () => review.reviewer(req.headers['x-revisor']);
   let p;
@@ -173,6 +181,8 @@ async function api(req, res, path, ip) {
   if (m === 'GET' && (p = path.match(/^\/api\/casos\/([^/]+)$/))) return send(res, 200, await review.publicCase(p[1]));
   if (m === 'GET' && path === '/api/transparencia') return send(res, 200, await transparency());
   if (m === 'GET' && path === '/api/panel') return send(res, 200, await computeKpis(L));
+  if (m === 'GET' && path === '/api/panel/flujo') return send(res, 200, flowData(L));
+  if (m === 'GET' && (p = path.match(/^\/api\/decisiones\/([^/]+)\/camino$/))) return send(res, 200, await camino(p[1]));
   if (m === 'GET' && path === '/api/panel/recientes') return send(res, 200, await recentForPanel());
   if (m === 'GET' && path === '/api/revision/perfiles') return send(res, 200, await review.reviewers());
   if (m === 'GET' && path === '/api/revision/cola') return send(res, 200, await review.queue(await rev()));
