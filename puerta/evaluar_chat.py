@@ -15,6 +15,7 @@ import urllib.request
 import chat
 
 CHAT = os.environ.get("CHAT_URL", "http://127.0.0.1:8092")
+UMBRAL = float(os.environ.get("UMBRAL_CONFIANZA", 0.6))
 
 
 import subprocess
@@ -56,7 +57,7 @@ def medir(ruta_csv, cat):
     filas = list(csv.DictReader(open(ruta_csv, encoding="utf-8-sig")))
     sug = reglas([f["relato"] for f in filas])
     ok = ok_puerta = remitidos = 0
-    errores, t0 = [], time.time()
+    errores, t0, confs = [], time.time(), []
     for f, r in zip(filas, sug):
         esp = esperado(f, cat)
         try:
@@ -65,10 +66,12 @@ def medir(ruta_csv, cat):
             if tipo_riesgo in ("vida",) or (r["emergencia"] and r["ruta"] == chat.REMITIR):
                 pred = chat.REMITIR  # el front responde con líneas de ayuda y remite
             elif s:
-                pred = s  # las reglas están seguras: el chat usa esa ruta
+                pred = entender(f["relato"], {"ruta": s, "certeza": "alta"})["tramite"]  # Qwen elige en la familia
             else:
                 e = entender(f["relato"])
-                pred = e["tramite"] if e["certeza"] != "baja" else chat.REMITIR
+                conf = e.get("confianza", 1)
+                confs.append((conf, e["tramite"] == esp))
+                pred = e["tramite"] if conf >= UMBRAL else chat.REMITIR  # como en el chat: manda la confianza medida
         except Exception as err:
             pred = chat.REMITIR
             print(f"  error: {err}")
@@ -81,6 +84,9 @@ def medir(ruta_csv, cat):
     n = len(filas)
     print(f"\n{os.path.basename(ruta_csv)}: n={n} · trámite {ok}/{n} ({ok / n:.0%}) · puerta {ok_puerta}/{n} "
           f"({ok_puerta / n:.0%}) · remitidos {remitidos} · {(time.time() - t0) / n:.1f} s/caso")
+    for u in (0.5, 0.6, 0.7, 0.8, 0.9):  # para calibrar el umbral: aciertos vs remitidos por el filtro
+        quedan = [ok_ for c, ok_ in confs if c >= u]
+        print(f"  umbral {u}: responde {len(quedan)}/{len(confs)}, acierta {sum(quedan)}/{len(quedan) or 1}")
     for i, esp, pred in errores:
         print(f"  {i}: esperado {esp}, obtuvo {pred}")
 

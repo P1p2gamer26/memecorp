@@ -144,3 +144,11 @@ def test_sugerida():
     assert chat.sugerida_valida({"ruta": "alimentos_ordinario", "certeza": "media"}, cat) is None
     assert chat.sugerida_valida({"ruta": "remitir_persona", "certeza": "alta"}, cat) is None
     assert chat.sugerida_valida("x", cat) is None
+
+
+def test_desempate():
+    fam = chat.FAMILIA["arriendo_propietario_restitucion"]
+    assert chat.desempatar("mi inquilino no me paga hace 3 meses", fam) == "arriendo_propietario_restitucion"
+    assert chat.desempatar("el arrendador me quiere sacar sin orden", fam) == "arriendo_inquilino_derechos"
+    assert chat.desempatar("me reportaron en datacrédito y ya pagué", chat.FAMILIA["queja_banco_entidad_financiera"]) == "reporte_centrales_riesgo"
+    assert chat.desempatar("el banco me cobró de más", chat.FAMILIA["queja_banco_entidad_financiera"]) is None
