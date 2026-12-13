@@ -93,12 +93,12 @@ function cuerpo(o, r, p, lineas) {
         ${(o.notas || []).map((n) => `<p>${e(n)}</p>`).join('')}
         ${o.senales.length ? `<p class="senales">Lo que tuvimos en cuenta: ${e(o.senales.map((s) => s[0].toLowerCase() + s.slice(1)).join('; '))}. ${CERTEZA[o.certeza]}</p>` : ''}
         ${r.normas.length ? `<ul class="normas" aria-label="Normas en que se basa">${r.normas.map(cita).join('')}</ul>` : ''}
-        ${r.fuente ? `<ul class="normas"><li><a href="${r.fuente.url}" target="_blank" rel="noreferrer">${e(r.fuente.nombre)}${icono('externo')}</a></li></ul>` : ''}
+        ${r.fuente ? `<ul class="normas"><li><a href="${e(r.fuente.url)}" target="_blank" rel="noreferrer">${e(r.fuente.nombre)}${icono('externo')}</a></li></ul>` : ''}
       </section>
       <section>
         <h3>Qué hacer</h3>
         <ol class="pasos">${r.pasos.map((x) => `<li>${e(x)}</li>`).join('')}</ol>
-        ${r.enlace ? `<p><a class="btn btn--azul" href="${r.enlace.url}" target="_blank" rel="noreferrer">${e(r.enlace.nombre)}</a></p>` : ''}
+        ${r.enlace ? `<p><a class="btn btn--azul" href="${e(r.enlace.url)}" target="_blank" rel="noreferrer">${e(r.enlace.nombre)}</a></p>` : ''}
       </section>
       <section>
         <h3>Qué llevar</h3>
