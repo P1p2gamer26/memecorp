@@ -21,4 +21,4 @@ http.createServer(async (q, r) => {
   } catch {
     r.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }).end('No encontrado');
   }
-}).listen(puerto, '127.0.0.1', () => console.log(`Hub Justicia en http://localhost:${puerto}`));
+}).listen(puerto, '127.0.0.1', () => console.log(`Mi Justicia en http://localhost:${puerto}`));

@@ -81,8 +81,9 @@ function unir(lista) {
 // ---- Sesión simulada: perfiles ficticios, sin contraseña ni cédula. ----
 export const PERFILES = {
   ciudadana: { id: 'ciudadana', nombre: 'Persona de prueba', rol: 'Ciudadanía', tipo: 'ciudadania' },
-  abogado1: { id: 'abogado1', nombre: 'Abogado de prueba 1', rol: 'Litigante, 200 procesos', tipo: 'abogado', correo: 'abogado1@ejemplo.test' },
-  abogado2: { id: 'abogado2', nombre: 'Abogado de prueba 2', rol: 'Litigante, 200 procesos', tipo: 'abogado', correo: 'abogado2@ejemplo.test' },
+  // Nombres inventados. Cualquier parecido con una persona real es coincidencia.
+  abogado1: { id: 'abogado1', nombre: 'Andrés Felipe Cardona Ruiz', rol: 'Abogado litigante, 200 procesos. Perfil ficticio', tipo: 'abogado', correo: 'andres.cardona@ejemplo.test' },
+  abogado2: { id: 'abogado2', nombre: 'Natalia Ospina Mejía', rol: 'Abogada litigante, 200 procesos. Perfil ficticio', tipo: 'abogado', correo: 'natalia.ospina@ejemplo.test' },
 };
 export const sesion = {
   get actual() { return PERFILES[sessionStorage.getItem('perfil')] || null; },

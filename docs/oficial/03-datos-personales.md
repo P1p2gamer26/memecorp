@@ -28,7 +28,9 @@ Hace falta un contrato de transmisión de datos entre responsable y encargado. S
 | Voz, si la persona dicta | Convertirla en texto | La procesa el navegador, que puede usar a su proveedor | Según el navegador |
 | Ajustes de letra y contraste | Accesibilidad | En el navegador | Hasta que la persona los borre |
 | Metadatos de procesos | Avisar cambios | Back, cifrado. **Falta construirlo** | Mientras la fuente esté vinculada, y 30 días más (propuesta) |
-| Contraseñas de otras plataformas | No se usan | No se piden | No aplica |
+| Gestiones registradas (fecha, tipo, minutos, radicado, despacho y una descripción opcional) | Informe mensual del abogado o funcionario | Solo en el navegador (localStorage). El Excel lo descarga la persona | Hasta que la persona las quite o borre los datos del navegador |
+| Configuración de cuentas y consultas (correo de usuario, permisos, pasos del agente, radicados elegidos) | Personalizar qué se consulta | Solo en el navegador. En el prototipo es una simulación | Hasta que la persona la cambie o borre los datos del navegador |
+| Contraseñas de otras plataformas | No se usan | No se piden. La vinculación de cuentas es una simulación sin campo de contraseña | No aplica |
 
 **Datos sensibles.** Un relato de violencia puede revelar salud, vida sexual u otros datos sensibles. Nadie está obligado a entregarlos y la pantalla debe decirlo.
 

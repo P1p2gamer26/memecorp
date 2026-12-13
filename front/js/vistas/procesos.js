@@ -59,10 +59,11 @@ const botonAcceso = (p) => (p.acceso.pedido
   ? `<span class="estado estado--quieto">Pedido el ${fecha(p.acceso.pedido)}</span>`
   : `<button type="button" class="btn btn--linea" data-pedir="${p.id}">Pedir acceso de nuevo<span class="sr">: ${e(p.alias)}</span></button>`);
 const botonCalendario = (p) => `<button type="button" class="btn btn--linea" data-ics="${p.id}">Llevar al calendario<span class="sr">: ${e(p.alias)}</span></button>`;
+const botonGestion = (p) => `<button type="button" class="btn btn--linea" data-gestion="${p.id}">Registrar gestión<span class="sr">: ${e(p.alias)}</span></button>`;
 const fila = (p, texto, accion = '') => `<li class="fila">
   <div class="fila__quien"><strong>${e(p.alias)}</strong><span>${e(p.clase)}</span></div>
   <div class="fila__que"><div>${texto}</div><p class="menor">${e(p.despacho)}${p.ciudad ? `, ${e(p.ciudad)}` : ''}<br><span class="radicado">${e(p.radicado)}</span></p></div>
-  <div class="fila__accion">${accion}</div></li>`;
+  <div class="fila__accion">${accion}${botonGestion(p)}</div></li>`;
 const vacio = (t) => `<p class="vacio">${t}</p>`;
 const botonMas = (n) => (n > filtro.hasta ? `<button type="button" class="btn btn--linea" id="mas">Mostrar ${Math.min(PAG, n - filtro.hasta)} más de ${n - filtro.hasta}</button>` : '');
 
@@ -79,7 +80,7 @@ const VISTAS = {
     t: 'Para hoy', n: () => atencion().reduce((s, g) => s + g.l.length, 0),
     html() {
       const g = atencion().filter((x) => x.l.length);
-      return g.length ? g.map((x) => `<section><h2>${x.t} <span class="cuenta">${x.l.length}</span></h2><ul class="filas">${x.l.map((p) => fila(p, ...x.f(p))).join('')}</ul></section>`).join('') : vacio('Nada pide tu atención hoy.');
+      return panelGestion() + (g.length ? g.map((x) => `<section><h2>${x.t} <span class="cuenta">${x.l.length}</span></h2><ul class="filas">${x.l.map((p) => fila(p, ...x.f(p))).join('')}</ul></section>`).join('') : vacio('Nada pide tu atención hoy.'));
     },
   },
   novedades: {
@@ -128,19 +129,22 @@ const VISTAS = {
   },
   fuentes: {
     t: 'Fuentes', n: () => null,
-    html: () => `<p>El hub hace una consulta por proceso y espera 3 segundos entre consultas: revisar tus 200 procesos toma unos 10 minutos. Se hace a las 7:00 a. m. y a las 2:00 p. m.</p>
+    html: () => `<p>Mi Justicia hace una consulta por proceso y espera 3 segundos entre consultas: revisar tus 200 procesos toma unos 10 minutos. Se hace a las 7:00 a. m. y a las 2:00 p. m.</p>
       <ul class="fuentes">${d.conectores.map(filaFuente).join('')}</ul>
-      <h2>Lo que el hub no hace</h2>
+      <h2>Lo que Mi Justicia no hace</h2>
       <ul class="lista"><li>No te pide ni guarda contraseñas de otras plataformas.</li><li>No descarga el contenido de los expedientes. Solo lee radicado, despacho, fechas, estado y enlace.</li><li>No muestra procesos con reserva. Tienes ${plural(d.reservados, 'proceso reservado', 'procesos reservados')}: consúltalos directamente en el despacho.</li><li>No calcula términos ni reemplaza la notificación judicial.</li></ul>`,
   },
 };
 
+// Enlace al micrositio de cuentas. Si la plataforma pide cuenta: «Configurar cuenta». Si es pública: «Personalizar consulta de información».
+const enlaceCuenta = (c, clase = 'btn--linea') => `<a class="btn ${clase}" href="#/cuentas/${e(c.id)}">${c.login ? 'Configurar cuenta' : 'Personalizar consulta de información'}<span class="sr">: ${e(c.nombre)}</span></a>`;
+
 function filaFuente(c) {
   const on = activa(c.id) && !c.futuro, bien = c.estado === 'al día';
   const estado = c.futuro ? ['quieto', 'Fuera del prototipo'] : !on ? ['quieto', 'Desvinculada'] : bien ? ['vigente', 'Al día'] : ['por-vencer', 'Con retraso'];
-  const boton = c.futuro ? '' : on
+  const boton = c.futuro ? '' : enlaceCuenta(c) + (on
     ? `<button type="button" class="btn btn--linea" data-desv="${c.id}">Desvincular<span class="sr"> ${e(c.nombre)}</span></button>`
-    : `<button type="button" class="btn btn--azul" data-vinc="${c.id}">Vincular<span class="sr"> ${e(c.nombre)}</span></button>`;
+    : `<button type="button" class="btn btn--azul" data-vinc="${c.id}">Vincular<span class="sr"> ${e(c.nombre)}</span></button>`);
   return `<li><div><h2>${e(c.nombre)}</h2><p>${e(c.que)}</p><p class="menor">${e(c.como)}</p></div>
     <div><span class="estado estado--${estado[0]}">${estado[1]}</span>${on ? `<p class="menor">${c.detalle ? e(c.detalle) : `Revisada hoy, ${hora(c.ultima)}`}</p>` : ''}</div>
     <div class="fila__accion">${boton}</div></li>`;
@@ -151,7 +155,8 @@ function pintar(foco) {
   const asuntos = hoy ? `${plural(hoy, 'asunto pide', 'asuntos piden')} tu atención` : 'nada pide tu atención hoy';
   raiz.innerHTML = `<div class="ancho hub">
     <header class="hub__cabeza"><h1 tabindex="-1">${cambiaron ? `${plural(cambiaron, 'proceso cambió', 'procesos cambiaron')} y ${asuntos}` : `Revisaste todas las novedades y ${asuntos}`}</h1>
-      <p>${e(perfil.nombre)}, ${plural(d.procesos.length, 'proceso', 'procesos')}. Última revisión: ${fecha(d.actualizado)}, ${hora(d.actualizado)}${d.sintetico ? ' Todos los procesos son inventados.' : ''}</p></header>
+      <p>${e(perfil.nombre)}, ${plural(d.procesos.length, 'proceso', 'procesos')}. Última revisión: ${fecha(d.actualizado)}, ${hora(d.actualizado)}${d.sintetico ? ' Todos los procesos son inventados.' : ''}</p>
+      <p><a class="btn btn--linea" href="#/cuentas">Configurar cuentas y consultas</a></p></header>
     <nav class="pestanas" aria-label="Secciones de mis procesos"><ul>${Object.entries(VISTAS).map(([k, v]) => `<li><a href="#/procesos/${k}" ${k === vista ? 'aria-current="page"' : ''}>${v.t}${v.n() === null ? '' : ` <span class="cuenta">${v.n()}</span>`}</a></li>`).join('')}</ul></nav>
     <div class="hub__cuerpo" id="cuerpo">${VISTAS[vista].html()}</div>
     <p class="menor hub__nota">Estos avisos son informativos. No reemplazan la notificación judicial ni modifican términos.</p>
@@ -177,6 +182,104 @@ function agregar(ev) {
   guardado.poner(perfil.id, 'agregados', [v, ...guardado.leer(perfil.id, 'agregados', [])]);
   filtro = { q: '', j: '', hasta: PAG };
   montar(raiz, 'todos').then(() => { anunciar('Proceso agregado'); scrollTo(0, 0); });
+}
+
+
+// ---- Tu gestión: registro de lo que hiciste en cada proceso, para el informe mensual ----
+const TIPOS = ['Memorial radicado', 'Audiencia asistida', 'Revisión de estado', 'Solicitud de acceso', 'Reunión con cliente', 'Otra'];
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const dia = (iso) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota' }).format(new Date(iso));
+let periodo = 'mes';
+
+// La primera vez se siembran gestiones de ejemplo, marcadas como inventadas, para que el panel no arranque vacío.
+function gestiones() {
+  let l = guardado.leer(perfil.id, 'gestiones', null);
+  if (!l) {
+    const hoy = dia(d.actualizado), n = Number(hoy.slice(8, 10)), base = d.procesos.filter((p) => !p.id.startsWith('A'));
+    l = Array.from({ length: 16 }, (_, i) => {
+      const p = base[(i * 37 + (perfil.id === 'abogado2' ? 11 : 3)) % base.length], t = TIPOS[(i * 7 + 2) % 5];
+      return { id: `g${i}`, fecha: `${hoy.slice(0, 8)}${String(Math.max(1, n - ((i * 5) % n))).padStart(2, '0')}`, proceso: p.id, alias: p.alias, radicado: p.radicado, despacho: p.despacho, ciudad: p.ciudad, tipo: t, desc: 'Ejemplo inventado', min: [30, 90, 15, 20, 45][TIPOS.indexOf(t)], ejemplo: true };
+    });
+    guardado.poner(perfil.id, 'gestiones', l);
+  }
+  return l.sort((a, b) => b.fecha.localeCompare(a.fecha));
+}
+function rango(k) {
+  const hoy = dia(d.actualizado);
+  if (k === 'mes') return [`${hoy.slice(0, 8)}01`, hoy];
+  const f = new Date(`${hoy}T12:00:00`); f.setDate(f.getDate() - ((f.getDay() + 6) % 7));
+  return [f.toISOString().slice(0, 10), hoy];
+}
+const delPeriodo = (k) => { const [a, b] = rango(k); return gestiones().filter((g) => g.fecha >= a && g.fecha <= b); };
+const horas = (l) => (l.reduce((s, g) => s + (Number(g.min) || 0), 0) / 60).toLocaleString('es-CO', { maximumFractionDigits: 1 });
+const nombreMes = () => `${MESES[Number(dia(d.actualizado).slice(5, 7)) - 1]} de ${dia(d.actualizado).slice(0, 4)}`;
+
+function panelGestion() {
+  const l = delPeriodo(periodo), mes = delPeriodo('mes');
+  const porTipo = TIPOS.map((t) => [t, l.filter((g) => g.tipo === t).length]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]);
+  const max = Math.max(1, ...porTipo.map(([, n]) => n));
+  return `<section class="gestion" aria-labelledby="gestion-t">
+    <div class="gestion__cabeza"><h2 id="gestion-t" tabindex="-1">Tu gestión</h2>
+      <div class="segmento" role="group" aria-label="Periodo">${[['semana', 'Esta semana'], ['mes', 'Este mes']].map(([k, t]) => `<button type="button" data-periodo="${k}" aria-pressed="${k === periodo}">${t}</button>`).join('')}</div></div>
+    <dl class="cifras">
+      <div><dt>Gestiones</dt><dd>${l.length}</dd></div>
+      <div><dt>Procesos distintos</dt><dd>${new Set(l.map((g) => g.proceso)).size}</dd></div>
+      <div><dt>Horas registradas</dt><dd>${horas(l)}</dd></div>
+    </dl>
+    ${porTipo.length ? `<table class="barras"><caption class="sr">Gestiones por tipo</caption><thead class="sr"><tr><th>Tipo</th><th>Gestiones</th></tr></thead><tbody>${porTipo.map(([t, n]) => `<tr title="${t}: ${plural(n, 'gestión', 'gestiones')}"><th scope="row">${t}</th><td><span class="barras__barra" style="width:${(n / max) * 100}%"></span><span class="barras__n">${n}</span></td></tr>`).join('')}</tbody></table>`
+      : '<p class="vacio">Aún no registras gestiones en este periodo. Usa «Registrar gestión» en cualquier proceso.</p>'}
+    <div class="acciones"><button type="button" class="btn btn--azul" id="descargar">Descargar informe de ${nombreMes()} (Excel)</button>
+      <details class="gestion__lista"><summary>Ver las ${plural(mes.length, 'gestión', 'gestiones')} del mes</summary>
+        <ul class="filas">${mes.map((g) => `<li class="fila fila--gestion"><div class="fila__quien"><strong>${fecha(`${g.fecha}T12:00:00-05:00`)}</strong><span>${e(g.tipo)}</span></div>
+          <div class="fila__que"><div>${e(g.alias)}. ${e(g.desc || '')} ${g.min ? `(${g.min} min)` : ''}</div><p class="menor"><span class="radicado">${e(g.radicado)}</span></p></div>
+          <div class="fila__accion"><button type="button" class="btn btn--linea" data-borrar-gestion="${e(g.id)}">Quitar<span class="sr"> gestión de ${e(g.alias)}</span></button></div></li>`).join('')}</ul></details></div>
+    <p class="menor">Para el informe mensual de abogados contratistas o funcionarios de la Rama Judicial. Se guarda solo en este navegador. ${mes.some((g) => g.ejemplo) ? 'Las gestiones que dicen «Ejemplo inventado» son de muestra: quítalas antes de entregar el informe.' : ''}</p>
+  </section>`;
+}
+
+function registrarGestion(p) {
+  const hoy = dia(d.actualizado);
+  const g = dialogo(`<h2 id="dlg-t">Registrar gestión</h2><p>${e(p.alias)}, <span class="radicado">${e(p.radicado)}</span></p>
+    <form id="f-gestion" novalidate>
+      <div><label for="g-tipo">Qué hiciste</label><select id="g-tipo">${TIPOS.map((t) => `<option>${t}</option>`).join('')}</select></div>
+      <div class="dos"><div><label for="g-fecha">Fecha</label><input id="g-fecha" type="date" value="${hoy}" max="${hoy}" aria-describedby="g-err"></div>
+      <div><label for="g-min">Minutos</label><input id="g-min" type="number" min="0" max="600" step="5" value="30" inputmode="numeric"></div></div>
+      <div><label for="g-desc">Descripción, opcional</label><textarea id="g-desc" rows="3" maxlength="200" aria-describedby="g-ayuda"></textarea>
+      <p class="menor" id="g-ayuda">No escribas nombres de las partes, cédulas ni datos de salud: el informe solo necesita qué hiciste.</p></div>
+      <p class="cuadro__error" id="g-err" role="alert"></p>
+      <div class="acciones"><button class="btn btn--azul">Añadir a mi informe</button>${CERRAR('Cancelar')}</div></form>`);
+  $('#g-tipo').focus();
+  $('#f-gestion').onsubmit = (ev) => {
+    ev.preventDefault();
+    const f = $('#g-fecha').value, min = Math.round(Number($('#g-min').value) || 0);
+    const falla = !/^\d{4}-\d{2}-\d{2}$/.test(f) ? 'Escribe la fecha.' : f > hoy ? 'La fecha no puede ser futura.' : min < 0 || min > 600 ? 'Los minutos van de 0 a 600.' : '';
+    $('#g-err').textContent = falla;
+    if (falla) { (f && f <= hoy ? $('#g-min') : $('#g-fecha')).focus(); return; }
+    const nueva = { id: `g${Date.now()}`, fecha: f, proceso: p.id, alias: p.alias, radicado: p.radicado, despacho: p.despacho, ciudad: p.ciudad, tipo: $('#g-tipo').value, desc: $('#g-desc').value.trim(), min };
+    guardado.poner(perfil.id, 'gestiones', [nueva, ...gestiones()]);
+    g.close(); const y = scrollY; pintar(`[data-gestion="${p.id}"]`); scrollTo(0, y); anunciar('Gestión añadida a tu informe');
+  };
+}
+
+async function descargar() {
+  const { libro } = await import('../excel.js');
+  const l = delPeriodo('mes').slice().reverse(), mes = nombreMes();
+  const porTipo = TIPOS.map((t) => { const x = l.filter((g) => g.tipo === t); return [t, x.length, Number(horas(x).replace(',', '.'))]; }).filter(([, n]) => n);
+  const resumen = [
+    ['Informe mensual de gestión de procesos'], [],
+    ['Nombre', perfil.nombre], ['Rol', 'Abogado o funcionario que sigue o gestiona los procesos'], ['Periodo', mes], ['Generado', `${fecha(new Date().toISOString(), { day: 'numeric', month: 'long', year: 'numeric' })}, con Mi Justicia (prototipo)`], [],
+    ['Gestiones', l.length], ['Procesos distintos', new Set(l.map((g) => g.proceso)).size], ['Horas registradas', Number(horas(l).replace(',', '.'))], [],
+    ['Tipo de gestión', 'Gestiones', 'Horas'], ...porTipo, [],
+    [d.sintetico ? 'Datos de prueba: los procesos y las gestiones de ejemplo son inventados.' : 'Registro personal del abogado o funcionario. No reemplaza los registros oficiales del despacho.'],
+  ];
+  const detalle = [['Fecha', 'Caso', 'Radicado', 'Despacho', 'Ciudad', 'Tipo', 'Descripción', 'Minutos'], ...l.map((g) => [g.fecha, g.alias, g.radicado, g.despacho, g.ciudad, g.tipo, g.desc, Number(g.min) || 0])];
+  const blob = libro([
+    { nombre: 'Resumen', filas: resumen, anchos: [34, 48, 10], estilos: { 0: 2, 2: 1, 3: 1, 4: 1, 5: 1, 7: 1, 8: 1, 9: 1, 11: 1 } },
+    { nombre: 'Gestiones', filas: detalle, anchos: [12, 14, 26, 44, 16, 22, 44, 10], estilos: { 0: 1 } },
+  ]);
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `informe-gestion-${dia(d.actualizado).slice(0, 7)}-${perfil.id}.xlsx` });
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  anunciar(`Informe de ${mes} descargado`);
 }
 
 // ---- Acciones ----
@@ -211,11 +314,15 @@ function clic(ev) {
   else if (desv) desvincular(d.conectores.find((x) => x.id === desv));
   else if (vinc) vincular(d.conectores.find((x) => x.id === vinc));
   else if (ics) calendario(d.procesos.find((x) => x.id === ics));
+  else if (b.dataset.gestion) registrarGestion(d.procesos.find((x) => x.id === b.dataset.gestion));
+  else if (b.dataset.periodo) { periodo = b.dataset.periodo; pintar(`[data-periodo="${periodo}"]`); scrollTo(0, y); }
+  else if (b.id === 'descargar') descargar();
+  else if (b.dataset.borrarGestion) { guardado.poner(perfil.id, 'gestiones', gestiones().filter((g) => g.id !== b.dataset.borrarGestion)); pintar('#gestion-t'); scrollTo(0, y); $('.gestion__lista', raiz).open = true; anunciar('Gestión quitada'); }
 }
 
 function pedirAcceso(p) {
   const texto = `Señores\n${p.despacho} (${p.ciudad})\n\nAsunto: solicitud de acceso al expediente electrónico\nRadicado: ${p.radicado}\n\nSolicito que se comparta de nuevo el enlace de consulta del expediente a mi correo inscrito en el Registro Nacional de Abogados (${perfil.correo}). El enlace anterior ${p.acceso.dias < 0 ? 'venció' : 'vence'} el ${fecha(p.acceso.vence, { day: 'numeric', month: 'long', year: 'numeric' })}.\n\nGracias.`;
-  const g = dialogo(`<h2 id="dlg-t">Pedir acceso de nuevo</h2><p>Revisa el texto, cópialo y envíalo al correo del despacho. El hub no lo envía por ti.</p>
+  const g = dialogo(`<h2 id="dlg-t">Pedir acceso de nuevo</h2><p>Revisa el texto, cópialo y envíalo al correo del despacho. Mi Justicia no lo envía por ti.</p>
     <div><label for="txt">Solicitud</label><textarea id="txt" rows="11">${e(texto)}</textarea></div>
     <div class="acciones"><button type="button" class="btn btn--azul" id="cp-sol">Copiar solicitud</button><button type="button" class="btn btn--linea" id="ya">Ya la envié</button>${CERRAR('Cancelar')}</div>`);
   $('#cp-sol').onclick = () => copiar($('#txt').value, 'Solicitud copiada').then((ok) => { if (ok) $('#cp-sol').textContent = 'Solicitud copiada'; });
@@ -227,14 +334,15 @@ function pedirAcceso(p) {
 }
 
 function desvincular(c) {
-  dialogo(`<h2 id="dlg-t">Desvincular ${e(c.nombre)}</h2><p>El hub deja de consultar esta fuente y oculta lo que venía de ahí. Puedes vincularla de nuevo cuando quieras.</p>
-    <div class="acciones"><button type="button" class="btn btn--rojo" id="si">Desvincular</button>${CERRAR('Cancelar')}</div>`);
+  dialogo(`<h2 id="dlg-t">Desvincular ${e(c.nombre)}</h2><p>Mi Justicia deja de consultar esta fuente y oculta lo que venía de ahí. Puedes vincularla de nuevo cuando quieras.</p>
+    <p>${c.login ? '¿Prefieres cambiar la cuenta o los permisos en vez de desvincular?' : '¿Prefieres cambiar qué procesos se consultan, cuándo y con qué pasos?'}</p>
+    <div class="acciones"><button type="button" class="btn btn--rojo" id="si">Desvincular</button>${enlaceCuenta(c, 'btn--azul')}${CERRAR('Cancelar')}</div>`);
   $('#si').onclick = () => cambiar(c.id, true);
 }
 
 function vincular(c) {
   dialogo(`<h2 id="dlg-t">Vincular ${e(c.nombre)}</h2>
-    <p>${c.login ? 'En producción te llevamos a la página de esa plataforma para que inicies sesión allá y autorices. El hub nunca ve tu contraseña.' : 'Es de consulta pública: no necesitas iniciar sesión.'}</p>
+    <p>${c.login ? 'En producción te llevamos a la página de esa plataforma para que inicies sesión allá y autorices. Mi Justicia nunca ve tu contraseña.' : 'Es de consulta pública: no necesitas iniciar sesión.'}</p>
     <div><h3>Qué va a leer</h3><ul class="lista">${c.lee.map((x) => `<li>${e(x)}</li>`).join('')}</ul></div>
     <label class="acepto"><input type="checkbox" id="acepto"> Autorizo esta consulta sobre mis procesos. La puedo retirar cuando quiera.</label>
     <p class="cuadro__error" role="alert" id="ac-err"></p>
@@ -255,7 +363,7 @@ function calendario(p) {
   const f = (x) => new Date(x).toISOString().replace(/[-:]|\.\d{3}/g, '');
   const esc = (x) => x.replace(/([,;\\])/g, '\\$1');
   const ini = p.audiencia.cuando, fin = new Date(new Date(ini).getTime() + 36e5);
-  const t = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//MemeCorp//Hub Justicia//ES', 'BEGIN:VEVENT', `UID:${p.id}@hub-justicia.test`, `DTSTAMP:${f(d.actualizado)}`, `DTSTART:${f(ini)}`, `DTEND:${f(fin)}`,
+  const t = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//MemeCorp//Mi Justicia//ES', 'BEGIN:VEVENT', `UID:${p.id}@mi-justicia.test`, `DTSTAMP:${f(d.actualizado)}`, `DTSTART:${f(ini)}`, `DTEND:${f(fin)}`,
     `SUMMARY:${esc(`${p.audiencia.tipo}: ${p.alias}`)}`, `DESCRIPTION:${esc(`Radicado ${p.radicado}. Confirma la fecha y la hora en la citación oficial.`)}`, `LOCATION:${esc(p.despacho)}`, 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
   const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([t], { type: 'text/calendar' })), download: `audiencia-${p.id}.ics` });
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); anunciar('Audiencia descargada para tu calendario');

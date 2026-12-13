@@ -14,7 +14,7 @@ Sigue la [Directiva Conjunta 007 de 2025](https://www.procuraduria.gov.co/Docume
 
 | Literal | Dato | Contenido |
 |---|---|---|
-| a | Nombre | Hub Justicia. Dos sistemas: ¿A qué puerta toco? y Mis procesos al día. |
+| a | Nombre | Mi Justicia. Dos sistemas: ¿A qué puerta toco? y Mis procesos al día. |
 | b | Objetivo | Orientar a una persona hacia la autoridad competente. Reunir avisos de procesos judiciales para quien litiga. |
 | c | Función institucional que apoya | Acceso a la justicia y orientación ciudadana (Ministerio de Justicia). Publicidad y consulta de actuaciones (Rama Judicial). |
 | d | Estado | En desarrollo. **Fecha estimada de implementación: por definir con la entidad.** |
