@@ -13,7 +13,10 @@ const MENU = [['puerta', '¿A qué puerta toco?'], ['procesos', 'Mis procesos al
 
 const ajustes = (() => { try { return JSON.parse(localStorage.getItem('ajustes')) || {}; } catch { return {}; } })();
 const TAM = [100, 112.5, 125, 150];
+// El tema oscuro aplica en las páginas de trabajo. La portada ya es oscura y no cambia.
+let enInicio = true;
 function aplicar() {
+  document.documentElement.dataset.tema = ajustes.oscuro && !enInicio ? 'oscuro' : '';
   document.documentElement.style.fontSize = `${TAM[ajustes.tam || 0]}%`;
   document.documentElement.dataset.contraste = ajustes.contraste ? 'alto' : '';
   localStorage.setItem('ajustes', JSON.stringify(ajustes));
@@ -30,6 +33,7 @@ function cabecera(actual) {
           <button type="button" data-ajuste="menos" aria-label="Letra más pequeña">A−</button>
           <button type="button" data-ajuste="mas" aria-label="Letra más grande">A+</button>
           <button type="button" data-ajuste="contraste" aria-pressed="${Boolean(ajustes.contraste)}" aria-label="Alto contraste">${icono('contraste')}</button>
+          <button type="button" data-ajuste="oscuro" aria-pressed="${Boolean(ajustes.oscuro)}" aria-label="Tema oscuro" title="Tema oscuro, para trabajar muchas horas" ${actual && VISTAS[actual] ? '' : 'hidden'}>${icono('luna')}</button>
         </div>
         ${p ? `<button type="button" class="btn btn--claro" id="salir">Salir<span class="sr"> de ${e(p.nombre)}</span></button>` : '<a class="btn btn--claro" href="#/entrar">Entrar</a>'}
       </div>
@@ -48,9 +52,11 @@ document.addEventListener('click', (ev) => {
   if (a) {
     const k = a.dataset.ajuste;
     if (k === 'contraste') { ajustes.contraste = !ajustes.contraste; a.setAttribute('aria-pressed', ajustes.contraste); }
+    else if (k === 'oscuro') { ajustes.oscuro = !ajustes.oscuro; a.setAttribute('aria-pressed', ajustes.oscuro); }
     else ajustes.tam = Math.max(0, Math.min(TAM.length - 1, (ajustes.tam || 0) + (k === 'mas' ? 1 : -1)));
     aplicar();
-    if (k !== 'contraste') anunciar(`Letra al ${TAM[ajustes.tam]} por ciento`);
+    if (k === 'oscuro') anunciar(ajustes.oscuro ? 'Tema oscuro activado' : 'Tema claro activado');
+    else if (k !== 'contraste') anunciar(`Letra al ${TAM[ajustes.tam]} por ciento`);
   }
   if (ev.target.closest('#salir')) { sesion.salir(); location.hash = '#/'; pintar(); }
   // Los saltos internos no deben pasar por el enrutador.
@@ -63,6 +69,7 @@ async function pintar() {
   const [vista = '', sub = ''] = location.hash.replace(/^#\/?/, '').split('/');
   const cargar = VISTAS[vista] || VISTAS[''];
   cabecera(vista);
+  enInicio = !(vista && VISTAS[vista]); aplicar();
   const main = $('#contenido');
   const modulo = await cargar();
   if (mio !== turno) return;

@@ -14,6 +14,7 @@ const T = {
   tel: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
   externo: '<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',
   copiar: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/>',
+  luna: '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" fill="currentColor"/>',
   contraste: '<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>',
   familia: '<circle cx="8" cy="8" r="3"/><circle cx="17" cy="10" r="2.2"/><path d="M2.5 20c0-4 2.500-6 5.500-6s5.500 2 5.500 6M14.500 20c0-3 1-5 3-5s4 2 4 5"/>',
   vecinos: '<path d="M3 20V10l5-4 5 4v10M13 20v-8l4-3 4 3v8M2 20h20M7 20v-5h2v5"/>',
