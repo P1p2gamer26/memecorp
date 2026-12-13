@@ -223,13 +223,15 @@ dialog > * + * { margin-top: 1rem; } dialog h2 { font-size: 1.5rem; font-weight:
 .cifras dt { font-weight: 700; color: var(--gris); font-size: .9375rem; }
 .cifras dd { font-size: 2.25rem; font-weight: 900; letter-spacing: -.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .estad__mapa { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(16rem, 1fr); gap: 2rem; align-items: start; }
-.mapa-casos { width: 100%; height: auto; max-height: 78vh; }
-.mapa-casos__fondo circle { fill: var(--linea); }
-.mapa-casos__recuadro { fill: none; stroke: var(--linea); stroke-dasharray: 4 3; }
-.mapa-casos text { font-size: 13px; fill: var(--gris); font-weight: 700; }
-.mapa-casos .caso { fill: color-mix(in srgb, var(--azul) 55%, transparent); stroke: var(--azul); stroke-width: 1; transform-box: fill-box; transform-origin: center; animation: brotar .5s cubic-bezier(.2, .8, .3, 1.2) both; animation-delay: calc(var(--i) * 12ms); }
-.mapa-casos .caso:hover { fill: var(--amarillo); stroke: var(--noche); }
-.mapa-casos .poco { fill: color-mix(in srgb, var(--azul) 35%, transparent); }
+.mapa-casos { width: 100%; height: auto; max-height: 78vh; background: var(--noche); border-radius: .75rem; }
+.mapa-casos__tierra circle { fill: #15276A; }
+.mapa-casos__fondo circle { fill: #4C6FD1; }
+.mapa-casos__recuadro { fill: none; stroke: #4C6FD1; stroke-dasharray: 4 3; }
+.mapa-casos text { font-size: 13px; fill: #DCE5FA; font-weight: 700; }
+.mapa-casos .caso { fill: color-mix(in srgb, var(--amarillo) 62%, transparent); stroke: var(--amarillo); stroke-width: 1.2; transform-box: fill-box; transform-origin: center; animation: brotar .5s cubic-bezier(.2, .8, .3, 1.2) both; animation-delay: calc(var(--i) * 12ms); }
+.mapa-casos .caso:hover { fill: #fff; stroke: var(--amarillo); }
+.mapa-casos .poco { fill: #9DB8FF; }
+[data-contraste='alto'] .mapa-casos { background: #000; } [data-contraste='alto'] .mapa-casos__tierra circle { fill: #333; } [data-contraste='alto'] .mapa-casos .caso { stroke: #fff; }
 @keyframes brotar { from { transform: scale(0); } }
 .ranking { list-style: none; counter-reset: r; }
 .ranking li { counter-increment: r; display: flex; align-items: baseline; gap: .75rem; padding: .5rem 0; border-top: 1px solid var(--linea); }

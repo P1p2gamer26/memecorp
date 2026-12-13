@@ -23,7 +23,10 @@ function xy([lat, lon]) {
 }
 
 function mapa(d) {
-  const fondo = Object.values(d.coords).filter((c) => c[0] != null).map((c) => { const [x, y] = xy(c); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.6"/>`; }).join('');
+  const pts = Object.values(d.coords).filter((c) => c[0] != null).map(xy).map(([x, y]) => `cx="${x.toFixed(1)}" cy="${y.toFixed(1)}"`);
+  // Sin un contorno descargado: cada municipio es una mancha, y juntas dibujan la silueta del país.
+  const tierra = pts.map((p) => `<circle ${p} r="11"/>`).join('');
+  const fondo = pts.map((p) => `<circle ${p} r="1.6"/>`).join('');
   const casos = d.municipios.filter((m) => d.coords[m.municipio]?.[0] != null).sort((a, b) => (b.n ?? 0) - (a.n ?? 0));
   const puntos = casos.map((m, i) => {
     const c = d.coords[m.municipio];
@@ -34,7 +37,7 @@ function mapa(d) {
   }).join('');
   const top = casos[0];
   return `<svg class="mapa-casos" viewBox="0 0 ${W} ${H}" role="img" aria-label="Mapa de Colombia con los casos por municipio. ${top ? e(`El que más tiene es ${d.coords[top.municipio][2]}, con ${cuantos(top.n, d.minimo)}.`) : ''} La lista de al lado tiene los mismos datos.">
-    <g class="mapa-casos__fondo">${fondo}</g>
+    <g class="mapa-casos__tierra">${tierra}</g><g class="mapa-casos__fondo">${fondo}</g>
     <rect class="mapa-casos__recuadro" x="8" y="8" width="118" height="104" rx="6"/><text x="16" y="26">San Andrés</text>
     <g>${puntos}</g></svg>`;
 }
@@ -77,7 +80,7 @@ function pintar(main, d) {
       ${mapa(d)}
       <div><h3>Municipios con más casos</h3>
         <ol class="ranking">${d.municipios.filter((m) => m.n != null).slice(0, 10).map((m) => `<li><span>${nombre(m.municipio)}<small>${t(m.tramite)}</small></span><b>${num(m.n)}</b></li>`).join('')}</ol>
-        <p class="menor">Círculo más grande, más casos. Los puntos grises son municipios con alguna oficina de justicia en los datos abiertos. Los puntos azules pequeños tienen menos de ${d.minimo} casos.</p></div>
+        <p class="menor">Los círculos amarillos son casos: más grande, más casos. Los puntos azules son municipios con alguna oficina de justicia en los datos abiertos, y los celestes pequeños tienen menos de ${d.minimo} casos.</p></div>
     </div>
     <h2>Qué problemas</h2>
     <ul class="barras">${tramites.map((x) => `<li><span>${t(x.tramite)}</span><div><i style="width:${(x.n / maxT) * 100}%"></i></div><b>${num(x.n)}</b><small>${x.pct_remitido} % a una persona</small></li>`).join('')}</ul>
