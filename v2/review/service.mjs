@@ -8,7 +8,7 @@ import { encrypt, decrypt, caseCode } from './crypto.mjs';
 import { loadRuleset, validateRuleset, FACTS } from '../rules/validate.mjs';
 import { verifyQuote, getSource, sourceIndex } from '../rules/sources.mjs';
 import { hashOf } from '../engine/canonical.mjs';
-import { decide } from '../engine/decide.mjs';
+import { decideWith } from '../engine/index.mjs';
 import { anonymize, cleanRelato } from '../engine/sanitize.mjs';
 import { compare } from '../bench/core.mjs';
 
@@ -91,8 +91,8 @@ export function catalog(L = loadRuleset()) {
   const rs = L.ruleset;
   const opts = [];
   for (const r of rs.rules.filter((x) => x.status === 'approved' && x.authority.type !== 'human_review')) {
-    if (r.authority.type === 'fixed') opts.push({ optionId: r.id, ruleId: r.id, authority: r.authority.name, explanation: r.explanation, legalBasis: r.legalBasis });
-    else rs.amountTiers[r.authority.area].forEach((t, i) => opts.push({ optionId: `${r.id}:${i}`, ruleId: r.id, authority: t.name, explanation: r.explanation, legalBasis: [...r.legalBasis, ...t.legalBasis] }));
+    if (r.authority.type === 'fixed') opts.push({ optionId: r.id, ruleId: r.id, authority: r.authority.name, explanation: r.explanation ?? r.steps[0]?.text, legalBasis: r.legalBasis });
+    else rs.amountTiers[r.authority.area].forEach((t, i) => opts.push({ optionId: `${r.id}:${i}`, ruleId: r.id, authority: t.name, explanation: r.explanation ?? r.steps[0]?.text, legalBasis: [...r.legalBasis, ...t.legalBasis] }));
   }
   opts.push({ optionId: 'REFER', ruleId: null, authority: 'Atención presencial', explanation: rs.config.referral.text, legalBasis: [...rs.config.referral.legalBasis, ...rs.config.inPerson.legalBasis] });
   return opts.map((o) => ({ ...o, legalBasis: cite(o.legalBasis.filter((b) => verifyQuote(b).ok)) }));
@@ -108,7 +108,7 @@ export async function caseDetail(code, rev) {
   const c = await caseRow(code);
   const d = await getEntry(c.decision_id);
   const L = loadRuleset(d.payload.rulesetVersion);
-  const out = decide(d.payload.facts, L, { questionsAsked: d.payload.questionsAsked });
+  const out = decideWith(L, d.payload.facts, { asked: d.payload.asked ?? [], questionsAsked: d.payload.questionsAsked });
   let relato = null;
   if (c.relato_enc && c.consent_relato) { relato = decrypt(c.relato_enc); await logAccess(rev.id, code, 'view_relato'); }
   else await logAccess(rev.id, code, 'view_case');
@@ -150,7 +150,7 @@ export async function resolve(code, rev, { optionId, cause, note }) {
   await pool().query(`UPDATE cases SET state = $2, resolution = $3, uncertainty_cause = $4, assigned_to = $5, relato_enc = NULL, relato_expires_at = NULL, updated_at = now() WHERE code = $1`, [code, state, resolution, cause, rev.id]);
   await pool().query('DELETE FROM contacts WHERE case_code = $1', [code]);
   await logAccess(rev.id, code, `resolve:${state}`);
-  const testCase = { id: `REV-${code.slice(4)}`, split: 'from-review', origin: 'revision-humana', cause, facts: d.payload.facts, questionsAsked: d.payload.questionsAsked, expected: referred ? { outcome: 'HUMAN_REVIEW' } : { outcome: 'ANSWER', ruleId: opt.ruleId } };
+  const testCase = { id: `REV-${code.slice(4)}`, split: 'from-review', origin: 'revision-humana', cause, facts: d.payload.facts, questionsAsked: d.payload.questionsAsked, asked: d.payload.asked ?? [], expected: referred ? { outcome: 'HUMAN_REVIEW' } : { outcome: 'ANSWER', ruleId: opt.ruleId } };
   await pool().query('INSERT INTO bench_from_review (case_code, test_case) VALUES ($1, $2)', [code, testCase]);
   try { appendFileSync(BENCH_FILE, JSON.stringify(testCase) + '\n'); } catch { }
   return { state, resolution, reviewDecisionId: entry.id, testCase };
@@ -204,7 +204,9 @@ export async function propose(code, rev, input) {
   const sourceGap = !legalBasis.length;
   const rule = sourceGap
     ? { id, status: 'source_gap', priority, when, gap: gap || 'Sin fuente en la lista verificada', explanation }
-    : { id, status: 'approved', priority, when, refines: [], authority: { type: 'fixed', name: authorityName }, explanation, legalBasis, steps: [{ text: stepText || `Acude a: ${authorityName}.`, legalBasis, channels: [] }] };
+    : Number.parseInt(rs.version, 10) >= 2
+      ? { id, status: 'approved', priority, when, refines: [], authority: { type: 'fixed', name: authorityName }, legalBasis, steps: [{ text: stepText || explanation || `Acude a: ${authorityName}.`, legalBasis, channels: [] }], confidence: 0.8, urgent: false, parallelReview: false, withLawyer: false }
+      : { id, status: 'approved', priority, when, refines: [], authority: { type: 'fixed', name: authorityName }, explanation, legalBasis, steps: [{ text: stepText || `Acude a: ${authorityName}.`, legalBasis, channels: [] }] };
   if (!sourceGap && (!authorityName || !explanation)) fail(400, 'Escribe la autoridad y la explicación.');
 
   const [maj, min, pat] = rs.version.split('.').map(Number);
@@ -217,8 +219,9 @@ export async function propose(code, rev, input) {
   let bench = null, origin = null;
   if (!schemaErrors.length) {
     bench = compare(base, candL);
-    const before = decide(d.payload.facts, base, { questionsAsked: 1 });
-    const after = decide(d.payload.facts, candL, { questionsAsked: 1 });
+    const noMore = { asked: Object.keys(rs.questions), questionsAsked: 1 };
+    const before = decideWith(base, d.payload.facts, noMore);
+    const after = decideWith(candL, d.payload.facts, noMore);
     origin = { before: `${before.outcome} ${before.ruleId ?? ''}`.trim(), after: `${after.outcome} ${after.ruleId ?? ''}`.trim(), coveredByDraft: after.ruleId === id };
   }
   const validations = {

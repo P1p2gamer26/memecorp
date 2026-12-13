@@ -7,6 +7,8 @@ Prototipo de MemeCorp para el GovTech Hackathon 2026. **No es un sitio oficial d
 
 **Cómo funciona por dentro, diagrama y resultados: [docs/COMO_FUNCIONA.md](docs/COMO_FUNCIONA.md).** En línea: https://starr-priceable-lisha.ngrok-free.dev
 
+**Regla: el único modelo de Claude del proyecto es `claude-haiku-5-5` (Claude Haiku 5.5),** en local, CI y Render. No se cambia sin acuerdo del equipo; detalle en [MODELOS.md](MODELOS.md).
+
 
 ## Verlo
 

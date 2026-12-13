@@ -5,7 +5,7 @@ import { verifyQuote, getSource } from './sources.mjs';
 import { hashOf } from '../engine/canonical.mjs';
 
 const DIR = dirname(fileURLToPath(import.meta.url));
-export const FACTS = ['conflictType', 'subtype', 'role', 'violenceRisk', 'aggressorIsFamily', 'hasMinors', 'attemptedConciliation', 'amountCop', 'hasTitleDocument', 'writtenLease', 'claim', 'alreadySued', 'lockedOut', 'monthlyRentCop', 'agreedTermMonths', 'municipio'];
+export const FACTS = ['conflictType', 'subtype', 'role', 'violenceRisk', 'aggressorIsFamily', 'hasMinors', 'attemptedConciliation', 'amountCop', 'hasTitleDocument', 'writtenLease', 'claim', 'alreadySued', 'lockedOut', 'monthlyRentCop', 'agreedTermMonths', 'municipio', 'mutualAgreement', 'isCondominium', 'againstPublicEntity', 'sellerIsBusiness'];
 const STATUS = ['approved', 'draft', 'source_gap', 'retired'];
 
 function* basisEntries(node, path = '') {
@@ -21,6 +21,7 @@ export function validateRuleset(rs) {
   const errors = [];
   if (!/^\d+\.\d+\.\d+$/.test(rs.version ?? '')) errors.push('version debe ser semver');
   if (!Array.isArray(rs.rules) || !rs.rules.length) errors.push('rules vacío');
+  const major = Number.parseInt(rs.version ?? '0', 10);
   const ids = new Set();
   const prios = new Map();
   for (const r of rs.rules ?? []) {
@@ -29,13 +30,17 @@ export function validateRuleset(rs) {
     ids.add(r.id);
     if (!STATUS.includes(r.status)) errors.push(`${at}: status inválido (${r.status})`);
     if (typeof r.priority !== 'number') errors.push(`${at}: priority debe ser número`);
-    for (const f of [...Object.keys(r.when ?? {}), ...(r.refines ?? [])]) if (!FACTS.includes(f)) errors.push(`${at}: hecho desconocido "${f}"`);
+    for (const f of [...Object.keys(r.when ?? {}), ...(r.refines ?? []), ...(r.askIfUnknown ?? [])]) if (!FACTS.includes(f)) errors.push(`${at}: hecho desconocido "${f}"`);
     if (r.status === 'approved') {
       if (prios.has(r.priority)) errors.push(`${at}: misma prioridad que ${prios.get(r.priority)} (el orden debe ser total)`);
       prios.set(r.priority, r.id);
       if (!['fixed', 'by_amount', 'human_review'].includes(r.authority?.type)) errors.push(`${at}: authority.type inválido`);
       if (r.authority?.type !== 'human_review' && !r.legalBasis?.length) errors.push(`${at}: regla aprobada sin legalBasis`);
       if (r.authority?.type === 'by_amount' && !rs.amountTiers?.[r.authority.area]) errors.push(`${at}: no hay tramos de cuantía para ${r.authority.area}`);
+      if (major >= 2) {
+        for (const k of ['explanation', 'previousStep', 'beforeAuthority']) if (k in r || (r.ifConciliated && k in r.ifConciliated)) errors.push(`${at}: ${k} ya no se usa; lo que diga va como paso de la ruta con su cita`);
+        for (const st of [...(r.steps ?? []), ...(r.ifConciliated?.steps ?? [])]) if (!st.legalBasis?.length) errors.push(`${at}: el paso «${String(st.text).slice(0, 50)}» no tiene cita textual de la ley`);
+      }
     }
     if (r.status === 'source_gap' && (!r.gap || r.authority)) errors.push(`${at}: una regla source_gap explica el vacío y no nombra autoridad`);
   }
@@ -79,6 +84,7 @@ export function loadRuleset(version = changelog().current) {
 export function sourceGapReport(rs) {
   const known = JSON.parse(readFileSync(join(DIR, 'source-gaps.json'), 'utf8')).gaps;
   const lines = ['# SOURCE_GAP: lo que la lista de fuentes verificadas no cubre', '', `Generado por \`node rules/validate.mjs --report\` con el ruleset ${rs.version}. Nada de esto se afirma en la orientación: si un caso lo necesita, va a revisión humana.`, '', '| Vacío | Dónde aparece | Qué hace el sistema |', '|---|---|---|'];
+  for (const r of rs.rules.filter((x) => x.status === 'retired' && x.gap)) lines.push(`| ${r.gap} | Regla ${r.id} (retirada) | No se cita; el caso sigue por la regla general |`);
   for (const r of rs.rules.filter((x) => x.status === 'source_gap')) lines.push(`| ${r.gap} | Regla ${r.id} (${Object.entries(r.when).map(([k, v]) => `${k}=${v}`).join(', ')}) | HUMAN_REVIEW con motivo SOURCE_GAP |`);
   for (const g of rs.conciliation?.sourceGaps ?? []) lines.push(`| ${g} | Regla CONCILIACION_PREVIA | No se menciona la excepción |`);
   for (const g of known) lines.push(`| ${g.gap} | ${g.where} | ${g.behavior} |`);

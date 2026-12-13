@@ -1,4 +1,16 @@
-# Modelos y límites · investigación del 12 de diciembre de 2026
+# Modelos
+
+## Regla vigente (13 de diciembre de 2026): Claude Haiku 5.5 en todo
+
+- El único modelo de Claude del proyecto es `claude-haiku-5-5`. Vale para local, GitHub Actions y Render.
+- Dónde se fija: `EXTRACT_MODEL` en [render.yaml](render.yaml) y en el panel de Render; el valor por defecto en [v2/engine/extract.mjs](v2/engine/extract.mjs) y en [v2/bench/run.mjs](v2/bench/run.mjs); el ejemplo en [.env.example](.env.example).
+- Haiku 5.5 no tiene respaldo de modelo en el servidor: no se envía el parámetro `fallbacks` (con una lista da error 400). Si Claude rechaza (`stop_reason: refusal`) o falla, la V2 usa el extractor por palabras clave y lo dice en la respuesta.
+- El esfuerzo va en `output_config.effort` (hoy `low`). No se usa `budget_tokens` ni `temperature`: en Haiku 5.5 dan error 400.
+- Cambiar de modelo es una decisión del equipo: se actualizan todos los lugares de arriba en el mismo commit y se vuelve a correr `npm run bench:claude` en `v2/`.
+
+---
+
+## Investigación previa: modelos y límites · investigación del 12 de diciembre de 2026
 
 Objetivo: un modelo abierto que responda en español sobre una base de normas y rutas (RAG), con costo cero o el mínimo posible.
 

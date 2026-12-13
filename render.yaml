@@ -21,7 +21,7 @@ services:
       - key: TRUST_PROXY
         value: "1"
       - key: EXTRACT_MODEL
-        value: claude-opus-5-5
+        value: claude-haiku-5-5   # regla: Haiku 5.5 en todo (ver MODELOS.md)
       - key: ANTHROPIC_API_KEY
         sync: false         # se pega en el panel de Render
       - key: DATABASE_URL

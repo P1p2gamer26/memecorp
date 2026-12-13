@@ -20,10 +20,10 @@ export const decisionDigest = (out) => hashOf({
 });
 
 // Registro de una decisión del motor: sin relato ni datos personales, solo hechos tipados con su confianza.
-export function engineRecord({ extraction, facts, questionsAsked, out, L }) {
+export function engineRecord({ extraction, facts, asked = [], questionsAsked, out, L }) {
   return {
     model: extraction.model, promptVersion: extraction.promptVersion, extractorFallback: Boolean(extraction.fallback),
-    facts, questionsAsked,
+    facts, questionsAsked, asked, engineVersion: out.engineVersion ?? 1,
     rulesetVersion: L.ruleset.version, rulesetHash: L.hash,
     outcome: out.outcome, ruleId: out.ruleId ?? null, reviewReason: out.reviewReason ?? null,
     authority: out.authority?.name ?? null, question: out.question?.fact ?? null, urgent: Boolean(out.urgent),

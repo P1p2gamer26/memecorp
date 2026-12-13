@@ -12,6 +12,8 @@ Neon: proyecto `puertas-dev`, una sola rama para todo: `pruebas` (local, CI y Re
 
 ## 1. Claude API
 
+Modelo: `claude-haiku-5-5` en todos los entornos (variable `EXTRACT_MODEL`; también es el valor por defecto del código). Ver [MODELOS.md](MODELOS.md).
+
 1. En https://console.anthropic.com > **API Keys**, crea una clave llamada `memecorp-hackathon`.
 2. En **Limits**, pon un tope de gasto mensual bajo, por ejemplo USD 20.
 3. Si se filtra, revócala ahí mismo y crea otra.

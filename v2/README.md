@@ -2,6 +2,8 @@
 
 **El modelo entiende, las reglas deciden, los humanos validan y las pruebas verifican.** El modelo de lenguaje nunca elige la autoridad ni crea reglas activas.
 
+**Regla: el único modelo de Claude del proyecto es `claude-haiku-5-5` (Claude Haiku 5.5),** en local, CI y Render. No se cambia sin acuerdo del equipo; detalle en [MODELOS.md](../MODELOS.md). El extractor no envía `fallbacks` (Haiku 5.5 no tiene respaldo de modelo en el servidor): si Claude rechaza o falla, entra el extractor por palabras clave.
+
 La V1 (`front/`, `puerta/`, `pruebas/`) no se modificó y sigue funcionando. La V2 vive solo en esta carpeta.
 
 ## Cómo correrla (local)
@@ -21,8 +23,8 @@ npm start                     # http://127.0.0.1:4174
 ## Flujo
 
 1. **Extracción** (`engine/extract.mjs`): Claude devuelve hechos tipados con confianza, solo por JSON Schema con enums. El relato se limpia, se le borran contactos y va entre etiquetas como dato (defensa contra prompt injection). Respaldo: `engine/extract-fallback.mjs`.
-2. **Compuerta** (`engine/decide.mjs`): un hecho bajo el umbral cuenta como desconocido (la violencia usa un umbral menor). Máximo 1 pregunta; si sigue la duda, revisión humana.
-3. **Reglas** (`rules/rulesets/1.0.0.json`): datos, en orden total de prioridad, violencia primero. Regla explícita de conciliación previa con excepciones citadas. Solo corren las `approved`.
+2. **Compuerta** (`engine/decide2.mjs` para rulesets 2.x; `engine/decide.mjs` queda para reproducir decisiones 1.x, y `engine/index.mjs` elige por versión): un hecho bajo el umbral cuenta como desconocido (la violencia usa un umbral menor). Hasta 5 preguntas en toda la conversación, una por turno, nunca repetidas («No sé» cuenta); primero se pregunta de qué se trata (tema, rol, subtema). Si al final falta un dato que decide la puerta, se remite a una persona sin nombrar autoridad.
+3. **Reglas** (`rules/rulesets/2.0.0.json`, creado con `tools/migrate-rules-2.mjs` desde motor-reglas 2.0.0 · normas 1.1.0): las 39 reglas activas, en orden total de prioridad, violencia primero. Sin «por qué» ni «paso previo»: la respuesta es la puerta y la hoja de ruta, y cada paso lleva su cita textual (el validador rechaza un paso sin cita). Solo corren las `approved`. 1.0.0 y 1.0.1 siguen archivadas para el replay.
 4. **Fuentes** (`sources/SRC-xxx.md`, `sources/index.json`): 23 fuentes oficiales con URL y fecha. `node rules/validate.mjs` rechaza el ruleset si una cita no aparece literal en el artículo citado, o si su hash no coincide con `rules/changelog.json`.
 5. **Registro** (`audit/`): cada decisión va a `decision_log` con prevHash/hash. La app no tiene UPDATE/DELETE y un trigger frena incluso al dueño. `GET /api/decisiones/:id/verificar` recorre la cadena y hace replay (reproduce el motor, no la extracción).
 6. **Revisión humana** (`review/`): código PTA-XXXX-XX, ETA, canal y alternativa presencial. El relato se guarda solo con consentimiento, cifrado (AES-256-GCM), con TTL de 72 h, y se borra al resolver; el contacto va en otra tabla, también cifrado. Cada acceso queda en `access_log`.

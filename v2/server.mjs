@@ -7,7 +7,7 @@ import { join, dirname, extname, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadRuleset, changelog } from './rules/validate.mjs';
 import { getSource, sourceIndex } from './rules/sources.mjs';
-import { decide } from './engine/decide.mjs';
+import { decideWith } from './engine/index.mjs';
 import { extract } from './engine/extract.mjs';
 import { cleanRelato, looksLikeInjection } from './engine/sanitize.mjs';
 import { append, getEntry, verifyChain } from './audit/log.mjs';
@@ -66,12 +66,12 @@ async function readJson(req) {
 
 const forPerson = (out) => { const { trace, ...rest } = out; return rest; };
 
-async function finish(out, { extraction, facts, questionsAsked, parentId, injection }) {
-  const entry = await append('ENGINE_DECISION', { ...engineRecord({ extraction, facts, questionsAsked, out, L }), injectionSuspected: Boolean(injection) }, parentId);
+async function finish(out, { extraction, facts, asked, questionsAsked, parentId, injection }) {
+  const entry = await append('ENGINE_DECISION', { ...engineRecord({ extraction, facts, asked, questionsAsked, out, L }), injectionSuspected: Boolean(injection) }, parentId);
   const body = { decisionId: entry.id, decisionHash: entry.hash, ...forPerson(out), extractor: { model: extraction.model, promptVersion: extraction.promptVersion, fallback: Boolean(extraction.fallback) } };
   if (out.outcome === 'ASK') {
     const turnId = randomUUID();
-    turns.set(turnId, { facts, extraction, questionsAsked, fact: out.question.fact, options: out.question.options.map((o) => o.value), decisionId: entry.id, injection, expires: Date.now() + TURN_TTL_MS });
+    turns.set(turnId, { facts, extraction, asked, questionsAsked, fact: out.question.fact, options: out.question.options.map((o) => o.value), decisionId: entry.id, injection, expires: Date.now() + TURN_TTL_MS });
     body.turnId = turnId;
   }
   if (out.outcome === 'HUMAN_REVIEW' || out.urgent) body.canOpenCase = true;
@@ -84,8 +84,8 @@ async function orientar(req) {
   if (!clean.ok) throw new HttpError(400, clean.reason);
   const injection = looksLikeInjection(clean.text);
   const extraction = await extract(clean.text);
-  const out = decide(extraction.facts, L, { questionsAsked: 0 });
-  return finish(out, { extraction, facts: extraction.facts, questionsAsked: 0, parentId: null, injection });
+  const out = decideWith(L, extraction.facts, { asked: [], questionsAsked: 0 });
+  return finish(out, { extraction, facts: extraction.facts, asked: [], questionsAsked: 0, parentId: null, injection });
 }
 
 async function responder(req) {
@@ -97,8 +97,9 @@ async function responder(req) {
   const facts = { ...t.facts };
   if (value === null) delete facts[t.fact]; else facts[t.fact] = { value, confidence: 1 };
   const questionsAsked = t.questionsAsked + 1;
-  const out = decide(facts, L, { questionsAsked });
-  return finish(out, { extraction: t.extraction, facts, questionsAsked, parentId: t.decisionId, injection: t.injection });
+  const asked = [...t.asked, t.fact];
+  const out = decideWith(L, facts, { asked, questionsAsked });
+  return finish(out, { extraction: t.extraction, facts, asked, questionsAsked, parentId: t.decisionId, injection: t.injection });
 }
 
 async function verificar(id) {
@@ -129,8 +130,9 @@ async function transparency() {
     ruleset: { version: rs.version, hash: L.hash, approvedBy: L.entry.approvedBy, released: L.entry.released, confidenceThreshold: rs.config.confidenceThreshold, violenceThreshold: rs.config.violenceThreshold, maxQuestions: rs.config.maxQuestions, reviewEtaHours: rs.config.reviewEtaHours },
     rules: rs.rules.filter((r) => r.status !== 'retired').sort((a, b) => b.priority - a.priority).map((r) => ({
       id: r.id, status: r.status, priority: r.priority, when: r.when,
-      authority: r.authority?.type === 'fixed' ? r.authority.name : r.authority?.type === 'by_amount' ? 'Juez civil según el monto' : r.authority?.type === 'human_review' ? 'Revisión humana' : null,
+      authority: r.authority?.type === 'fixed' ? r.authority.name : r.authority?.type === 'by_amount' ? (r.authority.area === 'sucesion' ? 'Juez según el valor de la herencia' : 'Juez civil según el monto') : r.authority?.type === 'human_review' ? 'Revisión humana' : null,
       explanation: r.explanation ?? null, gap: r.gap ?? null, legalBasis: (r.legalBasis ?? []).map(brief),
+      steps: (r.steps ?? []).map((s) => ({ text: s.text, if: s.if ?? null, legalBasis: s.legalBasis.map(brief) })),
     })),
     conciliation: { id: rs.conciliation.id, requiredFor: rs.conciliation.requiredFor, exceptions: rs.conciliation.exceptions.map((e) => ({ id: e.id, text: e.text, legalBasis: e.legalBasis.map(brief) })) },
     changelog: changelog().entries,

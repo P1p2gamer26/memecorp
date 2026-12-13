@@ -24,6 +24,22 @@ const DEMANDADO = /\b(me (llego|notificaron) (una )?demanda|me demandaron|me not
 const CONCILIO = /\b(ya (fui|fuimos) a conciliar|audiencia de conciliacion|acta de conciliacion|ya conciliamos|no hubo acuerdo|no llego a la conciliacion)\b/;
 const CONTRATO = /\b(contrato (firmado|escrito|de arriendo)|tengo (el )?contrato|firmo (el )?contrato)\b/;
 const SIN_CONTRATO = /\b(sin contrato|no hay contrato|no firmamos|de palabra|contrato no (esta|es) (por )?escrito|no tenemos contrato)\b/;
+const SALUD = /\b(eps|ips|cita medica|medicamento\w*|cirugia|tratamiento|hospital|clinica|me negaron (la|el) (cita|examen|cirugia|medicamento))\b/;
+const LABORAL = /\b(jefe|patron|empleador\w*|me (despidieron|echaron del trabajo|botaron)|despido|liquidacion|salario|sueldo|prestaciones|trabajo|contrato laboral)\b/;
+const EMBARAZO = /\b(embarazad\w*|licencia de maternidad|en embarazo)\b/;
+const CONSUMO = /\b(compre|compra|garantia|producto|tienda|almacen|me vendi\w*|salio mal[oa]|salio danad\w*|defectuos\w*|no me lo entregaron)\b/;
+const PARTICULAR = /\b(un particular|un senor|una senora|por marketplace|de segunda|usad[oa])\b/;
+const DIVORCIO = /\b(divorci\w*|separarnos|separarme)\b/;
+const CUSTODIA = /\b(custodia|visitas|ver a (mi|mis) hij\w*|no me deja ver a)\b/;
+const PATERNIDAD = /\b(no (lo|la) quiere reconocer|reconozca (a )?(mi|el|la) (hij\w*|bebe|nin\w*)|prueba de adn|paternidad)\b/;
+const HERENCIA = /\b(herencia|sucesion|murio mi (papa|mama|padre|madre|espos\w*)|bienes que dejo)\b/;
+const UNION = /\b(union (marital|libre)|vivimos juntos \d+|sociedad patrimonial)\b/;
+const PENAL = /\b(me robaron|robo|hurto|estafa\w*|me estafaron|denunciar|denuncia)\b/;
+const NOMBRE = /\b(cambiar(me)? (el|mi) nombre|cambio de nombre)\b/;
+const MAYOR = /\b(abuel[oa]|adulto mayor|persona mayor|anciano|anciana)\b/;
+const ABANDONO = /\b(abandon\w*|solo y sin|nadie (lo|la) cuida|lo dejaron solo|la dejaron sola)\b/;
+const BANCO = /\b(banco|tarjeta de credito|credito de libranza|entidad financiera|bancolombia|davivienda)\b/;
+const ESTADO = /\b(alcaldia|gobernacion|ministerio|entidad publica|secretaria de)\b/;
 
 const MUNIS = ['bogota', 'medellin', 'cali', 'barranquilla', 'cartagena', 'bucaramanga', 'cucuta', 'pereira', 'manizales', 'ibague', 'santa marta', 'villavicencio', 'pasto', 'monteria', 'neiva', 'soacha', 'bello', 'soledad', 'armenia', 'popayan', 'tunja', 'valledupar', 'sincelejo', 'quibdo', 'riohacha'];
 
@@ -61,17 +77,43 @@ export function extractFallback(relato) {
   } else if (has(ALIMENTOS) && (has(HIJOS) || has(/\b(papa|mama|padre|madre)\b/))) {
     set('conflictType', 'alimentos', 0.8);
     if (has(HIJOS) && !has(ADULTO)) set('hasMinors', true, has(/\b(nin[oa]|bebe|menor|chin[oa]|pelad)\b/) ? 0.8 : 0.6); else if (has(ADULTO)) set('hasMinors', false, 0.7);
+  } else if (has(SALUD)) {
+    set('conflictType', 'salud', 0.75);
+  } else if (has(LABORAL) && !has(DEUDA)) {
+    set('conflictType', 'laboral', 0.75);
+    if (has(EMBARAZO)) set('subtype', 'despido_embarazo', 0.75);
+  } else if (has(DIVORCIO) || has(CUSTODIA) || has(PATERNIDAD) || has(HERENCIA) || has(UNION)) {
+    set('conflictType', 'familia', 0.75);
+    if (has(DIVORCIO)) { set('subtype', 'divorcio', 0.75); if (has(/\b(los dos queremos|de (comun|mutuo) acuerdo|estamos de acuerdo)\b/)) set('mutualAgreement', true, 0.7); else if (has(/\b(no quiere|no acepta|no me da el divorcio)\b/)) set('mutualAgreement', false, 0.7); }
+    else if (has(CUSTODIA)) set('subtype', 'custodia_visitas', 0.75);
+    else if (has(PATERNIDAD)) set('subtype', 'paternidad', 0.75);
+    else if (has(HERENCIA)) set('subtype', 'sucesion', 0.75);
+    else set('subtype', 'union_marital', 0.65);
+  } else if (has(MAYOR) && has(ABANDONO)) {
+    set('conflictType', 'adulto_mayor', 0.75);
+    set('subtype', 'abandono', 0.75);
+  } else if (has(NOMBRE)) {
+    set('conflictType', 'registro_civil', 0.75);
+    set('subtype', 'cambio_nombre', 0.8);
+  } else if (has(CONSUMO) && !has(DEUDA)) {
+    set('conflictType', 'consumo', 0.7);
+    set('sellerIsBusiness', !has(PARTICULAR), 0.65);
+    if (has(/\b(salio mal[oa]|salio danad\w*|defectuos\w*|no funciona|se dano)\b/)) set('subtype', 'producto_defectuoso', 0.7);
+  } else if (has(PENAL) && !violence) {
+    set('conflictType', 'penal', 0.7);
   } else if (has(VECINOS) && (has(MOLESTIA) || has(DANO))) {
     set('conflictType', 'convivencia', 0.8);
-    if (has(PH)) set('subtype', 'propiedad_horizontal', 0.7);
-    else if (has(DANO)) set('subtype', 'danos_materiales', 0.7);
+    if (has(PH)) set('isCondominium', true, 0.7);
+    if (has(DANO)) set('subtype', 'danos_materiales', 0.7);
     else set('subtype', 'ruido', 0.7);
-  } else if (has(DEUDA)) {
+  } else if (has(DEUDA) || has(BANCO)) {
     set('conflictType', 'deuda', 0.75);
     set('role', has(/\b(me cobran|me estan cobrando|yo le debo|debo plata|me demandaron|me notificaron)\b/) ? 'demandado' : 'demandante', 0.65);
+    if (has(BANCO)) set('subtype', 'financiero', 0.7);
     if (has(TITULO)) set('hasTitleDocument', true, 0.75); else if (has(SIN_TITULO)) set('hasTitleDocument', false, 0.75);
   } else if (violence) set('conflictType', 'violencia', 0.7);
 
+  if (has(ESTADO)) set('againstPublicEntity', true, 0.7);
   if (has(DEMANDADO)) set('alreadySued', true, 0.7);
   if (has(CONCILIO)) set('attemptedConciliation', true, 0.7);
   else if (has(/\b(no he ido a (ningun lado|ninguna parte|conciliar)|no hemos conciliado)\b/)) set('attemptedConciliation', false, 0.7);
