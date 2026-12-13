@@ -1,0 +1,98 @@
+{
+ "id": "derecho_peticion",
+ "titulo": "Pedirle algo por escrito a una entidad (derecho de petición)",
+ "puerta": "entidad_publica",
+ "autoridad": "La entidad pública o privada a la que va dirigida la petición",
+ "alternativas": [
+  {
+   "puerta": "juez",
+   "autoridad": "Tutela",
+   "cuando": "Si la entidad no responde, se puede acudir a la tutela (ver tutela_otros_derechos)."
+  }
+ ],
+ "cuando_aplica": [
+  "Quiero pedirle información a una entidad",
+  "Necesito que me respondan un reclamo por escrito",
+  "Una entidad no me contesta",
+  "Quiero pedir un documento o una certificación",
+  "Quiero hacer una petición al Estado"
+ ],
+ "no_aplica": [
+  "Ya pasó el plazo y no responden: ver tutela_otros_derechos.",
+  "Problema de servicios públicos: ver queja_servicios_publicos."
+ ],
+ "preguntas": [
+  {
+   "id": "entidad",
+   "texto": "¿A quién va dirigida?",
+   "opciones": [
+    [
+     "publica",
+     "Entidad pública"
+    ],
+    [
+     "privada",
+     "Empresa privada"
+    ]
+   ],
+   "cambia": "Cambia a quién se envía."
+  },
+  {
+   "id": "respuesta",
+   "texto": "¿Ya pasó el plazo sin respuesta?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ],
+    [
+     "nose",
+     "No sé"
+    ]
+   ],
+   "cambia": "Si sí, tutela."
+  }
+ ],
+ "pasos": [
+  "Escribe la petición con tu nombre y cédula, el nombre de la entidad, qué pides, los hechos y tu dirección o correo.",
+  "Adjunta documentos y fírmala.",
+  "Envíala por el canal de la entidad y guarda el recibido.",
+  "Si no responden a tiempo, puedes presentar tutela."
+ ],
+ "llevar": [
+  "Documento de identidad",
+  "Documentos de soporte",
+  "Datos de contacto"
+ ],
+ "costo": "Gratis.",
+ "necesita_abogado": "no",
+ "conciliacion_previa": "No aplica.",
+ "en_linea": null,
+ "normas": [
+  {
+   "norma": "Constitución Política",
+   "articulo": "art. 23",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/quienes-presentan-derecho-de-petici%C3%B3n.aspx"
+  },
+  {
+   "norma": "Ley 1755 de 2015",
+   "articulo": "derecho de petición; plazos: verificar",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Derecho-de-petici%C3%B3n-Inter%C3%A9s-general.aspx"
+  },
+  {
+   "norma": "Ley 1437 de 2011",
+   "articulo": "Título II",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Derecho-de-petici%C3%B3n-Inter%C3%A9s-general.aspx"
+  }
+ ],
+ "menores": "Si quien consulta es menor de edad, no tiene que ir solo con esto a un juez: puede llamar gratis a la línea 141 del ICBF (24 horas) o acudir a la Defensoría de Familia o la Comisaría de Familia, que atienden a niñas, niños y adolescentes (Ley 1098 de 2006). Los menores también pueden presentar peticiones.",
+ "tipo_sede": null,
+ "fuentes": [
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Derecho-de-petici%C3%B3n-Inter%C3%A9s-general.aspx",
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/quienes-presentan-derecho-de-petici%C3%B3n.aspx"
+ ]
+}

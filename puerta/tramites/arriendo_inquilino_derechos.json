@@ -1,0 +1,121 @@
+{
+ "id": "arriendo_inquilino_derechos",
+ "titulo": "Soy inquilino y tengo un problema con el arriendo",
+ "puerta": "centro_conciliacion",
+ "autoridad": "Centro de conciliación o Casa de Justicia (para acordar); juez si no hay acuerdo",
+ "alternativas": [
+  {
+   "puerta": "entidad_publica",
+   "autoridad": "Alcaldía municipal (inspección y vigilancia del arrendamiento)",
+   "cuando": "Para entregar el inmueble con intervención de la autoridad si el arrendador no lo recibe: verificar dependencia."
+  },
+  {
+   "puerta": "juez",
+   "autoridad": "Juez civil",
+   "cuando": "Si el arrendador no cumple y no hay acuerdo."
+  }
+ ],
+ "cuando_aplica": [
+  "Mi arrendador me quiere sacar o me subió el arriendo",
+  "Quiero irme antes de que termine el contrato",
+  "El dueño no arregla daños de la casa",
+  "El arrendador me cortó los servicios o cambió las chapas",
+  "No sé si me devuelven el depósito"
+ ],
+ "no_aplica": [
+  "Eres el dueño y quieres recuperar el inmueble: ver arriendo_propietario_restitucion.",
+  "Hay violencia o amenazas: ver violencia_intrafamiliar o denuncia_penal."
+ ],
+ "preguntas": [
+  {
+   "id": "irse",
+   "texto": "¿Quieres irte antes de terminar el contrato?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si sí, hay preaviso de tres meses por escrito e indemnización (LegalApp: Ley 820, arts. 24-25)."
+  },
+  {
+   "id": "reparacion",
+   "texto": "¿El problema es un daño o reparación?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si sí, importa si es necesaria (arrendador) o locativa (arrendatario)."
+  },
+  {
+   "id": "amenaza",
+   "texto": "¿Te sacaron o cortaron servicios sin orden de un juez?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ],
+    [
+     "nose",
+     "No sé"
+    ]
+   ],
+   "cambia": "Si sí, el arrendador no puede hacerlo por su cuenta; ir a conciliación o juez."
+  }
+ ],
+ "pasos": [
+  "Guarda el contrato, recibos y mensajes.",
+  "Escribe al arrendador explicando el problema; si es un daño, avísale lo antes posible.",
+  "Si no hay solución, pide conciliación en un centro de conciliación, Casa de Justicia o conciliador en equidad.",
+  "Si quieres irte antes, avisa por escrito con tres meses de anticipación y paga la indemnización que fija la ley; si no te reciben, la autoridad municipal puede intervenir."
+ ],
+ "llevar": [
+  "Contrato de arrendamiento",
+  "Recibos de pago",
+  "Mensajes o cartas con el arrendador",
+  "Fotos del daño"
+ ],
+ "costo": "Conciliación gratis en consultorios jurídicos y equidad; centros privados cobran (verificar).",
+ "necesita_abogado": "no",
+ "conciliacion_previa": "Para demandas declarativas sobre arriendo hay conciliación previa (Ley 2220 de 2022, arts. 67 y 68), salvo la restitución del art. 384 CGP.",
+ "en_linea": null,
+ "normas": [
+  {
+   "norma": "Ley 820 de 2003",
+   "articulo": "arts. 21 y ss.; arts. 24 y 25 (terminación por el arrendatario)",
+   "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8738"
+  },
+  {
+   "norma": "Código Civil",
+   "articulo": "título XXVI, contrato de arrendamiento",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/A-quien-le-corresponde-pagar-las-mejoras-o-reparaciones-de-un-inmueble-arrendado.aspx"
+  },
+  {
+   "norma": "Ley 2220 de 2022",
+   "articulo": "arts. 67 y 68",
+   "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766"
+  }
+ ],
+ "menores": "Si quien consulta es menor de edad, no tiene que ir solo con esto a un juez: puede llamar gratis a la línea 141 del ICBF (24 horas) o acudir a la Defensoría de Familia o la Comisaría de Familia, que atienden a niñas, niños y adolescentes (Ley 1098 de 2006). Un menor no puede ser arrendatario por sí solo.",
+ "tipo_sede": "centro_conciliacion",
+ "fuentes": [
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/El-arrendatario-puede-hacer-entrega-del-bien-arrendado-antes-de-que-termine-el-contrato.aspx",
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/A-quien-le-corresponde-pagar-las-mejoras-o-reparaciones-de-un-inmueble-arrendado.aspx",
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Como-puedo-terminar-el-contrato-de-arriendo-y-recuperar-el-inmueble-si-lo-necesito-para-vivir-repararlo-o-para-entregarl.aspx",
+  "puerta/tabla_rutas.md (equipo, verificada 12-dic-2026)"
+ ]
+}

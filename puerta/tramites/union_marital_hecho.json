@@ -1,0 +1,123 @@
+{
+ "id": "union_marital_hecho",
+ "titulo": "Declarar o terminar una unión libre (unión marital de hecho)",
+ "puerta": "notaria",
+ "autoridad": "Notaría, centro de conciliación o Juez de Familia",
+ "alternativas": [
+  {
+   "puerta": "centro_conciliacion",
+   "autoridad": "Centro de conciliación",
+   "cuando": "Si los dos están de acuerdo, el acta declara la unión."
+  },
+  {
+   "puerta": "juez",
+   "autoridad": "Juez de Familia",
+   "cuando": "Si no hay acuerdo: demanda por medio de abogado (obligatoria para la cesación de efectos)."
+  }
+ ],
+ "cuando_aplica": [
+  "Vivo con mi pareja sin estar casados",
+  "Quiero que quede legal mi unión libre",
+  "Terminé con mi compañero y quiero repartir los bienes",
+  "Necesito probar que vivimos juntos"
+ ],
+ "no_aplica": [
+  "Están casados: ver divorcio_mutuo_acuerdo o divorcio_contencioso.",
+  "Murió tu compañero o compañera: ver sucesion."
+ ],
+ "preguntas": [
+  {
+   "id": "acuerdo",
+   "texto": "¿Están de acuerdo los dos en declarar o terminar la unión?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si sí, notaría o centro de conciliación; si no, Juez de Familia con abogado."
+  },
+  {
+   "id": "dos_anios",
+   "texto": "¿Llevan o llevaron más de dos años de convivencia?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ],
+    [
+     "nose",
+     "No sé"
+    ]
+   ],
+   "cambia": "Si sí, hay sociedad patrimonial (bienes comunes); si no, solo unión marital."
+  },
+  {
+   "id": "hijos_menores",
+   "texto": "¿Hay hijos menores?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si sí, acordar también alimentos, custodia y visitas (ver custodia_visitas)."
+  }
+ ],
+ "pasos": [
+  "Si los dos están de acuerdo, presenten la solicitud en una notaría o un centro de conciliación; si no, un abogado presenta la demanda al Juez de Familia.",
+  "La notaría declara la unión en escritura pública; el centro de conciliación, en un acta; el juez, en una sentencia.",
+  "La declaración les da un estado civil propio: compañero o compañera permanente. Pasados dos años de convivencia nace la sociedad patrimonial.",
+  "Para terminar la unión y la sociedad patrimonial se sigue el mismo camino: por acuerdo ante notaría o conciliación; sin acuerdo, ante el juez."
+ ],
+ "llevar": [
+  "Cédulas de los dos",
+  "Registros civiles de nacimiento de los dos y de los hijos",
+  "Relato de cuándo empezó y terminó la convivencia",
+  "Pruebas de la convivencia (testigos, fotos, documentos)"
+ ],
+ "costo": "Notaría y centros de conciliación privados cobran según tarifa (verificar valor); abogado: honorarios.",
+ "necesita_abogado": "depende: no es obligatorio para declararla ante conciliación; la demanda de cesación de efectos ante el juez debe presentarse con abogado (LegalApp).",
+ "conciliacion_previa": "Para demandas declarativas sobre unión marital que se pueden conciliar, hay requisito de procedibilidad (Ley 2220 de 2022, arts. 67 y 68; verificar aplicación al caso).",
+ "en_linea": null,
+ "normas": [
+  {
+   "norma": "Ley 54 de 1990",
+   "articulo": "verificar artículos",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-debo-hacer-para-declarar-que-convivo-en-union-libre.aspx"
+  },
+  {
+   "norma": "Ley 979 de 2005",
+   "articulo": "modifica parcialmente la Ley 54",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-debo-hacer-para-declarar-que-convivo-en-union-libre.aspx"
+  },
+  {
+   "norma": "Código General del Proceso (Ley 1564 de 2012)",
+   "articulo": "art. 617, núm. 5 (trámites notariales)",
+   "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425"
+  },
+  {
+   "norma": "Ley 1664 de 2015",
+   "articulo": "verificar artículos",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-debo-hacer-para-declarar-que-convivo-en-union-libre.aspx"
+  }
+ ],
+ "menores": "Si quien consulta es menor de edad, no tiene que ir solo con esto a un juez: puede llamar gratis a la línea 141 del ICBF (24 horas) o acudir a la Defensoría de Familia o la Comisaría de Familia, que atienden a niñas, niños y adolescentes (Ley 1098 de 2006). Un menor de edad no declara solo una unión marital: pregunta a la Defensoría de Familia (verificar).",
+ "tipo_sede": "notaria",
+ "fuentes": [
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-debo-hacer-para-declarar-que-convivo-en-union-libre.aspx",
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Instituciones.aspx"
+ ]
+}

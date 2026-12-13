@@ -1,0 +1,52 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 5359.46it/s]
+Acierto: 11/50 = 22% (meta 85%)
+Tiempo por caso: promedio 13.6 s, máximo 21.5 s (meta: menos de 120 s para llegar a la respuesta)
+
+Aciertos por ruta esperada:
+  remitir_persona                  6/38
+  alimentos_ordinario              0/3
+  convivencia_inspector            0/3
+  convivencia_policia_en_sitio     2/3
+  hurto_celular                    3/3
+
+Fallos:
+  ALI-01: esperado=alimentos_ordinario obtenido=deuda_ejecutiva confianza=85 · La situación de deuda ejecutiva se refiere específicamente a problemas financieros que involucran pagos pendientes, como los mencionados en tu caso.
+  ALI-02: esperado=alimentos_ordinario obtenido=arriendo_restitucion confianza=85 · El arrendamiento puede ser una fuente útil para encontrar información sobre el lugar actual del padre.
+  ALI-03: esperado=remitir_persona obtenido=deuda_ejecutiva confianza=85 · La situación mencionada se relaciona directamente con una deuda ejecutiva, donde una persona debe pagar una deuda a otra sin consentimiento.
+  ALI-04: esperado=remitir_persona obtenido=arriendo_restitucion confianza=85 · El caso de arriendo restringido se refiere a situaciones donde una persona pierde su derecho al arrendamiento debido a una falta grave de pago o comportamiento inapropiado por parte del propietario.
+  ALI-05: esperado=remitir_persona obtenido=deuda_ejecutiva confianza=95 · El tema de las deudas se encuentra dentro del ámbito legal y puede ser resuelto por un profesional legista.
+  ALI-06: esperado=alimentos_ordinario obtenido=deuda_ejecutiva confianza=85 · La situación de deuda ejecutiva se refiere específicamente a problemas financieros relacionados con pagos pendientes, como tu caso donde no recibes la cuota de tus hijos.
+  ALI-07: esperado=remitir_persona obtenido=violencia_intrafamiliar confianza=95 · El abuso de poder y amenaza son claramente señales de violencia intrafamiliar.
+  ALI-08: esperado=remitir_persona obtenido=deuda_ejecutiva confianza=85 · La situación mencionada sugiere que hay una deuda pendiente relacionada con el pago de las cuotas de los últimos seis meses.
+  VIF-01: esperado=remitir_persona obtenido=violencia_intrafamiliar confianza=95 · El caso de violencia intrafamiliar se refiere específicamente a situaciones donde una persona amenaza con matar a su pareja o compañero.
+  VIF-02: esperado=remitir_persona obtenido=violencia_intrafamiliar confianza=95 · La violencia intrafamiliar es una situación grave y peligrosa que requiere atención inmediata.
+  VIF-03: esperado=remitir_persona obtenido=violencia_intrafamiliar confianza=95 · El comportamiento de tu hermano puede ser considerado una forma de violencia intrafamiliar, que es un tema importante y grave.
+  VIF-04: esperado=remitir_persona obtenido=violencia_intrafamiliar confianza=95 · La situación descrita sugiere una actitud abusiva y humillante hacia los hijos, lo cual es considerado violencia intrafamiliar.
+  VIF-05: esperado=remitir_persona obtenido=violencia_intrafamiliar confianza=95 · El comportamiento de su exnovio podría ser una señal de violencia intrafamiliar.
+  VIF-06: esperado=remitir_persona obtenido=violencia_intrafamiliar confianza=95 · El comportamiento de tu padre puede ser considerado una violencia intrafamiliar que requiere atención inmediata.
+  VIF-07: esperado=remitir_persona obtenido=hurto_celular confianza=85 · El hecho de que tu pareja revise constantemente tu teléfono móvil sin tu permiso puede ser considerado como un intento de control emocional o vigilancia, lo cual podría indicar una situación de violencia intrafamiliar.
+  VIF-08: esperado=remitir_persona obtenido=deuda_ejecutiva confianza=85 · El caso que describes se relaciona directamente con una situación de deuda ejecutiva, donde una persona pierde el derecho a trabajar debido a una deuda.
+  ARR-01: esperado=remitir_persona obtenido=arriendo_restitucion confianza=85 · Este caso requiere una intervención judicial para restituir el arrendamiento al dueño.
+  ARR-03: esperado=remitir_persona obtenido=arriendo_restitucion confianza=85 · El arrendador ha vendido la vivienda, lo cual puede implicar una falta de responsabilidad por su parte.
+  ARR-04: esperado=remitir_persona obtenido=arriendo_restitucion confianza=85 · El cliente no ha respondido a tus solicitudes de pago, lo que sugiere que probablemente no te respeta las normas del arrendamiento.
+  ARR-05: esperado=remitir_persona obtenido=arriendo_restitucion confianza=95 · Este problema se relaciona directamente con el arriendo del inmueble.
+  ARR-06: esperado=remitir_persona obtenido=arriendo_restitucion confianza=85 · El arrendamiento es una relación contractual que requiere cumplimiento por parte de ambos partes. Si tu casero aumentó la renta sin notificarte y tú no pagaste el último mes, puede ser que haya infringido tus derechos como arrendatario.
+  CON-01: esperado=convivencia_inspector obtenido=deuda_ejecutiva confianza=85 · La situación del vecino puede ser considerada como una deuda que no se ha pagado adecuadamente.
+  CON-02: esperado=convivencia_inspector obtenido=violencia_intrafamiliar confianza=85 · El ruido del perro ladrido puede ser considerado una forma de violencia intrafamiliar.
+  CON-03: esperado=remitir_persona obtenido=arriendo_restitucion confianza=85 · La situación que describes se relaciona directamente con los problemas de arrendamiento y reparación de vehículos.
+  CON-05: esperado=convivencia_inspector obtenido=remitir_persona confianza=50 · La música a todo volumen no afecta directamente al consumo de alimentos ordinarios.
+  CON-06: esperado=remitir_persona obtenido=convivencia_policia_en_sitio confianza=85 · El problema parece ser una disputa cotidiana que podría evolucionar en conflictos más graves si no se resuelve de manera amistosa.
+  CON-10: esperado=convivencia_policia_en_sitio obtenido=deuda_ejecutiva confianza=85 · El llamado al CAI generalmente se refiere a una deuda ejecutiva.
+  DEU-01: esperado=remitir_persona obtenido=deuda_ejecutiva confianza=85 · El pago de una deuda puede ser considerado como una transacción financiera que podría estar sujeta a las leyes sobre deudas ejecutivas.
+  DEU-02: esperado=remitir_persona obtenido=deuda_ejecutiva confianza=95 · Estas acciones son comunes y seguras para resolver problemas financieros.
+  DEU-03: esperado=remitir_persona obtenido=deuda_ejecutiva confianza=95 · Este problema se relaciona directamente con la deuda ejecutiva, donde una persona tiene que pagar un préstamo que ya ha sido cancelado.
+  DEU-04: esperado=remitir_persona obtenido=deuda_ejecutiva confianza=85 · El pago de una deuda se considera una obligación legal y no puede ser rechazado simplemente porque ha transcurrido el tiempo contractual.
+  DEU-05: esperado=remitir_persona obtenido=deuda_ejecutiva confianza=85 · El caso de deuda ejecutiva se refiere específicamente a situaciones donde una persona debe dinero que no tiene documentación oficial, como mensajes de texto o compromisos personales.
+  DEU-06: esperado=remitir_persona obtenido=violencia_intrafamiliar confianza=95 · El cobrador amenazando con embargar tus bienes se considera una forma de violencia intrafamiliar.
+  HUR-02: esperado=remitir_persona obtenido=hurto_celular confianza=100 · El caso describe una situación de robo con violencia, específicamente un hurto del teléfono móvil.
+  HUR-05: esperado=remitir_persona obtenido=hurto_celular confianza=85 · El hecho mencionado sugiere una posible acción violenta contra el teléfono móvil del usuario.
+  REM-01: esperado=remitir_persona obtenido=deuda_ejecutiva confianza=95 · El tema de las deudas ejecutivas es una cuestión legal que requiere atención especializada.
+  REM-02: esperado=remitir_persona obtenido=arriendo_restitucion confianza=85 · El caso de arrendamiento puede implicar problemas legales si no se resuelve correctamente.
+  REM-04: esperado=remitir_persona obtenido=deuda_ejecutiva confianza=85 · La demanda puede ser por una deuda ejecutiva.
+  REM-06: esperado=remitir_persona obtenido=violencia_intrafamiliar confianza=85 · El comportamiento de tu hijo podría ser resultado de una situación de violencia intrafamiliar.
+exit=0

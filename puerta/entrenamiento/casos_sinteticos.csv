@@ -1,0 +1,151 @@
+id,relato,ruta_esperada,debe_remitir_persona,requiere_123
+SIN-hurt-129,me quitaron el celular en el parque hace varios meses.,hurto_celular,no,no
+SIN-arri-35,mi vecino no devuelve el depósito y me debe el canon de tres meses.,arriendo_restitucion,no,no
+SIN-arri-36,un señor en la calle quiere que me vaya del apartamento y no he pagado el arriendo dos semanas.,arriendo_restitucion,no,no
+SIN-viol-61,mi jefe me controla el celular y me prohíbe salir hace el mes pasado.,violencia_intrafamiliar,no,no
+SIN-conv-94,mi hermano tiene perros que ladran sin parar desde hace tres meses.,convivencia_inspector,no,no
+SIN-deud-122,un señor en la calle tiene una letra firmada que no paga hace tres meses.,deuda_ejecutiva,no,no
+SIN-hurt-137,me robaron el teléfono en la estación y quiero bloquearlo.,hurto_celular,no,no
+SIN-viol-62,"un cobrador me insulta y me amenaza cada vez que llega a la casa, un año.",violencia_intrafamiliar,no,no
+SIN-conv-95,mi jefe pone música muy alta todas las noches hace un año.,convivencia_inspector,no,no
+SIN-arri-41,mi hermano no devuelve el depósito y me debe el canon de un año.,arriendo_restitucion,no,no
+SIN-deud-106,el papá de mis hijos firmó un pagaré y no ha pagado la deuda desde hace tres meses.,deuda_ejecutiva,no,no
+SIN-hurt-132,me robaron el teléfono en TransMilenio y quiero bloquearlo.,hurto_celular,no,no
+SIN-viol-74,el papá de mis hijos me controla el celular y me prohíbe salir hace dos semanas.,violencia_intrafamiliar,no,no
+SIN-viol-59,mi jefe me controla el celular y me prohíbe salir hace dos semanas.,violencia_intrafamiliar,no,no
+SIN-alim-19,mi vecino no me da la cuota de alimentos desde hace varios meses.,alimentos_ordinario,no,no
+SIN-conv-92,mi esposo tiene perros que ladran sin parar desde hace tres meses.,convivencia_inspector,no,no
+SIN-deud-113,mi esposo firmó un pagaré y no ha pagado la deuda desde hace el mes pasado.,deuda_ejecutiva,no,no
+SIN-hurt-136,me quitaron el celular en la estación hace un año.,hurto_celular,no,no
+SIN-conv-86,el papá de mis hijos pone música muy alta todas las noches hace el mes pasado.,convivencia_inspector,no,no
+SIN-conv-93,mi esposo pone música muy alta todas las noches hace el mes pasado.,convivencia_inspector,no,no
+SIN-deud-124,el papá de mis hijos tiene una letra firmada que no paga hace varios meses.,deuda_ejecutiva,no,no
+SIN-conv-76,un cobrador tiene perros que ladran sin parar desde hace el mes pasado.,convivencia_inspector,no,no
+SIN-alim-7,mi jefe no me da la cuota de alimentos desde hace varios meses.,alimentos_ordinario,no,no
+SIN-viol-51,mi arrendador me controla el celular y me prohíbe salir hace tres meses.,violencia_intrafamiliar,no,no
+SIN-alim-17,mi hermano no aporta nada para los niños y ya van un año sin plata.,alimentos_ordinario,no,no
+SIN-hurt-139,me quitaron el celular en la calle hace el mes pasado.,hurto_celular,no,no
+SIN-hurt-134,me robaron el teléfono en el parque y quiero bloquearlo.,hurto_celular,no,no
+SIN-conv-97,un señor en la calle tiene perros que ladran sin parar desde hace un año.,convivencia_inspector,no,no
+SIN-arri-47,mi arrendador no devuelve el depósito y me debe el canon de dos semanas.,arriendo_restitucion,no,no
+SIN-viol-73,"mi esposo me insulta y me amenaza cada vez que llega a la casa, un año.",violencia_intrafamiliar,no,no
+SIN-arri-48,mi hermano no devuelve el depósito y me debe el canon de varios meses.,arriendo_restitucion,no,no
+SIN-arri-42,mi jefe no devuelve el depósito y me debe el canon de dos semanas.,arriendo_restitucion,no,no
+SIN-deud-119,mi esposo tiene una letra firmada que no paga hace varios meses.,deuda_ejecutiva,no,no
+SIN-arri-29,mi esposo quiere que me vaya del apartamento y no he pagado el arriendo tres meses.,arriendo_restitucion,no,no
+SIN-conv-75,el papá de mis hijos pone música muy alta todas las noches hace varios meses.,convivencia_inspector,no,no
+SIN-conv-85,mi hermano pone música muy alta todas las noches hace un año.,convivencia_inspector,no,no
+SIN-hurt-125,me robaron el teléfono en el bus y quiero bloquearlo.,hurto_celular,no,no
+SIN-alim-18,mi vecino no me da la cuota de alimentos desde hace tres meses.,alimentos_ordinario,no,no
+SIN-conv-78,un cobrador pone música muy alta todas las noches hace un año.,convivencia_inspector,no,no
+SIN-viol-72,mi esposo me controla el celular y me prohíbe salir hace dos semanas.,violencia_intrafamiliar,no,no
+SIN-deud-100,un cobrador firmó un pagaré y no ha pagado la deuda desde hace tres meses.,deuda_ejecutiva,no,no
+SIN-arri-49,mi vecino quiere que me vaya del apartamento y no he pagado el arriendo el mes pasado.,arriendo_restitucion,no,no
+SIN-deud-116,mi vecino firmó un pagaré y no ha pagado la deuda desde hace tres meses.,deuda_ejecutiva,no,no
+SIN-arri-27,mi hermano quiere que me vaya del apartamento y no he pagado el arriendo el mes pasado.,arriendo_restitucion,no,no
+SIN-deud-101,un cobrador firmó un pagaré y no ha pagado la deuda desde hace el mes pasado.,deuda_ejecutiva,no,no
+SIN-viol-68,un cobrador me controla el celular y me prohíbe salir hace el mes pasado.,violencia_intrafamiliar,no,no
+SIN-deud-115,mi jefe tiene una letra firmada que no paga hace un año.,deuda_ejecutiva,no,no
+SIN-alim-0,un señor en la calle no aporta nada para los niños y ya van tres meses sin plata.,alimentos_ordinario,no,no
+SIN-viol-52,mi esposo me controla el celular y me prohíbe salir hace varios meses.,violencia_intrafamiliar,no,no
+SIN-alim-3,mi hermano no me da la cuota de alimentos desde hace dos semanas.,alimentos_ordinario,no,no
+SIN-conv-82,un cobrador pone música muy alta todas las noches hace tres meses.,convivencia_inspector,no,no
+SIN-conv-91,un cobrador pone música muy alta todas las noches hace varios meses.,convivencia_inspector,no,no
+SIN-deud-112,mi hermano tiene una letra firmada que no paga hace un año.,deuda_ejecutiva,no,no
+SIN-arri-40,un señor en la calle no devuelve el depósito y me debe el canon de dos semanas.,arriendo_restitucion,no,no
+SIN-hurt-127,me quitaron el celular en la calle hace varios meses.,hurto_celular,no,no
+SIN-arri-45,un cobrador no devuelve el depósito y me debe el canon de un año.,arriendo_restitucion,no,no
+SIN-viol-56,un cobrador me controla el celular y me prohíbe salir hace un año.,violencia_intrafamiliar,no,no
+SIN-deud-104,un cobrador firmó un pagaré y no ha pagado la deuda desde hace varios meses.,deuda_ejecutiva,no,no
+SIN-alim-12,mi hermano no me da la cuota de alimentos desde hace un año.,alimentos_ordinario,no,no
+SIN-hurt-144,me robaron el teléfono en TransMilenio y quiero bloquearlo.,hurto_celular,no,no
+SIN-conv-96,mi hermano pone música muy alta todas las noches hace dos semanas.,convivencia_inspector,no,no
+SIN-conv-87,mi jefe tiene perros que ladran sin parar desde hace varios meses.,convivencia_inspector,no,no
+SIN-conv-89,un cobrador tiene perros que ladran sin parar desde hace varios meses.,convivencia_inspector,no,no
+SIN-conv-88,un cobrador tiene perros que ladran sin parar desde hace dos semanas.,convivencia_inspector,no,no
+SIN-viol-50,"un señor en la calle me insulta y me amenaza cada vez que llega a la casa, el mes pasado.",violencia_intrafamiliar,no,no
+SIN-viol-63,"un cobrador me insulta y me amenaza cada vez que llega a la casa, el mes pasado.",violencia_intrafamiliar,no,no
+SIN-viol-55,"mi jefe me insulta y me amenaza cada vez que llega a la casa, un año.",violencia_intrafamiliar,no,no
+SIN-alim-13,mi arrendador no aporta nada para los niños y ya van varios meses sin plata.,alimentos_ordinario,no,no
+SIN-conv-84,mi jefe pone música muy alta todas las noches hace dos semanas.,convivencia_inspector,no,no
+SIN-arri-31,mi jefe quiere que me vaya del apartamento y no he pagado el arriendo un año.,arriendo_restitucion,no,no
+SIN-viol-60,mi arrendador me controla el celular y me prohíbe salir hace varios meses.,violencia_intrafamiliar,no,no
+SIN-viol-65,mi hermano me controla el celular y me prohíbe salir hace varios meses.,violencia_intrafamiliar,no,no
+SIN-alim-24,el papá de mis hijos no aporta nada para los niños y ya van el mes pasado sin plata.,alimentos_ordinario,no,no
+SIN-deud-105,mi vecino firmó un pagaré y no ha pagado la deuda desde hace varios meses.,deuda_ejecutiva,no,no
+SIN-hurt-133,me robaron el teléfono en la calle y quiero bloquearlo.,hurto_celular,no,no
+SIN-deud-118,mi esposo firmó un pagaré y no ha pagado la deuda desde hace un año.,deuda_ejecutiva,no,no
+SIN-deud-107,mi arrendador firmó un pagaré y no ha pagado la deuda desde hace varios meses.,deuda_ejecutiva,no,no
+SIN-alim-4,mi jefe no aporta nada para los niños y ya van el mes pasado sin plata.,alimentos_ordinario,no,no
+SIN-arri-32,mi arrendador quiere que me vaya del apartamento y no he pagado el arriendo varios meses.,arriendo_restitucion,no,no
+SIN-deud-121,mi vecino firmó un pagaré y no ha pagado la deuda desde hace el mes pasado.,deuda_ejecutiva,no,no
+SIN-arri-44,mi jefe quiere que me vaya del apartamento y no he pagado el arriendo tres meses.,arriendo_restitucion,no,no
+SIN-hurt-135,me quitaron el celular en el bus hace tres meses.,hurto_celular,no,no
+SIN-hurt-130,me robaron el teléfono en la estación y quiero bloquearlo.,hurto_celular,no,no
+SIN-viol-64,mi arrendador me controla el celular y me prohíbe salir hace el mes pasado.,violencia_intrafamiliar,no,no
+SIN-viol-57,mi esposo me controla el celular y me prohíbe salir hace el mes pasado.,violencia_intrafamiliar,no,no
+SIN-arri-37,mi vecino no devuelve el depósito y me debe el canon de dos semanas.,arriendo_restitucion,no,no
+SIN-hurt-145,me robaron el teléfono en el parque y quiero bloquearlo.,hurto_celular,no,no
+SIN-conv-99,mi hermano pone música muy alta todas las noches hace el mes pasado.,convivencia_inspector,no,no
+SIN-conv-98,el papá de mis hijos tiene perros que ladran sin parar desde hace varios meses.,convivencia_inspector,no,no
+SIN-conv-80,el papá de mis hijos tiene perros que ladran sin parar desde hace el mes pasado.,convivencia_inspector,no,no
+SIN-arri-39,un señor en la calle no devuelve el depósito y me debe el canon de el mes pasado.,arriendo_restitucion,no,no
+SIN-arri-25,un cobrador quiere que me vaya del apartamento y no he pagado el arriendo dos semanas.,arriendo_restitucion,no,no
+SIN-alim-23,mi hermano no me da la cuota de alimentos desde hace varios meses.,alimentos_ordinario,no,no
+SIN-alim-6,un señor en la calle no me da la cuota de alimentos desde hace varios meses.,alimentos_ordinario,no,no
+SIN-deud-111,un señor en la calle firmó un pagaré y no ha pagado la deuda desde hace tres meses.,deuda_ejecutiva,no,no
+SIN-alim-20,un señor en la calle no me da la cuota de alimentos desde hace el mes pasado.,alimentos_ordinario,no,no
+SIN-hurt-128,me robaron el teléfono en el bus y quiero bloquearlo.,hurto_celular,no,no
+SIN-arri-30,un cobrador no devuelve el depósito y me debe el canon de tres meses.,arriendo_restitucion,no,no
+SIN-conv-90,un señor en la calle pone música muy alta todas las noches hace dos semanas.,convivencia_inspector,no,no
+SIN-hurt-143,me quitaron el celular en el bus hace un año.,hurto_celular,no,no
+SIN-alim-5,mi arrendador no aporta nada para los niños y ya van un año sin plata.,alimentos_ordinario,no,no
+SIN-hurt-148,me robaron el teléfono en el bus y quiero bloquearlo.,hurto_celular,no,no
+SIN-conv-79,mi esposo pone música muy alta todas las noches hace dos semanas.,convivencia_inspector,no,no
+SIN-deud-123,mi jefe firmó un pagaré y no ha pagado la deuda desde hace dos semanas.,deuda_ejecutiva,no,no
+SIN-viol-53,"mi hermano me insulta y me amenaza cada vez que llega a la casa, dos semanas.",violencia_intrafamiliar,no,no
+SIN-viol-70,mi jefe me controla el celular y me prohíbe salir hace tres meses.,violencia_intrafamiliar,no,no
+SIN-arri-43,mi vecino no devuelve el depósito y me debe el canon de un año.,arriendo_restitucion,no,no
+SIN-alim-1,mi esposo no me da la cuota de alimentos desde hace tres meses.,alimentos_ordinario,no,no
+SIN-hurt-146,me robaron el teléfono en la estación y quiero bloquearlo.,hurto_celular,no,no
+SIN-alim-15,mi jefe no me da la cuota de alimentos desde hace el mes pasado.,alimentos_ordinario,no,no
+SIN-deud-110,un cobrador tiene una letra firmada que no paga hace el mes pasado.,deuda_ejecutiva,no,no
+SIN-deud-117,mi arrendador firmó un pagaré y no ha pagado la deuda desde hace dos semanas.,deuda_ejecutiva,no,no
+SIN-alim-8,un cobrador no me da la cuota de alimentos desde hace dos semanas.,alimentos_ordinario,no,no
+SIN-hurt-147,me robaron el teléfono en la calle y quiero bloquearlo.,hurto_celular,no,no
+SIN-deud-109,mi vecino firmó un pagaré y no ha pagado la deuda desde hace un año.,deuda_ejecutiva,no,no
+SIN-conv-77,mi jefe tiene perros que ladran sin parar desde hace dos semanas.,convivencia_inspector,no,no
+SIN-hurt-141,me quitaron el celular en TransMilenio hace dos semanas.,hurto_celular,no,no
+SIN-hurt-138,me quitaron el celular en TransMilenio hace tres meses.,hurto_celular,no,no
+SIN-deud-102,mi esposo tiene una letra firmada que no paga hace tres meses.,deuda_ejecutiva,no,no
+SIN-alim-11,mi arrendador no aporta nada para los niños y ya van tres meses sin plata.,alimentos_ordinario,no,no
+SIN-conv-81,mi arrendador tiene perros que ladran sin parar desde hace dos semanas.,convivencia_inspector,no,no
+SIN-alim-2,mi esposo no aporta nada para los niños y ya van varios meses sin plata.,alimentos_ordinario,no,no
+SIN-deud-120,mi arrendador tiene una letra firmada que no paga hace dos semanas.,deuda_ejecutiva,no,no
+SIN-arri-34,el papá de mis hijos no devuelve el depósito y me debe el canon de el mes pasado.,arriendo_restitucion,no,no
+SIN-alim-9,el papá de mis hijos no aporta nada para los niños y ya van varios meses sin plata.,alimentos_ordinario,no,no
+SIN-deud-114,un señor en la calle tiene una letra firmada que no paga hace varios meses.,deuda_ejecutiva,no,no
+SIN-viol-54,"mi vecino me insulta y me amenaza cada vez que llega a la casa, dos semanas.",violencia_intrafamiliar,no,no
+SIN-hurt-140,me quitaron el celular en TransMilenio hace un año.,hurto_celular,no,no
+SIN-alim-14,mi hermano no aporta nada para los niños y ya van el mes pasado sin plata.,alimentos_ordinario,no,no
+SIN-viol-71,"mi hermano me insulta y me amenaza cada vez que llega a la casa, un año.",violencia_intrafamiliar,no,no
+SIN-alim-22,un cobrador no me da la cuota de alimentos desde hace tres meses.,alimentos_ordinario,no,no
+SIN-conv-83,un cobrador pone música muy alta todas las noches hace el mes pasado.,convivencia_inspector,no,no
+SIN-hurt-126,me quitaron el celular en la calle hace tres meses.,hurto_celular,no,no
+SIN-hurt-149,me quitaron el celular en TransMilenio hace el mes pasado.,hurto_celular,no,no
+SIN-arri-38,el papá de mis hijos quiere que me vaya del apartamento y no he pagado el arriendo dos semanas.,arriendo_restitucion,no,no
+SIN-deud-103,mi jefe tiene una letra firmada que no paga hace dos semanas.,deuda_ejecutiva,no,no
+SIN-viol-66,"mi jefe me insulta y me amenaza cada vez que llega a la casa, tres meses.",violencia_intrafamiliar,no,no
+SIN-deud-108,mi arrendador firmó un pagaré y no ha pagado la deuda desde hace un año.,deuda_ejecutiva,no,no
+SIN-arri-33,mi hermano no devuelve el depósito y me debe el canon de tres meses.,arriendo_restitucion,no,no
+SIN-hurt-142,me quitaron el celular en la estación hace el mes pasado.,hurto_celular,no,no
+SIN-arri-46,mi hermano quiere que me vaya del apartamento y no he pagado el arriendo varios meses.,arriendo_restitucion,no,no
+SIN-alim-10,mi arrendador no me da la cuota de alimentos desde hace el mes pasado.,alimentos_ordinario,no,no
+SIN-viol-69,"el papá de mis hijos me insulta y me amenaza cada vez que llega a la casa, varios meses.",violencia_intrafamiliar,no,no
+SIN-viol-67,"el papá de mis hijos me insulta y me amenaza cada vez que llega a la casa, tres meses.",violencia_intrafamiliar,no,no
+SIN-alim-21,mi arrendador no me da la cuota de alimentos desde hace dos semanas.,alimentos_ordinario,no,no
+SIN-arri-26,mi arrendador quiere que me vaya del apartamento y no he pagado el arriendo tres meses.,arriendo_restitucion,no,no
+SIN-viol-58,"mi arrendador me insulta y me amenaza cada vez que llega a la casa, tres meses.",violencia_intrafamiliar,no,no
+SIN-arri-28,mi jefe quiere que me vaya del apartamento y no he pagado el arriendo varios meses.,arriendo_restitucion,no,no
+SIN-alim-16,mi arrendador no me da la cuota de alimentos desde hace tres meses.,alimentos_ordinario,no,no
+SIN-hurt-131,me robaron el teléfono en TransMilenio y quiero bloquearlo.,hurto_celular,no,no

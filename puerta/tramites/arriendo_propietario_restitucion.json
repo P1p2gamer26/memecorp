@@ -1,0 +1,130 @@
+{
+ "id": "arriendo_propietario_restitucion",
+ "titulo": "Quiero que me devuelvan mi inmueble arrendado",
+ "puerta": "juez",
+ "autoridad": "Juez civil (la restitución solo la ordena un juez; el tipo depende de la cuantía: verificar)",
+ "alternativas": [
+  {
+   "puerta": "centro_conciliacion",
+   "autoridad": "Centro de conciliación, conciliador en equidad o Casa de Justicia",
+   "cuando": "Para acordar la entrega voluntaria y el pago; es opcional en la restitución."
+  },
+  {
+   "puerta": "consultorio_juridico",
+   "autoridad": "Consultorio jurídico",
+   "cuando": "Orientación gratis antes de demandar."
+  }
+ ],
+ "cuando_aplica": [
+  "El inquilino no me paga el arriendo",
+  "Quiero que me devuelvan mi apartamento o mi casa",
+  "El arrendatario se quedó en el inmueble después de que terminó el contrato",
+  "Necesito la casa para vivir yo y el inquilino no se quiere ir",
+  "Mi inquilino hace problemas con los vecinos y quiero sacarlo"
+ ],
+ "no_aplica": [
+  "Eres el inquilino y quieres tus derechos: ver arriendo_inquilino_derechos.",
+  "Solo te deben plata y no quieres el inmueble: ver deuda_con_documento."
+ ],
+ "preguntas": [
+  {
+   "id": "causa",
+   "texto": "¿El problema es que no pagan el arriendo?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ],
+    [
+     "nose",
+     "No sé"
+    ]
+   ],
+   "cambia": "Si sí, es única instancia y no se exige conciliación previa."
+  },
+  {
+   "id": "contrato",
+   "texto": "¿Hay contrato escrito?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ],
+    [
+     "nose",
+     "No sé"
+    ]
+   ],
+   "cambia": "Cambia las pruebas que se llevan."
+  },
+  {
+   "id": "necesita",
+   "texto": "¿Necesitas el inmueble para vivir o repararlo?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si sí, la ley exige preaviso de tres meses y una caución (LegalApp: Ley 820 de 2003)."
+  }
+ ],
+ "pasos": [
+  "No saques al inquilino por tu cuenta, ni cambies chapas ni cortes servicios: solo un juez puede ordenar la restitución.",
+  "Comunica por escrito la terminación del contrato y la causa exacta (por ejemplo, no pago).",
+  "Puedes intentar un acuerdo en un centro de conciliación, pero no es obligatorio para pedir la restitución.",
+  "Con un abogado o consultorio jurídico, presenta la demanda al juez con el contrato y los recibos."
+ ],
+ "llevar": [
+  "Contrato de arrendamiento, si está por escrito",
+  "Recibos de pago o la lista de meses que se deben",
+  "Mensajes o cartas entre las dos partes",
+  "Tu documento de identidad"
+ ],
+ "costo": "Honorarios del abogado; costas judiciales: verificar. Consultorios jurídicos universitarios: gratis.",
+ "necesita_abogado": "depende: normalmente sí para demandar; en cuantías muy bajas la ley puede permitir actuar sin abogado: verificar.",
+ "conciliacion_previa": "No se exige conciliación previa en la restitución de inmueble arrendado (CGP art. 384): Ley 2220 de 2022, art. 68 (tabla del equipo, V1).",
+ "en_linea": null,
+ "normas": [
+  {
+   "norma": "Ley 820 de 2003",
+   "articulo": "art. 22, núm. 1 (no pago del arriendo)",
+   "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8738"
+  },
+  {
+   "norma": "Código General del Proceso (Ley 1564 de 2012)",
+   "articulo": "art. 384 (restitución de inmueble arrendado)",
+   "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425"
+  },
+  {
+   "norma": "Ley 2220 de 2022",
+   "articulo": "art. 68",
+   "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766"
+  },
+  {
+   "norma": "Código Civil",
+   "articulo": "art. 2000 (LegalApp)",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Como-terminar-el-contrato-de-arriendo-y-recuperar-el-inmueble-por-incumplimiento-del-arrendatario.aspx"
+  }
+ ],
+ "menores": "Si quien consulta es menor de edad, no tiene que ir solo con esto a un juez: puede llamar gratis a la línea 141 del ICBF (24 horas) o acudir a la Defensoría de Familia o la Comisaría de Familia, que atienden a niñas, niños y adolescentes (Ley 1098 de 2006). Un menor no firma contratos de arriendo por sí solo: la ruta la lleva su representante legal.",
+ "tipo_sede": null,
+ "fuentes": [
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Como-terminar-el-contrato-de-arriendo-y-recuperar-el-inmueble-por-incumplimiento-del-arrendatario.aspx",
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Como-puedo-terminar-el-contrato-de-arriendo-y-recuperar-el-inmueble-si-lo-necesito-para-vivir-repararlo-o-para-entregarl.aspx",
+  "puerta/tabla_rutas.md (equipo, verificada 12-dic-2026)",
+  "front/js/motor/rutas.js (equipo)"
+ ]
+}

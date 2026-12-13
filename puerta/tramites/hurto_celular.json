@@ -1,0 +1,120 @@
+{
+ "id": "hurto_celular",
+ "titulo": "Me robaron el celular",
+ "puerta": "policia",
+ "autoridad": "Policía o Fiscalía (denuncia) y tu operador móvil (bloqueo del equipo)",
+ "alternativas": [
+  {
+   "puerta": "fiscalia",
+   "autoridad": "Fiscalía (URI, SAU o Casa de Justicia)",
+   "cuando": "Para denunciar directamente ante la Fiscalía."
+  },
+  {
+   "puerta": "policia",
+   "autoridad": "Línea 123 / CAI o cuadrante",
+   "cuando": "Si el robo está pasando o acaba de pasar."
+  }
+ ],
+ "cuando_aplica": [
+  "Me robaron el celular en la calle o en el bus",
+  "Me quitaron el celular a la fuerza o me lo sacaron del bolsillo",
+  "Me robaron el teléfono en TransMilenio",
+  "Quiero bloquear mi celular robado y poner la denuncia",
+  "Me robaron el celular y no sé qué hacer primero"
+ ],
+ "no_aplica": [
+  "No sé si me lo robaron o lo perdí: hablar con una persona orientadora (remitir_persona).",
+  "Me robaron con golpes o armas y estoy herido: llamar al 123 y ver denuncia_penal.",
+  "Me estafaron por internet o me cobraron de más: ver denuncia_penal."
+ ],
+ "preguntas": [
+  {
+   "id": "ahora",
+   "texto": "¿Pasó hace pocos minutos y el ladrón sigue cerca?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si sí, llamar al 123 primero."
+  },
+  {
+   "id": "herido",
+   "texto": "¿Te hirieron o te amenazaron con arma?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si sí, 123 y atención médica; la denuncia es por un delito más grave (denuncia_penal)."
+  },
+  {
+   "id": "seguro_perdido",
+   "texto": "¿Estás seguro de que fue un robo y no una pérdida?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ],
+    [
+     "nose",
+     "No sé"
+    ]
+   ],
+   "cambia": "Si no sabes, remitir a una persona."
+  }
+ ],
+ "pasos": [
+  "Llama a tu operador y pide bloquear el celular (el IMEI). Guarda el código que te den. No te pueden exigir la denuncia para bloquearlo.",
+  "Pon la denuncia por internet en ADenunciar (opción hurto de celular), en un CAI o en la Fiscalía. Da un número de radicado.",
+  "Guarda el número de la denuncia.",
+  "Reportar al operador no reemplaza la denuncia."
+ ],
+ "llevar": [
+  "Tu documento de identidad",
+  "Lugar, fecha y hora del robo",
+  "Número IMEI del celular, si lo tienes",
+  "Descripción de lo que pasó"
+ ],
+ "costo": "verificar (la gratuidad de la denuncia no está confirmada en las fuentes leídas)",
+ "necesita_abogado": "no",
+ "conciliacion_previa": "No aplica: es una denuncia penal.",
+ "en_linea": {
+  "nombre": "ADenunciar (Policía Nacional)",
+  "url": "https://www.policia.gov.co/sistema-nacional-denuncia-virtual-adenunciar"
+ },
+ "normas": [
+  {
+   "norma": "Resolución CRC 3128 de 2011",
+   "articulo": "arts. 3.22, 3.23 y 10",
+   "url": "https://normograma.crcom.gov.co/crc/compilacion/docs/resolucion_crc_3128_2011.htm"
+  },
+  {
+   "norma": "Ley 906 de 2004",
+   "articulo": "art. 67 (deber de denunciar)",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Denuncia.aspx"
+  }
+ ],
+ "menores": "Si quien consulta es menor de edad, no tiene que ir solo con esto a un juez: puede llamar gratis a la línea 141 del ICBF (24 horas) o acudir a la Defensoría de Familia o la Comisaría de Familia, que atienden a niñas, niños y adolescentes (Ley 1098 de 2006). Si a un menor le robaron el celular, puede ir con un adulto de confianza a denunciar; si hubo violencia, llama al 141 o al 123.",
+ "tipo_sede": "denuncia_policia",
+ "fuentes": [
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Denuncia.aspx",
+  "puerta/tabla_rutas.md (equipo, verificada 12-dic-2026)",
+  "front/js/motor/rutas.js (equipo)",
+  "https://www.policia.gov.co/sistema-nacional-denuncia-virtual-adenunciar"
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "id": "tutela_otros_derechos",
+ "titulo": "Me están violando un derecho fundamental (tutela)",
+ "puerta": "juez",
+ "autoridad": "Cualquier juez del lugar donde ocurre el hecho",
+ "alternativas": [
+  {
+   "puerta": "entidad_publica",
+   "autoridad": "Personería o Defensoría del Pueblo",
+   "cuando": "Pueden presentar la tutela por ti."
+  }
+ ],
+ "cuando_aplica": [
+  "Una entidad me violó mis derechos y no hay otra vía rápida",
+  "Me negaron algo urgente que me corresponde por ley",
+  "No me responden y mi derecho está en peligro",
+  "Quiero presentar una tutela y no sé cómo",
+  "Un colegio o una empresa me quitó un derecho"
+ ],
+ "no_aplica": [
+  "Es un tema de salud: ver tutela_salud.",
+  "Solo necesitas respuesta de una entidad: ver derecho_peticion.",
+  "Es una deuda de plata: ver deuda_con_documento."
+ ],
+ "preguntas": [
+  {
+   "id": "otra_via",
+   "texto": "¿Hay otra autoridad que pueda resolverlo pronto?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ],
+    [
+     "nose",
+     "No sé"
+    ]
+   ],
+   "cambia": "Si sí, primero esa vía (la tutela es subsidiaria: verificar)."
+  },
+  {
+   "id": "urgente",
+   "texto": "¿Es urgente?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si sí, tutela."
+  },
+  {
+   "id": "entidad",
+   "texto": "¿La contra quien es una entidad o un particular?",
+   "opciones": [
+    [
+     "entidad",
+     "Entidad pública"
+    ],
+    [
+     "particular",
+     "Particular"
+    ]
+   ],
+   "cambia": "Cambia a quién se dirige."
+  }
+ ],
+ "pasos": [
+  "Reúne hechos y pruebas.",
+  "Presenta la tutela ante cualquier juez del lugar donde ocurrió la violación.",
+  "Indica qué derechos se vulneran y qué solución quieres; y que no has pedido lo mismo a otra autoridad.",
+  "El juez decide en 10 días; puedes impugnar en 3 días."
+ ],
+ "llevar": [
+  "Documento de identidad",
+  "Pruebas",
+  "Datos de la entidad o persona contra quien va"
+ ],
+ "costo": "No tiene costo.",
+ "necesita_abogado": "no",
+ "conciliacion_previa": "No aplica.",
+ "en_linea": null,
+ "normas": [
+  {
+   "norma": "Constitución Política",
+   "articulo": "art. 86",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Como-debo-presentar-una-accion-de-tutela-para-proteger-mis-derechos-fundamentales.aspx"
+  },
+  {
+   "norma": "Decreto 2591 de 1991",
+   "articulo": "reglamenta la tutela",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Como-debo-presentar-una-accion-de-tutela-para-proteger-mis-derechos-fundamentales.aspx"
+  },
+  {
+   "norma": "Decreto 1382 de 2000",
+   "articulo": "reparto de tutelas",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Como-debo-presentar-una-accion-de-tutela-para-proteger-mis-derechos-fundamentales.aspx"
+  }
+ ],
+ "menores": "Si quien consulta es menor de edad, no tiene que ir solo con esto a un juez: puede llamar gratis a la línea 141 del ICBF (24 horas) o acudir a la Defensoría de Familia o la Comisaría de Familia, que atienden a niñas, niños y adolescentes (Ley 1098 de 2006). Un menor puede presentar tutela; también su acudiente, la personería o el defensor de familia.",
+ "tipo_sede": "consultorio_juridico",
+ "fuentes": [
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Como-debo-presentar-una-accion-de-tutela-para-proteger-mis-derechos-fundamentales.aspx"
+ ]
+}

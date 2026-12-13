@@ -1,0 +1,123 @@
+{
+ "id": "acoso_laboral",
+ "titulo": "Me acosan o maltratan en el trabajo",
+ "puerta": "inspeccion_trabajo",
+ "autoridad": "Comité de Convivencia Laboral de la empresa e Inspección del Trabajo",
+ "alternativas": [
+  {
+   "puerta": "entidad_publica",
+   "autoridad": "Inspección de Policía, Defensoría del Pueblo o personería",
+   "cuando": "Si no hay inspector del trabajo en el municipio."
+  },
+  {
+   "puerta": "juez",
+   "autoridad": "Juez laboral",
+   "cuando": "Para pedir reparación y sanciones."
+  }
+ ],
+ "cuando_aplica": [
+  "Mi jefe me grita y me humilla",
+  "Me hacen la vida imposible en el trabajo",
+  "Me amenazan con despedirme para que renuncie",
+  "Me aíslan o me ponen tareas imposibles",
+  "Soy víctima de acoso en mi empresa"
+ ],
+ "no_aplica": [
+  "Me despidieron o no me pagan: ver despido_o_salarios_no_pagados.",
+  "Hay agresiones físicas o sexuales: ver denuncia_penal."
+ ],
+ "preguntas": [
+  {
+   "id": "comite",
+   "texto": "¿Tu empresa tiene comité de convivencia laboral?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ],
+    [
+     "nose",
+     "No sé"
+    ]
+   ],
+   "cambia": "Si sí, empezar allí; si no, inspector."
+  },
+  {
+   "id": "fisica",
+   "texto": "¿Hay agresión física o sexual?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si sí, denuncia_penal."
+  },
+  {
+   "id": "inspector",
+   "texto": "¿Hay inspector del trabajo cerca?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ],
+    [
+     "nose",
+     "No sé"
+    ]
+   ],
+   "cambia": "Si no, personería o Defensoría."
+  }
+ ],
+ "pasos": [
+  "Anota hechos, fechas y testigos.",
+  "Presenta la queja al Comité de Convivencia Laboral de tu empresa.",
+  "Si no se soluciona, acude al Inspector del Trabajo con copia de la queja.",
+  "Si quieres reparación y sanciones, presenta demanda ante el juez laboral."
+ ],
+ "llevar": [
+  "Documento de identidad",
+  "Contrato de trabajo",
+  "Copia de la queja al comité",
+  "Pruebas: mensajes, correos, testigos"
+ ],
+ "costo": "verificar",
+ "necesita_abogado": "depende: no para la queja; la demanda normalmente sí: verificar.",
+ "conciliacion_previa": "verificar (Ley 2220 de 2022).",
+ "en_linea": null,
+ "normas": [
+  {
+   "norma": "Ley 1010 de 2006",
+   "articulo": "acoso laboral: verificar artículos",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-hacer-si-soy-victima-de-acoso-laboral.aspx"
+  },
+  {
+   "norma": "Ley 1610 de 2013",
+   "articulo": "verificar",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-hacer-si-soy-victima-de-acoso-laboral.aspx"
+  },
+  {
+   "norma": "Resoluciones 652 y 1356 de 2012 (MinTrabajo)",
+   "articulo": "comités de convivencia",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-hacer-si-soy-victima-de-acoso-laboral.aspx"
+  }
+ ],
+ "menores": "Si quien consulta es menor de edad, no tiene que ir solo con esto a un juez: puede llamar gratis a la línea 141 del ICBF (24 horas) o acudir a la Defensoría de Familia o la Comisaría de Familia, que atienden a niñas, niños y adolescentes (Ley 1098 de 2006).",
+ "tipo_sede": null,
+ "fuentes": [
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-hacer-si-soy-victima-de-acoso-laboral.aspx",
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Instituciones.aspx"
+ ]
+}

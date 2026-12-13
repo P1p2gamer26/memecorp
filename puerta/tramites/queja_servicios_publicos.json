@@ -1,0 +1,77 @@
+{
+ "id": "queja_servicios_publicos",
+ "titulo": "Problema con la factura de agua, luz o gas",
+ "puerta": "superintendencia",
+ "autoridad": "Empresa de servicios públicos; segunda instancia Superintendencia de Servicios Públicos Domiciliarios (verificar)",
+ "alternativas": [
+  {
+   "puerta": "juez",
+   "autoridad": "Tutela",
+   "cuando": "Si hay riesgo para derechos fundamentales."
+  }
+ ],
+ "cuando_aplica": [
+  "Me llegó la luz muy cara",
+  "Me cobran agua que no gasté",
+  "Me cortaron el servicio",
+  "No me atienden mi reclamo",
+  "La factura trae un error"
+ ],
+ "no_aplica": [
+  "Un problema de salud: ver tutela_salud."
+ ],
+ "preguntas": [
+  {
+   "id": "reclamo",
+   "texto": "¿Ya presentaste reclamo a la empresa?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si no, es el primer paso."
+  }
+ ],
+ "pasos": [
+  "Presenta la reclamación por escrito a la empresa (también sirve como derecho de petición).",
+  "La empresa tiene 15 días hábiles para responder.",
+  "Si no estás de acuerdo, presenta reposición y apelación.",
+  "No te pueden exigir pagar lo reclamado para atender el reclamo."
+ ],
+ "llevar": [
+  "Factura",
+  "Documento de identidad",
+  "Fotos o pruebas"
+ ],
+ "costo": "verificar",
+ "necesita_abogado": "no",
+ "conciliacion_previa": "No aplica.",
+ "en_linea": null,
+ "normas": [
+  {
+   "norma": "Ley 142 de 1994",
+   "articulo": "servicios públicos",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Quejas-contra-empresas-de-servicios-p%C3%BAblicos-domiciliarios.aspx"
+  },
+  {
+   "norma": "Ley 1437 de 2011",
+   "articulo": "",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Quejas-contra-empresas-de-servicios-p%C3%BAblicos-domiciliarios.aspx"
+  },
+  {
+   "norma": "Ley 1755 de 2015",
+   "articulo": "",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Quejas-contra-empresas-de-servicios-p%C3%BAblicos-domiciliarios.aspx"
+  }
+ ],
+ "menores": "Si quien consulta es menor de edad, no tiene que ir solo con esto a un juez: puede llamar gratis a la línea 141 del ICBF (24 horas) o acudir a la Defensoría de Familia o la Comisaría de Familia, que atienden a niñas, niños y adolescentes (Ley 1098 de 2006).",
+ "tipo_sede": null,
+ "fuentes": [
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Quejas-contra-empresas-de-servicios-p%C3%BAblicos-domiciliarios.aspx"
+ ]
+}

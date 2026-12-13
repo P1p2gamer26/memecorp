@@ -1,0 +1,124 @@
+{
+ "id": "sucesion",
+ "titulo": "Herencia o sucesión de una persona fallecida",
+ "puerta": "notaria",
+ "autoridad": "Notaría (si los herederos están de acuerdo) o Juez de Familia (si hay desacuerdo)",
+ "alternativas": [
+  {
+   "puerta": "juez",
+   "autoridad": "Juzgado de Familia",
+   "cuando": "Si algún heredero no está de acuerdo en los bienes o la partición; un solo heredero puede iniciar el proceso."
+  },
+  {
+   "puerta": "consultorio_juridico",
+   "autoridad": "Consultorio jurídico",
+   "cuando": "Orientación gratis antes de escoger el camino."
+  }
+ ],
+ "cuando_aplica": [
+  "Se murió mi papá o mi mamá y dejó bienes",
+  "Quiero hacer la herencia",
+  "Murió un familiar y hay una casa por repartir",
+  "Mis hermanos y yo no nos ponemos de acuerdo con la herencia"
+ ],
+ "no_aplica": [
+  "Alguien aún vive y quieren repartir bienes: no es sucesión.",
+  "Solo necesitas el registro civil de defunción o pagos de la pensión del fallecido: verificar con la entidad correspondiente (entidad_publica)."
+ ],
+ "preguntas": [
+  {
+   "id": "acuerdo",
+   "texto": "¿Todos los herederos están de acuerdo en cómo repartir?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ],
+    [
+     "nose",
+     "No sé"
+    ]
+   ],
+   "cambia": "Si sí, Notaría; si no, Juez de Familia."
+  },
+  {
+   "id": "testamento",
+   "texto": "¿El fallecido dejó testamento?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ],
+    [
+     "nose",
+     "No sé"
+    ]
+   ],
+   "cambia": "Cambia los documentos y el trámite (sucesión testada): verificar."
+  },
+  {
+   "id": "menores",
+   "texto": "¿Hay herederos menores de edad?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si sí, interviene el Defensor de Familia: verificar."
+  }
+ ],
+ "pasos": [
+  "Reúnan a los herederos y definan si están de acuerdo en cómo repartir los bienes.",
+  "Si todos están de acuerdo, den poder a un abogado: la solicitud se presenta ante una notaría.",
+  "El notario revisa, avisa a las personas que puedan tener derecho en un medio de amplia circulación e informa a la DIAN por si hay deudas.",
+  "Se firma la escritura pública con la sucesión y se inscribe en la Oficina de Instrumentos Públicos sobre los bienes repartidos.",
+  "Si hay desacuerdo, cualquier heredero puede presentar demanda ante el Juez de Familia del último domicilio del fallecido."
+ ],
+ "llevar": [
+  "Registro civil de defunción",
+  "Registros civiles que prueben el parentesco de cada heredero",
+  "Cédulas de los herederos",
+  "Documentos de los bienes (escrituras, certificados de tradición, tarjeta de propiedad)",
+  "Testamento, si existe"
+ ],
+ "costo": "Tarifas notariales y honorarios del abogado (LegalApp). Valor exacto: verificar.",
+ "necesita_abogado": "si",
+ "conciliacion_previa": "No aplica en la sucesión notarial; para controversias entre herederos: verificar con la Ley 2220 de 2022.",
+ "en_linea": null,
+ "normas": [
+  {
+   "norma": "Código Civil",
+   "articulo": "arts. 1037 a 1054 (órdenes de herederos)",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFCu%C3%A1l-es-el-tr%C3%A1mite-de-una-sucesi%C3%B3n-intestada.aspx"
+  },
+  {
+   "norma": "Decreto 902 de 1988",
+   "articulo": "sucesión notarial: verificar",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFCu%C3%A1l-es-el-tr%C3%A1mite-de-una-sucesi%C3%B3n-intestada.aspx"
+  },
+  {
+   "norma": "Código General del Proceso (Ley 1564 de 2012)",
+   "articulo": "arts. 487 y ss. (sucesión judicial): verificar",
+   "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425"
+  }
+ ],
+ "menores": "Si quien consulta es menor de edad, no tiene que ir solo con esto a un juez: puede llamar gratis a la línea 141 del ICBF (24 horas) o acudir a la Defensoría de Familia o la Comisaría de Familia, que atienden a niñas, niños y adolescentes (Ley 1098 de 2006). Si entre los herederos hay menores, el trámite lleva la intervención del Defensor de Familia (verificar).",
+ "tipo_sede": "notaria",
+ "fuentes": [
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFCu%C3%A1l-es-el-tr%C3%A1mite-de-una-sucesi%C3%B3n-intestada.aspx",
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Instituciones.aspx"
+ ]
+}

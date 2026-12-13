@@ -3,6 +3,7 @@ import { orientar, buscarSedes, LOCALIDADES } from '../servicio.js';
 import { RUTAS, PUERTAS, NORMAS, LINEAS } from '../motor/rutas.js';
 import { cuadro, conectarCuadro } from './cuadro.js';
 import { puerta as dibujo } from './inicio.js';
+import { responderChat } from './respuesta_chat.js';
 
 export const titulo = '¿A qué puerta toco?';
 let hilo, caso, inicio;
@@ -43,7 +44,19 @@ async function avanzar() {
   clearTimeout(espera);
   $('.espera', hilo)?.remove();
   if (mio !== caso) return;
-  if (o.tipo === 'pregunta') preguntar(o); else responder(o);
+  if (o.tipo === 'pregunta') {
+    if (o.emergencia && !mio.dijoUrgente) {
+      burbuja(`<strong>Si estás en peligro, llama ahora:</strong><div class="lineas">${(o.lineas || ['123']).filter((n) => LINEAS[n]).map(linea).join('')}</div>`);
+      mio.dijoUrgente = true;
+    }
+    if (o.entendimos && !mio.dijoEntendido) { burbuja(`Entiendo: ${e(o.entendimos)}`); mio.dijoEntendido = true; }
+    preguntar(o);
+  } else if (o.origen === 'chat') {
+    const nodo = responderChat(o, hilo, Math.max(1, Math.round((performance.now() - inicio) / 1000)));
+    nodo.addEventListener('click', (ev) => { if (ev.target.closest('[data-a="otro"]')) { caso = null; hilo.innerHTML = ''; $('#zona-cuadro').hidden = false; $('#relato')?.focus(); } });
+    nodo.scrollIntoView({ block: 'start', behavior: quieto() ? 'auto' : 'smooth' });
+    $('#res-titulo', nodo)?.focus({ preventScroll: true });
+  } else responder(o);
 }
 
 function preguntar(p) {

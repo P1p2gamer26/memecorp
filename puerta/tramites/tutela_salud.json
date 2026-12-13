@@ -1,0 +1,123 @@
+{
+ "id": "tutela_salud",
+ "titulo": "La EPS no me da el tratamiento o los medicamentos",
+ "puerta": "juez",
+ "autoridad": "Cualquier juez del lugar donde ocurre el problema (acción de tutela)",
+ "alternativas": [
+  {
+   "puerta": "superintendencia",
+   "autoridad": "Superintendencia Nacional de Salud",
+   "cuando": "Queja contra la EPS o IPS, junto con el derecho de petición."
+  },
+  {
+   "puerta": "entidad_publica",
+   "autoridad": "Personería o Defensoría del Pueblo",
+   "cuando": "Pueden ayudarte a redactar o presentar la tutela."
+  }
+ ],
+ "cuando_aplica": [
+  "La EPS no me autoriza un medicamento",
+  "Me niegan una cirugía o un examen",
+  "Necesito atención médica urgente y no me la dan",
+  "Me cambian o me cancelan el tratamiento",
+  "La EPS me demora mucho una cita"
+ ],
+ "no_aplica": [
+  "Solo quieres afiliarte o cambiar de EPS: verificar con la entidad.",
+  "La factura de una clínica: ver consumidor_garantia."
+ ],
+ "preguntas": [
+  {
+   "id": "urgente",
+   "texto": "¿Corre peligro tu salud o tu vida?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si sí, tutela sin esperar."
+  },
+  {
+   "id": "reclamo",
+   "texto": "¿Ya reclamaste a la EPS?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ],
+    [
+     "nose",
+     "No sé"
+    ]
+   ],
+   "cambia": "Si no, hazlo; no siempre es requisito pero sirve."
+  },
+  {
+   "id": "respuesta",
+   "texto": "¿Te negaron por escrito?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ],
+    [
+     "nose",
+     "No sé"
+    ]
+   ],
+   "cambia": "Sirve como prueba."
+  }
+ ],
+ "pasos": [
+  "Presenta un reclamo o derecho de petición ante la EPS (verbal o escrito).",
+  "Si no te responden o te niegan, presenta la tutela ante cualquier juez del lugar de los hechos, verbal o escrita.",
+  "Incluye tus datos, los hechos, los derechos vulnerados y qué pides.",
+  "El juez decide en 10 días; puedes impugnar en 3 días."
+ ],
+ "llevar": [
+  "Documento de identidad",
+  "Orden médica y historia clínica",
+  "Respuesta de la EPS, si la hay",
+  "Los datos de la EPS"
+ ],
+ "costo": "No tiene costo.",
+ "necesita_abogado": "no",
+ "conciliacion_previa": "No aplica.",
+ "en_linea": null,
+ "normas": [
+  {
+   "norma": "Constitución Política",
+   "articulo": "art. 86 (tutela)",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Como-debo-presentar-una-accion-de-tutela-para-proteger-mis-derechos-fundamentales.aspx"
+  },
+  {
+   "norma": "Decreto 2591 de 1991",
+   "articulo": "reglamenta la tutela",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Como-debo-presentar-una-accion-de-tutela-para-proteger-mis-derechos-fundamentales.aspx"
+  },
+  {
+   "norma": "Constitución Política",
+   "articulo": "arts. 48 y 49 (salud)",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-hacer-si-no-esta-conforme-con-el-servicio-de-su-EPS-o-IPS.aspx"
+  }
+ ],
+ "menores": "Si quien consulta es menor de edad, no tiene que ir solo con esto a un juez: puede llamar gratis a la línea 141 del ICBF (24 horas) o acudir a la Defensoría de Familia o la Comisaría de Familia, que atienden a niñas, niños y adolescentes (Ley 1098 de 2006). Un menor puede presentar tutela y su salud tiene prioridad; también lo puede hacer su acudiente o el defensor de familia.",
+ "tipo_sede": "consultorio_juridico",
+ "fuentes": [
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Como-debo-presentar-una-accion-de-tutela-para-proteger-mis-derechos-fundamentales.aspx",
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-hacer-si-no-esta-conforme-con-el-servicio-de-su-EPS-o-IPS.aspx"
+ ]
+}

@@ -1,0 +1,127 @@
+{
+ "id": "convivencia_ruido_molestias",
+ "titulo": "Ruido o molestias de un vecino",
+ "puerta": "inspeccion_policia",
+ "autoridad": "Inspección de Policía",
+ "alternativas": [
+  {
+   "puerta": "conciliador_equidad_juez_paz",
+   "autoridad": "Conciliador en equidad, juez de paz, Casa de Justicia o comité de convivencia del edificio",
+   "cuando": "Si el vecino también quiere arreglar por las buenas; gratis."
+  },
+  {
+   "puerta": "policia",
+   "autoridad": "Policía (123, cuadrante o CAI)",
+   "cuando": "Si el ruido está pasando ahora: ver convivencia_rina_ahora. La LegalApp pone la llamada a la Policía como paso después del acuerdo amistoso."
+  }
+ ],
+ "cuando_aplica": [
+  "Mi vecino pone música a todo volumen",
+  "Hay ruido de noche y no me deja dormir",
+  "Mi vecino hace fiestas todos los fines de semana",
+  "Tengo problemas con un vecino por humo, olores o mascotas",
+  "Quiero quejarme de las molestias de mi vecino"
+ ],
+ "no_aplica": [
+  "El ruido está pasando en este momento y quiero que llegue la Policía: ver convivencia_rina_ahora.",
+  "Me amenazan o me pegan: ver violencia_intrafamiliar o denuncia_penal.",
+  "Es una deuda de administración o cuota: ver conciliacion_extrajudicial."
+ ],
+ "preguntas": [
+  {
+   "id": "ahora",
+   "texto": "¿Está pasando en este momento?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si sí, llamar al 123: convivencia_rina_ahora."
+  },
+  {
+   "id": "acuerdo",
+   "texto": "¿Ya hablaste con el vecino o el comité de convivencia?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ],
+    [
+     "nose",
+     "No sé"
+    ]
+   ],
+   "cambia": "Si no, intentar acuerdo primero; si sí y no funcionó, inspección."
+  },
+  {
+   "id": "amenaza",
+   "texto": "¿Hay amenazas o miedo?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si sí, 123 y remitir a una persona."
+  }
+ ],
+ "pasos": [
+  "Anota fechas, horas y qué pasó; graba si es seguro.",
+  "Intenta hablar con el vecino o llevarlo al comité de convivencia del edificio o la Junta de Acción Comunal.",
+  "Presenta la queja en la Inspección de Policía de tu zona.",
+  "Si el problema está pasando ahora, llama al 123."
+ ],
+ "llevar": [
+  "Tu documento de identidad",
+  "Dirección donde ocurre el problema",
+  "Fechas y horas",
+  "Videos, audios o testigos, si los tienes"
+ ],
+ "costo": "verificar (no se leyó el costo en la fuente)",
+ "necesita_abogado": "no",
+ "conciliacion_previa": "No se exige para la queja ante la Inspección de Policía (verificar).",
+ "en_linea": null,
+ "normas": [
+  {
+   "norma": "Ley 1801 de 2016",
+   "articulo": "art. 33, núm. 1, lits. a) y b) (ruido); art. 206",
+   "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80538"
+  },
+  {
+   "norma": "Sentencia C-308 de 2019",
+   "articulo": "ruido: exequibilidad condicionada",
+   "url": "verificar"
+  },
+  {
+   "norma": "Resolución 627 de 2006 (MinAmbiente)",
+   "articulo": "art. 2 y art. 17 (horarios y niveles de ruido)",
+   "url": "verificar"
+  },
+  {
+   "norma": "Ley 675 de 2001",
+   "articulo": "propiedad horizontal",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-hacer-si-tengo-desacuerdos-o-conflictos-con-un-vecino-de-mi-edificio-o-conjunto-o-con-los-administradores.aspx"
+  }
+ ],
+ "menores": "Si quien consulta es menor de edad, no tiene que ir solo con esto a un juez: puede llamar gratis a la línea 141 del ICBF (24 horas) o acudir a la Defensoría de Familia o la Comisaría de Familia, que atienden a niñas, niños y adolescentes (Ley 1098 de 2006). Si un menor sufre las molestias, la queja la presenta su acudiente.",
+ "tipo_sede": "inspeccion_policia",
+ "fuentes": [
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-hacer-si-tengo-conflictos-de-convivencia-con-un-vecino.aspx",
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-hacer-si-tengo-desacuerdos-o-conflictos-con-un-vecino-de-mi-edificio-o-conjunto-o-con-los-administradores.aspx",
+  "puerta/tabla_rutas.md (equipo, verificada 12-dic-2026)",
+  "front/js/motor/rutas.js (equipo)"
+ ]
+}

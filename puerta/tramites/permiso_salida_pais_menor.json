@@ -1,0 +1,94 @@
+{
+ "id": "permiso_salida_pais_menor",
+ "titulo": "Permiso para que un niño viaje al exterior",
+ "puerta": "notaria",
+ "autoridad": "Notaría (autentica el permiso del padre o madre que no viaja); Consulado si está fuera del país",
+ "alternativas": [
+  {
+   "puerta": "icbf_defensoria_familia",
+   "autoridad": "Defensoría de Familia / juez de familia",
+   "cuando": "Si el otro padre o madre se niega o no se puede ubicar: verificar la vía exacta (Ley 1098, art. 110)."
+  }
+ ],
+ "cuando_aplica": [
+  "Mi hijo va a viajar al exterior",
+  "Necesito permiso del papá o la mamá para sacar al niño del país",
+  "Voy a viajar con mi hijo y el otro padre no va",
+  "Me piden un permiso en migración para el menor"
+ ],
+ "no_aplica": [
+  "Quieres definir con quién vive el niño: ver custodia_visitas."
+ ],
+ "preguntas": [
+  {
+   "id": "acompana",
+   "texto": "¿El niño viaja con los dos padres?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si sí, normalmente no se necesita el permiso."
+  },
+  {
+   "id": "otro_pais",
+   "texto": "¿El padre o madre que debe autorizar está fuera de Colombia?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si sí, la firma se autentica en el Consulado colombiano."
+  }
+ ],
+ "pasos": [
+  "El padre o madre que no viaja firma un documento donde autoriza la salida del niño, con las fechas del viaje.",
+  "Esa persona lleva el documento a una notaría para que lo autentique (muchas notarías dan el formato). Suele entregarse el mismo día.",
+  "Si ese padre o madre está en otro país, el permiso se autentica en el Consulado de Colombia.",
+  "El día del viaje presenta el documento autenticado ante las autoridades de migración."
+ ],
+ "llevar": [
+  "Documento firmado de autorización, con las fechas del viaje",
+  "Cédula de quien autoriza",
+  "Registro civil del niño",
+  "Registro civil de defunción si uno de los padres falleció",
+  "Sentencia de adopción si el niño es adoptado"
+ ],
+ "costo": "Sí, según las tarifas de la Superintendencia de Notariado y Registro (valor exacto: verificar).",
+ "necesita_abogado": "no",
+ "conciliacion_previa": "No aplica.",
+ "en_linea": null,
+ "normas": [
+  {
+   "norma": "Decreto 2150 de 1995",
+   "articulo": "art. 9",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFC%C3%B3mo-se-expide-el-permiso-de-salida-del-pa%C3%ADs-de-un-menor-de-edad.aspx"
+  },
+  {
+   "norma": "Resolución 2693 de 2014 (Migración Colombia)",
+   "articulo": "verificar artículos",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFC%C3%B3mo-se-expide-el-permiso-de-salida-del-pa%C3%ADs-de-un-menor-de-edad.aspx"
+  },
+  {
+   "norma": "Ley 1098 de 2006",
+   "articulo": "art. 110 (verificar)",
+   "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=22106"
+  }
+ ],
+ "menores": "Si quien consulta es menor de edad, no tiene que ir solo con esto a un juez: puede llamar gratis a la línea 141 del ICBF (24 horas) o acudir a la Defensoría de Familia o la Comisaría de Familia, que atienden a niñas, niños y adolescentes (Ley 1098 de 2006). Algunos países piden más requisitos: consultar la embajada del país de destino.",
+ "tipo_sede": "notaria",
+ "fuentes": [
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFC%C3%B3mo-se-expide-el-permiso-de-salida-del-pa%C3%ADs-de-un-menor-de-edad.aspx",
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Instituciones.aspx"
+ ]
+}

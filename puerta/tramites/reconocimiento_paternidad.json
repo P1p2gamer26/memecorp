@@ -1,0 +1,127 @@
+{
+ "id": "reconocimiento_paternidad",
+ "titulo": "Reconocimiento de paternidad o maternidad",
+ "puerta": "icbf_defensoria_familia",
+ "autoridad": "ICBF (Defensor de Familia), Notaría o Juez de Familia",
+ "alternativas": [
+  {
+   "puerta": "notaria",
+   "autoridad": "Notaría",
+   "cuando": "El reconocimiento voluntario puede hacerse ante notario."
+  },
+  {
+   "puerta": "juez",
+   "autoridad": "Juez de Familia",
+   "cuando": "Si el padre no reconoce al niño (investigación de paternidad) o hay dudas que se quieren impugnar."
+  }
+ ],
+ "cuando_aplica": [
+  "Quieres reconocer como hijo o hija a un niño o niña.",
+  "Quieres que el padre reconozca a tu hijo o hija.",
+  "Hay dudas sobre la paternidad y quieres una prueba de ADN."
+ ],
+ "no_aplica": [
+  "Solo quieres la cuota de dinero y el padre ya está reconocido: ver cuota_alimentos.",
+  "Quieres corregir un error en el registro civil: ver correccion_registro_civil."
+ ],
+ "preguntas": [
+  {
+   "id": "voluntario",
+   "texto": "¿El padre o madre quiere reconocer al niño por su propia voluntad?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ],
+    [
+     "nose",
+     "No sé"
+    ]
+   ],
+   "cambia": "Si sí, basta el reconocimiento voluntario (ICBF o notaría); si no, proceso ante juez de familia."
+  },
+  {
+   "id": "adn",
+   "texto": "¿Hay dudas sobre quién es el padre?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si sí, se necesita prueba de ADN y proceso ante juez de familia."
+  },
+  {
+   "id": "hijo_menor",
+   "texto": "¿El niño o niña es menor de edad?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si sí, interviene el Defensor de Familia."
+  }
+ ],
+ "pasos": [
+  "Si el padre o la madre quiere reconocer al niño, puede ir al centro del ICBF más cercano al lugar donde vive el niño, o a una notaría.",
+  "Lleva el registro civil del niño (vigente, de máximo un mes) y los documentos de identidad de los dos.",
+  "El Defensor de Familia cita a las partes; si el padre acepta, se levanta un acta que se envía a la Notaría o Registraduría para anotarla en el registro civil.",
+  "Si el padre no se presenta o no acepta, se puede pedir prueba de ADN y llegar al Juez de Familia."
+ ],
+ "llevar": [
+  "Registro civil de nacimiento del niño (de máximo un mes)",
+  "Documento de identidad de ambas personas y tarjeta de identidad del niño si es mayor de 7 años",
+  "Dirección de notificación de las partes",
+  "Pruebas, como un examen de ADN, si hay"
+ ],
+ "costo": "verificar (LegalApp no lo indica para esta ruta; ICBF no cobra, notarías sí según tarifa).",
+ "necesita_abogado": "depende: no para el reconocimiento voluntario ante ICBF o notaría; el proceso ante juez de familia normalmente sí (verificar).",
+ "conciliacion_previa": "verificar (la Ley 2220 de 2022 no se leyó para este caso).",
+ "en_linea": null,
+ "normas": [
+  {
+   "norma": "Constitución Política",
+   "articulo": "art. 44",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFC%C3%B3mo-hacer-para-que-una-persona-sea-reconocida-como-padre-o-madre-de-un-ni%C3%B1o-o-ni%C3%B1a.aspx"
+  },
+  {
+   "norma": "Ley 75 de 1968",
+   "articulo": "verificar artículos",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFC%C3%B3mo-hacer-para-que-una-persona-sea-reconocida-como-padre-o-madre-de-un-ni%C3%B1o-o-ni%C3%B1a.aspx"
+  },
+  {
+   "norma": "Ley 721 de 2001",
+   "articulo": "(prueba de ADN)",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFC%C3%B3mo-hacer-para-que-una-persona-sea-reconocida-como-padre-o-madre-de-un-ni%C3%B1o-o-ni%C3%B1a.aspx"
+  },
+  {
+   "norma": "Ley 1060 de 2006",
+   "articulo": "verificar artículos",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFC%C3%B3mo-hacer-para-que-una-persona-sea-reconocida-como-padre-o-madre-de-un-ni%C3%B1o-o-ni%C3%B1a.aspx"
+  },
+  {
+   "norma": "Ley 1098 de 2006",
+   "articulo": "verificar artículos",
+   "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=22106"
+  }
+ ],
+ "menores": "Si quien consulta es menor de edad, no tiene que ir solo con esto a un juez: puede llamar gratis a la línea 141 del ICBF (24 horas) o acudir a la Defensoría de Familia o la Comisaría de Familia, que atienden a niñas, niños y adolescentes (Ley 1098 de 2006). El niño tiene derecho a conocer a sus padres y a tener su nombre.",
+ "tipo_sede": "icbf",
+ "fuentes": [
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFC%C3%B3mo-hacer-para-que-una-persona-sea-reconocida-como-padre-o-madre-de-un-ni%C3%B1o-o-ni%C3%B1a.aspx",
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Instituciones.aspx"
+ ]
+}

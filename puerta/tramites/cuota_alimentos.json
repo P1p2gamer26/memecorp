@@ -1,0 +1,140 @@
+{
+ "id": "cuota_alimentos",
+ "titulo": "Cuota de alimentos para mis hijos",
+ "puerta": "comisaria_familia",
+ "autoridad": "Comisaría de Familia o Defensoría de Familia",
+ "alternativas": [
+  {
+   "puerta": "centro_conciliacion",
+   "autoridad": "Centro de conciliación, notaría, conciliador en equidad, Defensoría del Pueblo o personería",
+   "cuando": "Para acordar la cuota con la otra persona. La personería solo si en el municipio no hay las demás."
+  },
+  {
+   "puerta": "juez",
+   "autoridad": "Juzgado de Familia (o juez civil o promiscuo municipal si no hay juez de familia)",
+   "cuando": "Si no hay acuerdo; la Comisaría o la Defensoría pueden preparar y presentar la demanda."
+  },
+  {
+   "puerta": "fiscalia",
+   "autoridad": "Fiscalía",
+   "cuando": "Si la persona obligada no paga sin causa justificada puede ser el delito de inasistencia alimentaria."
+  }
+ ],
+ "cuando_aplica": [
+  "El papá de mis hijos no me ayuda con plata",
+  "Quiero que me pasen plata para mis hijos",
+  "No me pagan lo de la cuota de mis hijos",
+  "Quiero subir o bajar la cuota que ya hay"
+ ],
+ "no_aplica": [
+  "Hay golpes o amenazas: primero violencia_intrafamiliar (la cuota provisional también se puede pedir allí).",
+  "Quieres definir con quién vive el niño o las visitas: ver custodia_visitas.",
+  "La otra persona no es el padre o la madre reconocido: ver reconocimiento_paternidad."
+ ],
+ "preguntas": [
+  {
+   "id": "violencia",
+   "texto": "¿Ha habido golpes, amenazas o miedo de esa persona?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ],
+    [
+     "nose",
+     "No sé"
+    ]
+   ],
+   "cambia": "Si sí, la puerta cambia a violencia_intrafamiliar."
+  },
+  {
+   "id": "acuerdo",
+   "texto": "¿Puedes hablar con la otra persona y llegar a un acuerdo?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ],
+    [
+     "nose",
+     "No sé"
+    ]
+   ],
+   "cambia": "Si sí, basta una conciliación; si no, la Comisaría fija cuota provisional."
+  },
+  {
+   "id": "sabe_donde",
+   "texto": "¿Sabes dónde vive o trabaja la otra persona?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ],
+    [
+     "nose",
+     "No sé"
+    ]
+   ],
+   "cambia": "Si no, la autoridad hace un informe que suple la demanda y lo envía al juez de familia."
+  }
+ ],
+ "pasos": [
+  "Pide que citen a audiencia de conciliación en la Comisaría de Familia o la Defensoría de Familia para fijar o cobrar la cuota.",
+  "Si la otra persona no va o no hay acuerdo, la autoridad puede fijar una cuota provisional.",
+  "Si no sabes dónde vive la otra persona, dilo: la autoridad hace un informe y lo envía al juez de familia.",
+  "Guarda copia del acta o de la constancia que te entreguen: la necesitas si hay que ir al juez.",
+  "Si ya hay cuota fijada y no la pagan, existe el proceso ejecutivo de alimentos (embargo de bienes y salario)."
+ ],
+ "llevar": [
+  "Tu documento de identidad",
+  "Registro civil de nacimiento de los hijos",
+  "Datos de contacto o de trabajo de la otra persona, si los tienes",
+  "Pruebas de sus ingresos y de los gastos del niño, si las tienes"
+ ],
+ "costo": "No tiene costo ante Comisaría o Defensoría de Familia (LegalApp). Los centros de conciliación privados y las notarías sí cobran.",
+ "necesita_abogado": "no",
+ "conciliacion_previa": "Para el proceso judicial de alimentos se exige haber intentado antes la conciliación o el acuerdo (LegalApp); en la práctica el acta de conciliación o la constancia de no acuerdo es lo que pide el juez. Ley 2220 de 2022 (verificar artículo exacto).",
+ "en_linea": null,
+ "normas": [
+  {
+   "norma": "Ley 1098 de 2006",
+   "articulo": "art. 111, núm. 2",
+   "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=22106"
+  },
+  {
+   "norma": "Ley 1098 de 2006",
+   "articulo": "art. 82",
+   "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=22106"
+  },
+  {
+   "norma": "Ley 2126 de 2021",
+   "articulo": "art. 13 (cuota provisional en casos de violencia)",
+   "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168066"
+  },
+  {
+   "norma": "Código Civil",
+   "articulo": "arts. 411-427 (quién debe alimentos)",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-debo-hacer-si-quiero-acordar-o-fijar-la-cuota-de-alimentos-de-mi-hijo.aspx"
+  }
+ ],
+ "menores": "Si quien consulta es menor de edad, no tiene que ir solo con esto a un juez: puede llamar gratis a la línea 141 del ICBF (24 horas) o acudir a la Defensoría de Familia o la Comisaría de Familia, que atienden a niñas, niños y adolescentes (Ley 1098 de 2006). Si eres menor y necesitas alimentos, la Defensoría de Familia puede actuar a tu favor por medio de tu representante; si estás solo, llama a la 141. NOTA: la LegalApp aún cita el art. 86 de la Ley 1098, derogado por la Ley 2126 de 2021 (art. 48); no lo cites.",
+ "tipo_sede": "comisaria_familia",
+ "fuentes": [
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-debo-hacer-si-quiero-acordar-o-fijar-la-cuota-de-alimentos-de-mi-hijo.aspx",
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Instituciones.aspx",
+  "puerta/tabla_rutas.md (equipo, verificada 12-dic-2026)",
+  "front/js/motor/rutas.js (equipo)"
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "id": "convivencia_rina_ahora",
+ "titulo": "Pelea, riña o ruido que está pasando ahora",
+ "puerta": "policia",
+ "autoridad": "Policía, en el sitio (línea 123)",
+ "alternativas": [
+  {
+   "puerta": "inspeccion_policia",
+   "autoridad": "Inspección de Policía",
+   "cuando": "Si vuelve a pasar otro día."
+  },
+  {
+   "puerta": "fiscalia",
+   "autoridad": "Fiscalía",
+   "cuando": "Para presentar querella si hubo lesiones personales."
+  }
+ ],
+ "cuando_aplica": [
+  "Me están pegando o amenazando en la calle",
+  "Hay una pelea cerca de mi casa ahora mismo",
+  "Mis vecinos están armando un escándalo en este momento",
+  "Hay una riña y necesito que llegue la Policía",
+  "Alguien me amenaza con agredirme"
+ ],
+ "no_aplica": [
+  "Es violencia dentro de mi familia: ver violencia_intrafamiliar.",
+  "Ya pasó hace días: ver convivencia_ruido_molestias o denuncia_penal.",
+  "Me robaron: ver hurto_celular o denuncia_penal."
+ ],
+ "preguntas": [
+  {
+   "id": "herido",
+   "texto": "¿Hay heridos?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si sí, llamar al 123 y a una ambulancia."
+  },
+  {
+   "id": "familia",
+   "texto": "¿Es alguien de tu familia?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si sí, violencia_intrafamiliar."
+  },
+  {
+   "id": "arma",
+   "texto": "¿Hay armas?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si sí, 123 y mantenerse a salvo; no intervenir."
+  }
+ ],
+ "pasos": [
+  "Si estás en peligro, llama al 123.",
+  "Cuéntales a los policías qué pasa y desde cuándo.",
+  "Los policías pueden atender ahí mismo (proceso verbal inmediato) y pueden imponer comparendo.",
+  "Si hubo lesiones, presenta la querella ante la Fiscalía; si vuelve a pasar, la puerta es la Inspección de Policía."
+ ],
+ "llevar": [
+  "Tu documento de identidad",
+  "Videos o audios si es seguro grabar"
+ ],
+ "costo": "No tiene costo pedir la intervención de la Policía (verificar).",
+ "necesita_abogado": "no",
+ "conciliacion_previa": "No aplica.",
+ "en_linea": null,
+ "normas": [
+  {
+   "norma": "Ley 1801 de 2016",
+   "articulo": "art. 222 (proceso verbal inmediato); arts. 24 a 27 (riñas y agresiones)",
+   "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80538"
+  }
+ ],
+ "menores": "Si quien consulta es menor de edad, no tiene que ir solo con esto a un juez: puede llamar gratis a la línea 141 del ICBF (24 horas) o acudir a la Defensoría de Familia o la Comisaría de Familia, que atienden a niñas, niños y adolescentes (Ley 1098 de 2006).",
+ "tipo_sede": "denuncia_policia",
+ "fuentes": [
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-debo-hacer-si-alguien-me-pega-o-amenaza-con-agredirme.aspx",
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-hacer-si-tengo-conflictos-de-convivencia-con-un-vecino.aspx",
+  "puerta/tabla_rutas.md (equipo, verificada 12-dic-2026)",
+  "front/js/motor/rutas.js (equipo)"
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "id": "custodia_visitas",
+ "titulo": "Custodia y visitas de mis hijos",
+ "puerta": "comisaria_familia",
+ "autoridad": "Comisaría de Familia, Defensoría de Familia (ICBF) o un centro de conciliación",
+ "alternativas": [
+  {
+   "puerta": "centro_conciliacion",
+   "autoridad": "Centro de conciliación o notaría",
+   "cuando": "Para el acuerdo de custodia y visitas; cobran en los privados, gratis en consultorios jurídicos universitarios."
+  },
+  {
+   "puerta": "juez",
+   "autoridad": "Juzgado de Familia del lugar donde vive el niño",
+   "cuando": "Si no hay acuerdo: demanda; para custodia el proceso es de única instancia (LegalApp)."
+  },
+  {
+   "puerta": "icbf_defensoria_familia",
+   "autoridad": "Centro zonal del ICBF / Defensor de Familia",
+   "cuando": "Si el niño está en riesgo o le impiden ver a un padre y quieres que el Estado intervenga."
+  }
+ ],
+ "cuando_aplica": [
+  "Quiero que mis hijos vivan conmigo",
+  "No me dejan ver a mi hijo",
+  "Nos separamos y no nos ponemos de acuerdo en quién cuida a los niños",
+  "Quiero fijar los días de visita"
+ ],
+ "no_aplica": [
+  "Solo quieres cobrar o fijar la cuota de dinero: ver cuota_alimentos (aunque conviene fijarla en el mismo trámite).",
+  "Hay violencia: ver violencia_intrafamiliar.",
+  "Quieres sacar al niño del país: ver permiso_salida_pais_menor."
+ ],
+ "preguntas": [
+  {
+   "id": "acuerdo",
+   "texto": "¿Puedes hablar con la otra persona y llegar a un acuerdo?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ],
+    [
+     "nose",
+     "No sé"
+    ]
+   ],
+   "cambia": "Si sí, basta una conciliación; si no, se va al juez de familia."
+  },
+  {
+   "id": "violencia",
+   "texto": "¿Hay violencia, amenazas o miedo hacia ti o el niño?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ],
+    [
+     "nose",
+     "No sé"
+    ]
+   ],
+   "cambia": "Si sí, primero violencia_intrafamiliar o derechos_menor_icbf."
+  },
+  {
+   "id": "riesgo",
+   "texto": "¿El niño está en riesgo (maltrato, abandono)?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si sí, la puerta es derechos_menor_icbf."
+  }
+ ],
+ "pasos": [
+  "Intenta hablar con la otra persona. Si no se puede, pide una audiencia de conciliación en la Comisaría de Familia, la Defensoría de Familia o un centro de conciliación.",
+  "Lleva los documentos del niño y cuenta qué quieres: con quién vivirá y qué días y horas serán las visitas.",
+  "Si hay acuerdo queda un acta de conciliación; si no, te dan una constancia de no acuerdo.",
+  "Con esa constancia, puedes pedir al Juez de Familia del lugar donde vive el niño que fije custodia y visitas (la Comisaría o la Defensoría pueden orientarte).",
+  "Pide que en el mismo trámite se fijen también la cuota de alimentos, las visitas y el cuidado personal."
+ ],
+ "llevar": [
+  "Documento de identidad",
+  "Registro civil de nacimiento del niño (tarjeta de identidad si es mayor de 7 años)",
+  "Datos y dirección de la otra persona",
+  "Pruebas: certificados escolares, de salud, facturas, mensajes"
+ ],
+ "costo": "Gratis ante Comisaría o Defensoría de Familia; en centros de conciliación privados y notarías se paga según tarifa (verificar valor).",
+ "necesita_abogado": "no",
+ "conciliacion_previa": "Sí: antes de demandar la custodia o las visitas se intenta la conciliación (LegalApp: acta de acuerdo o constancia de no acuerdo). Ley 2220 de 2022 (verificar artículo exacto).",
+ "en_linea": null,
+ "normas": [
+  {
+   "norma": "Constitución Política",
+   "articulo": "art. 44",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFCu%C3%A1l-es-el-procedimiento-para-fijar-la-custodia-de-un-menor.aspx"
+  },
+  {
+   "norma": "Ley 1098 de 2006",
+   "articulo": "art. 23",
+   "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=22106"
+  },
+  {
+   "norma": "Código Civil",
+   "articulo": "arts. 253 y 254",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFCu%C3%A1l-es-el-procedimiento-para-fijar-la-custodia-de-un-menor.aspx"
+  },
+  {
+   "norma": "Ley 2220 de 2022",
+   "articulo": "verificar artículo",
+   "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766"
+  },
+  {
+   "norma": "Código General del Proceso (Ley 1564 de 2012)",
+   "articulo": "verificar artículo del proceso de custodia",
+   "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425"
+  }
+ ],
+ "menores": "Si quien consulta es menor de edad, no tiene que ir solo con esto a un juez: puede llamar gratis a la línea 141 del ICBF (24 horas) o acudir a la Defensoría de Familia o la Comisaría de Familia, que atienden a niñas, niños y adolescentes (Ley 1098 de 2006). Un adolescente tiene derecho a ser escuchado en las decisiones sobre con quién vive.",
+ "tipo_sede": "comisaria_familia",
+ "fuentes": [
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFCu%C3%A1l-es-el-procedimiento-para-fijar-la-custodia-de-un-menor.aspx",
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFA-d%C3%B3nde-puedo-acudir-para-adelantar-la-regulaci%C3%B3n-de-visitas-de-un-menor.aspx",
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Instituciones.aspx"
+ ]
+}

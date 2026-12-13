@@ -1,0 +1,95 @@
+{
+ "id": "reporte_centrales_riesgo",
+ "titulo": "Me reportaron en centrales de riesgo",
+ "puerta": "superintendencia",
+ "autoridad": "La entidad que reportó y, si no responde, la Superintendencia de Industria y Comercio (o Financiera si es entidad financiera: verificar)",
+ "alternativas": [
+  {
+   "puerta": "juez",
+   "autoridad": "Tutela por habeas data",
+   "cuando": "Si la entidad no corrige; verificar requisitos."
+  }
+ ],
+ "cuando_aplica": [
+  "Estoy en Datacrédito y no debo",
+  "Me reportaron sin avisarme",
+  "Pagué y sigo reportado",
+  "Quiero que me quiten el reporte",
+  "Alguien usó mis datos"
+ ],
+ "no_aplica": [
+  "Un problema de cobro del banco: ver queja_banco_entidad_financiera."
+ ],
+ "preguntas": [
+  {
+   "id": "aviso",
+   "texto": "¿Te avisaron antes del reporte?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ],
+    [
+     "nose",
+     "No sé"
+    ]
+   ],
+   "cambia": "Debe haber comunicación escrita previa (LegalApp: 20 días)."
+  },
+  {
+   "id": "pago",
+   "texto": "¿Ya pagaste?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si sí, pide la actualización o eliminación."
+  }
+ ],
+ "pasos": [
+  "Presenta un reclamo directo ante la entidad que te reportó; tiene 15 días hábiles para responder.",
+  "Si no responde, presenta una queja ante la Superintendencia de Industria y Comercio con las pruebas.",
+  "Pide corrección, actualización o eliminación del dato."
+ ],
+ "llevar": [
+  "Documento de identidad",
+  "Soportes de pago",
+  "Respuesta de la entidad"
+ ],
+ "costo": "verificar",
+ "necesita_abogado": "no",
+ "conciliacion_previa": "No aplica.",
+ "en_linea": null,
+ "normas": [
+  {
+   "norma": "Ley 1581 de 2012",
+   "articulo": "habeas data",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-hacer-si-alguien-esta-utilizando-mis-datos-personales-sin-mi-consentimiento-para-vulnerar-mi-buen-nombre-o-par1220-8722.aspx"
+  },
+  {
+   "norma": "Constitución Política",
+   "articulo": "art. 15",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-hacer-si-alguien-esta-utilizando-mis-datos-personales-sin-mi-consentimiento-para-vulnerar-mi-buen-nombre-o-par1220-8722.aspx"
+  },
+  {
+   "norma": "Ley 1266 de 2008",
+   "articulo": "verificar",
+   "url": "verificar"
+  }
+ ],
+ "menores": "Si quien consulta es menor de edad, no tiene que ir solo con esto a un juez: puede llamar gratis a la línea 141 del ICBF (24 horas) o acudir a la Defensoría de Familia o la Comisaría de Familia, que atienden a niñas, niños y adolescentes (Ley 1098 de 2006).",
+ "tipo_sede": "consultorio_juridico",
+ "fuentes": [
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-hacer-si-alguien-esta-utilizando-mis-datos-personales-sin-mi-consentimiento-para-vulnerar-mi-buen-nombre-o-par1220-8722.aspx"
+ ]
+}

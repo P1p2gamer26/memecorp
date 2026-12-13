@@ -1,0 +1,70 @@
+{
+ "id": "conciliacion_extrajudicial",
+ "titulo": "Quiero resolver un conflicto con un acuerdo (conciliación)",
+ "puerta": "centro_conciliacion",
+ "autoridad": "Centro de conciliación, Notaría, Casa de Justicia, conciliador en equidad",
+ "alternativas": [
+  {
+   "puerta": "consultorio_juridico",
+   "autoridad": "Consultorio jurídico",
+   "cuando": "Gratis."
+  }
+ ],
+ "cuando_aplica": [
+  "Quiero llegar a un acuerdo con alguien",
+  "Necesito la constancia de no acuerdo",
+  "Quiero evitar ir a juicio",
+  "Tengo un conflicto civil o comercial",
+  "Quiero conciliar un tema de familia"
+ ],
+ "no_aplica": [
+  "Un tema penal: ver denuncia_penal."
+ ],
+ "preguntas": [
+  {
+   "id": "tema",
+   "texto": "¿Es laboral, de familia o civil?",
+   "opciones": [
+    [
+     "laboral",
+     "Laboral"
+    ],
+    [
+     "familia",
+     "Familia"
+    ],
+    [
+     "civil",
+     "Civil"
+    ]
+   ],
+   "cambia": "Cambia la autoridad."
+  }
+ ],
+ "pasos": [
+  "Presenta la solicitud ante la entidad adecuada.",
+  "Se cita a las partes.",
+  "Si hay acuerdo queda un acta; si no, una constancia."
+ ],
+ "llevar": [
+  "Documento de identidad",
+  "Datos de la otra parte",
+  "Pruebas"
+ ],
+ "costo": "verificar",
+ "necesita_abogado": "no",
+ "conciliacion_previa": "Ley 2220 de 2022.",
+ "en_linea": null,
+ "normas": [
+  {
+   "norma": "Ley 2220 de 2022",
+   "articulo": "verificar",
+   "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766"
+  }
+ ],
+ "menores": "Si quien consulta es menor de edad, no tiene que ir solo con esto a un juez: puede llamar gratis a la línea 141 del ICBF (24 horas) o acudir a la Defensoría de Familia o la Comisaría de Familia, que atienden a niñas, niños y adolescentes (Ley 1098 de 2006).",
+ "tipo_sede": "centro_conciliacion",
+ "fuentes": [
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Como-puedo-presentar-una-solicitud-de-conciliacion.aspx"
+ ]
+}

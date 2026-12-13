@@ -1,1 +1,17 @@
-﻿datos/
+datos/
+
+puerta/modelos/
+puerta/.venv/
+puerta/checkpoints/
+__pycache__/
+.claude/
+
+# secretos locales: nunca subir
+.env
+.env.*
+
+# texto público sin anonimizar: no se sube
+puerta/casos_reales/crudos.jsonl
+
+# datos abiertos de sedes (datos.gov.co, CC BY-SA 4.0): los usa el chat
+!puerta/datos/

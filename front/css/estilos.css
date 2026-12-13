@@ -194,3 +194,7 @@ dialog > * + * { margin-top: 1rem; } dialog h2 { font-size: 1.5rem; font-weight:
 /* Mapa de la comisaría más cercana (solo muestra la sede, no la ubicación de la persona). */
 .cerca__mapa { display: block; width: 100%; height: 260px; border: 0; border-radius: 8px; margin: .5rem 0; }
 .cerca { margin: 1rem 0; }
+/* Chat con modelo: sede en mapa y siguiente paso destacado */
+.mapa { width: 100%; height: 16rem; border: 2px solid var(--linea); border-radius: .75rem; margin-top: .5rem; }
+.siguiente { border-left: .35rem solid var(--azul); padding-left: 1rem; border-radius: 0; }
+.resultado details { margin-top: 1rem; } .resultado summary { cursor: pointer; font-weight: 700; color: var(--azul); }

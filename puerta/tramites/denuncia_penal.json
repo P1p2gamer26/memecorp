@@ -1,0 +1,115 @@
+{
+ "id": "denuncia_penal",
+ "titulo": "Quiero denunciar un delito",
+ "puerta": "fiscalia",
+ "autoridad": "Fiscalía General de la Nación o Policía Nacional",
+ "alternativas": [
+  {
+   "puerta": "policia",
+   "autoridad": "Policía (CAI, estación o ADenunciar)",
+   "cuando": "También reciben la denuncia y la remiten a la Fiscalía."
+  },
+  {
+   "puerta": "policia",
+   "autoridad": "Línea 123",
+   "cuando": "Si el delito está ocurriendo ahora."
+  }
+ ],
+ "cuando_aplica": [
+  "Me robaron, me estafaron o me agredieron y quiero denunciar",
+  "Soy víctima de un delito y no sé dónde ir",
+  "Vi un delito y quiero contarlo a las autoridades",
+  "Alguien me hizo daño y quiero que lo investiguen",
+  "Quiero poner una denuncia o una querella"
+ ],
+ "no_aplica": [
+  "Me robaron el celular: ver hurto_celular.",
+  "Agresión dentro de mi familia: ver violencia_intrafamiliar.",
+  "Es una pelea o ruido sin delito: ver convivencia_rina_ahora o convivencia_ruido_molestias."
+ ],
+ "preguntas": [
+  {
+   "id": "ahora",
+   "texto": "¿Está pasando ahora o hay peligro?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si sí, llamar al 123 primero."
+  },
+  {
+   "id": "querella",
+   "texto": "¿Es un delito donde solo tú, como víctima, puedes iniciar el trámite (por ejemplo, lesiones leves)?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ],
+    [
+     "nose",
+     "No sé"
+    ]
+   ],
+   "cambia": "Si sí, es una querella y tiene plazo de 6 meses."
+  },
+  {
+   "id": "herido",
+   "texto": "¿Necesitas atención médica?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si sí, primero salud y guardar el dictamen."
+  }
+ ],
+ "pasos": [
+  "Si hay peligro ahora, llama al 123.",
+  "Ve a una sede de la Fiscalía o de la Policía, o usa ADenunciar. Puedes contar los hechos hablando o por escrito.",
+  "Cuenta cuándo, dónde y cómo pasó y cómo era la persona; deja constancia del día y la hora.",
+  "Pide el número de seguimiento (SPOA) y guárdalo.",
+  "Si el delito solo se investiga si tú lo pides (querella), hazlo dentro de los 6 meses desde que pasó o lo supiste."
+ ],
+ "llevar": [
+  "Tu documento de identidad",
+  "Descripción detallada de los hechos",
+  "Pruebas (mensajes, fotos, comprobantes, testigos)",
+  "Datos de la persona denunciada, si los tienes"
+ ],
+ "costo": "verificar",
+ "necesita_abogado": "no",
+ "conciliacion_previa": "No aplica a la denuncia; en algunos delitos querellables hay conciliación dentro del proceso penal (verificar).",
+ "en_linea": {
+  "nombre": "ADenunciar (Policía Nacional)",
+  "url": "https://www.policia.gov.co/sistema-nacional-denuncia-virtual-adenunciar"
+ },
+ "normas": [
+  {
+   "norma": "Ley 906 de 2004",
+   "articulo": "art. 67 (deber de denunciar) y art. 74 (delitos que requieren querella)",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Denuncia.aspx"
+  }
+ ],
+ "menores": "Si quien consulta es menor de edad, no tiene que ir solo con esto a un juez: puede llamar gratis a la línea 141 del ICBF (24 horas) o acudir a la Defensoría de Familia o la Comisaría de Familia, que atienden a niñas, niños y adolescentes (Ley 1098 de 2006). Un menor víctima de un delito puede denunciar con un adulto de confianza; la Policía de Infancia y Adolescencia y la Fiscalía atienden estos casos.",
+ "tipo_sede": "fiscalia_ura",
+ "fuentes": [
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Denuncia.aspx",
+  "https://www.policia.gov.co/sistema-nacional-denuncia-virtual-adenunciar",
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Instituciones.aspx"
+ ]
+}

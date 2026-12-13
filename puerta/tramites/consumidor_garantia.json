@@ -1,0 +1,60 @@
+{
+ "id": "consumidor_garantia",
+ "titulo": "Compré algo y no funciona",
+ "puerta": "superintendencia",
+ "autoridad": "Vendedor o fabricante; si no responden, Superintendencia de Industria y Comercio",
+ "alternativas": [],
+ "cuando_aplica": [
+  "Compré un producto dañado",
+  "No me responden la garantía",
+  "La tienda no me devuelve la plata",
+  "Un producto no funciona",
+  "Quiero cambiar algo que compré"
+ ],
+ "no_aplica": [
+  "Problema con un banco: ver queja_banco_entidad_financiera."
+ ],
+ "preguntas": [
+  {
+   "id": "reclamo",
+   "texto": "¿Ya reclamaste al vendedor?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si no, es el primer paso."
+  }
+ ],
+ "pasos": [
+  "Reclama al vendedor o fabricante: reparar, cambiar o devolver el dinero.",
+  "Hazlo por escrito y guarda la prueba.",
+  "Si no responden, presenta el caso ante la SIC."
+ ],
+ "llevar": [
+  "Factura",
+  "El producto",
+  "Documento de identidad"
+ ],
+ "costo": "verificar",
+ "necesita_abogado": "no",
+ "conciliacion_previa": "verificar.",
+ "en_linea": null,
+ "normas": [
+  {
+   "norma": "Ley 1480 de 2011",
+   "articulo": "Estatuto del Consumidor",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/garantia-de-un-producto.aspx"
+  }
+ ],
+ "menores": "Si quien consulta es menor de edad, no tiene que ir solo con esto a un juez: puede llamar gratis a la línea 141 del ICBF (24 horas) o acudir a la Defensoría de Familia o la Comisaría de Familia, que atienden a niñas, niños y adolescentes (Ley 1098 de 2006).",
+ "tipo_sede": null,
+ "fuentes": [
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/garantia-de-un-producto.aspx"
+ ]
+}

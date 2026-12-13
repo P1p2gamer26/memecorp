@@ -1,0 +1,119 @@
+{
+ "id": "despido_o_salarios_no_pagados",
+ "titulo": "Me despidieron o no me pagan el sueldo",
+ "puerta": "inspeccion_trabajo",
+ "autoridad": "Inspección del Trabajo (Ministerio de Trabajo)",
+ "alternativas": [
+  {
+   "puerta": "juez",
+   "autoridad": "Juez laboral (o civil del circuito si no hay)",
+   "cuando": "Para demandar el pago, el reintegro o la indemnización."
+  },
+  {
+   "puerta": "entidad_publica",
+   "autoridad": "Defensoría del Pueblo, personería o Procuraduría",
+   "cuando": "Si en tu municipio no hay inspector del trabajo."
+  }
+ ],
+ "cuando_aplica": [
+  "Mi jefe no me paga el sueldo",
+  "Me despidieron sin explicación",
+  "No me han pagado las prestaciones ni la liquidación",
+  "Me sacaron del trabajo estando incapacitado o enfermo",
+  "No me afilian ni pagan mi seguridad social"
+ ],
+ "no_aplica": [
+  "Mi jefe me trata mal o me acosa: ver acoso_laboral.",
+  "Es un problema de pensión o salud: verificar con la entidad."
+ ],
+ "preguntas": [
+  {
+   "id": "pago",
+   "texto": "¿El problema es que no te pagan o te despidieron?",
+   "opciones": [
+    [
+     "pago",
+     "No me pagan"
+    ],
+    [
+     "despido",
+     "Me despidieron"
+    ]
+   ],
+   "cambia": "Cambia la pretensión: pago o indemnización/reintegro."
+  },
+  {
+   "id": "inspector",
+   "texto": "¿Hay inspector del trabajo en tu municipio?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ],
+    [
+     "nose",
+     "No sé"
+    ]
+   ],
+   "cambia": "Si no, personería o Defensoría del Pueblo."
+  },
+  {
+   "id": "discapacidad",
+   "texto": "¿Estás incapacitado, en condición de discapacidad o embarazada?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si sí, puede haber reintegro especial (verificar)."
+  }
+ ],
+ "pasos": [
+  "Si puedes, pide por escrito o verbalmente el pago a tu empleador (no es obligatorio).",
+  "Presenta una queja ante el Inspector del Trabajo; también puede haber conciliación sobre los derechos negociables.",
+  "Si no hay solución, presenta demanda ante el juez laboral del lugar donde trabajaste.",
+  "Guarda tu contrato, colillas de pago y mensajes."
+ ],
+ "llevar": [
+  "Documento de identidad",
+  "Contrato o prueba de que trabajaste",
+  "Colillas de pago o extractos",
+  "Carta de despido, si la hay"
+ ],
+ "costo": "No tiene costo la queja ante la Inspección (verificar); la demanda: honorarios.",
+ "necesita_abogado": "depende: no para la queja o la conciliación ante inspector; la demanda laboral normalmente sí, verificar.",
+ "conciliacion_previa": "La conciliación laboral es opcional ante inspector del trabajo (Ley 2220 de 2022, verificar si es requisito para tu pretensión).",
+ "en_linea": null,
+ "normas": [
+  {
+   "norma": "Constitución Política",
+   "articulo": "art. 53",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-hacer-si-mi-jefe-no-paga-el-sueldo-o-las-prestaciones-sociales.aspx"
+  },
+  {
+   "norma": "Código Sustantivo del Trabajo",
+   "articulo": "arts. 62, 65 (indemnización por no pago), 249: verificar",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-hacer-si-mi-jefe-no-paga-el-sueldo-o-las-prestaciones-sociales.aspx"
+  },
+  {
+   "norma": "Ley 2220 de 2022",
+   "articulo": "verificar",
+   "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766"
+  }
+ ],
+ "menores": "Si quien consulta es menor de edad, no tiene que ir solo con esto a un juez: puede llamar gratis a la línea 141 del ICBF (24 horas) o acudir a la Defensoría de Familia o la Comisaría de Familia, que atienden a niñas, niños y adolescentes (Ley 1098 de 2006). Los adolescentes pueden trabajar solo con autorización del Inspector del Trabajo y en condiciones especiales (verificar Ley 1098, art. 113).",
+ "tipo_sede": null,
+ "fuentes": [
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-hacer-si-mi-jefe-no-paga-el-sueldo-o-las-prestaciones-sociales.aspx",
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Instituciones.aspx"
+ ]
+}

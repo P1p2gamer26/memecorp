@@ -1,0 +1,116 @@
+{
+ "id": "derechos_menor_icbf",
+ "titulo": "Un niño o adolescente necesita protección",
+ "puerta": "icbf_defensoria_familia",
+ "autoridad": "Defensoría de Familia (ICBF); también Comisaría de Familia o Inspección de Policía",
+ "alternativas": [
+  {
+   "puerta": "fiscalia",
+   "autoridad": "Fiscalía / CAVIF / Policía de Infancia y Adolescencia",
+   "cuando": "Para denunciar maltrato físico."
+  },
+  {
+   "puerta": "policia",
+   "autoridad": "Línea 141 del ICBF (24 horas) o 123",
+   "cuando": "Si hay riesgo inmediato."
+  }
+ ],
+ "cuando_aplica": [
+  "Un niño está siendo maltratado",
+  "Conozco a un menor que está abandonado o en riesgo",
+  "Soy menor y me hacen daño en casa",
+  "Un niño es explotado, lo hacen trabajar o lo reclutan",
+  "Quiero denunciar maltrato infantil"
+ ],
+ "no_aplica": [
+  "Solo es la cuota de alimentos: ver cuota_alimentos.",
+  "Pelea de custodia entre padres sin riesgo: ver custodia_visitas.",
+  "Violencia entre adultos de la familia: ver violencia_intrafamiliar."
+ ],
+ "preguntas": [
+  {
+   "id": "riesgo",
+   "texto": "¿El niño está en peligro ahora?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si sí, 123 o 141."
+  },
+  {
+   "id": "quien",
+   "texto": "¿Quien consulta es el menor?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si sí, 141 directamente."
+  },
+  {
+   "id": "lesion",
+   "texto": "¿Hay lesiones físicas?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si sí, además denuncia ante Fiscalía y valoración de Medicina Legal."
+  }
+ ],
+ "pasos": [
+  "Si está en peligro, llama al 123 o a la línea 141 del ICBF.",
+  "Acude a la Defensoría de Familia, la Comisaría de Familia o la Inspección de Policía y cuenta lo que sabes.",
+  "Si hubo agresión física, denuncia ante la Fiscalía o la Policía de Infancia y Adolescencia.",
+  "La autoridad abre un proceso para restablecer los derechos del menor y puede ordenar medidas."
+ ],
+ "llevar": [
+  "Datos del niño y de las personas con quienes vive",
+  "Descripción de lo ocurrido y fechas",
+  "Pruebas, si las hay"
+ ],
+ "costo": "verificar (gratuito en ICBF según su servicio; confirmar)",
+ "necesita_abogado": "no",
+ "conciliacion_previa": "No aplica.",
+ "en_linea": null,
+ "normas": [
+  {
+   "norma": "Ley 1098 de 2006",
+   "articulo": "art. 96 y ss. (restablecimiento de derechos)",
+   "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=22106"
+  },
+  {
+   "norma": "Ley 1098 de 2006",
+   "articulo": "arts. 17, 18, 39 núm. 9, 43, 44, 45",
+   "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=22106"
+  },
+  {
+   "norma": "Código Penal",
+   "articulo": "art. 229 (violencia intrafamiliar)",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-debo-hacer-si-conozco-a-un-menor-que-es-maltratado.aspx"
+  }
+ ],
+ "menores": "Si quien consulta es menor de edad, no tiene que ir solo con esto a un juez: puede llamar gratis a la línea 141 del ICBF (24 horas) o acudir a la Defensoría de Familia o la Comisaría de Familia, que atienden a niñas, niños y adolescentes (Ley 1098 de 2006). Eres un menor y quieres pedir ayuda: puedes llamar al 141 gratis.",
+ "tipo_sede": "icbf",
+ "fuentes": [
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFC%C3%B3mo-es-el-tr%C3%A1mite-de-un-proceso-de-restablecimiento-de-derechos-de-un-menor-de-edad.aspx",
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-debo-hacer-si-conozco-a-un-menor-que-es-maltratado.aspx",
+  "https://www.icbf.gov.co/"
+ ]
+}

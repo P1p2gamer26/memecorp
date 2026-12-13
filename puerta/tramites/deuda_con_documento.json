@@ -1,0 +1,105 @@
+{
+ "id": "deuda_con_documento",
+ "titulo": "Me deben plata y hay un documento firmado",
+ "puerta": "juez",
+ "autoridad": "Juez civil (proceso ejecutivo); el tipo depende de la cuantía: verificar",
+ "alternativas": [
+  {
+   "puerta": "consultorio_juridico",
+   "autoridad": "Consultorio jurídico o abogado",
+   "cuando": "Para confirmar que el documento sirve como título ejecutivo."
+  },
+  {
+   "puerta": "centro_conciliacion",
+   "autoridad": "Centro de conciliación",
+   "cuando": "Para intentar un acuerdo de pago, aunque no es obligatorio antes del ejecutivo."
+  }
+ ],
+ "cuando_aplica": [
+  "Me firmaron un pagaré o una letra y no me pagan",
+  "Tengo un documento firmado donde dice cuánto me deben",
+  "Presté plata con contrato y ya venció el plazo",
+  "Un cheque me rebotó",
+  "Quiero embargar al que me debe"
+ ],
+ "no_aplica": [
+  "Me deben pero no hay nada firmado: ver deuda_sin_documento.",
+  "La deuda es con un banco o entidad vigilada: ver queja_banco_entidad_financiera."
+ ],
+ "preguntas": [
+  {
+   "id": "documento",
+   "texto": "¿Quien te debe firmó un documento (pagaré, letra, contrato)?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ],
+    [
+     "nose",
+     "No sé"
+    ]
+   ],
+   "cambia": "Si no, la ruta es deuda_sin_documento."
+  },
+  {
+   "id": "vencida",
+   "texto": "¿Ya pasó la fecha de pago?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si no, aún no se puede cobrar por la vía ejecutiva."
+  }
+ ],
+ "pasos": [
+  "Guarda el documento original.",
+  "Pide a un consultorio jurídico o abogado que revise si sirve para cobrar.",
+  "Se presenta la demanda al juez civil del lugar donde vive quien debe.",
+  "Si el juez la acepta, ordena pagar y embarga bienes."
+ ],
+ "llevar": [
+  "El documento firmado, en original",
+  "Comprobantes de lo que ya pagaron",
+  "Mensajes donde cobraste",
+  "Datos de quien debe"
+ ],
+ "costo": "Honorarios del abogado y costas: verificar.",
+ "necesita_abogado": "depende: normalmente sí; en procesos de mínima cuantía la ley permite actuar sin abogado: verificar.",
+ "conciliacion_previa": "No se exige en el proceso ejecutivo (Ley 2220 de 2022, art. 68, que limita el requisito a procesos declarativos).",
+ "en_linea": null,
+ "normas": [
+  {
+   "norma": "Código General del Proceso (Ley 1564 de 2012)",
+   "articulo": "art. 422 (título ejecutivo); arts. 17, 18",
+   "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425"
+  },
+  {
+   "norma": "Ley 2220 de 2022",
+   "articulo": "art. 68",
+   "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766"
+  },
+  {
+   "norma": "Código de Comercio",
+   "articulo": "arts. 621, 712 a 733, 780 a 793 (LegalApp)",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-hacer-para-que-me-paguen-una-deuda.aspx"
+  }
+ ],
+ "menores": "Si quien consulta es menor de edad, no tiene que ir solo con esto a un juez: puede llamar gratis a la línea 141 del ICBF (24 horas) o acudir a la Defensoría de Familia o la Comisaría de Familia, que atienden a niñas, niños y adolescentes (Ley 1098 de 2006). Un menor no demanda por sí solo: lo hace su representante legal.",
+ "tipo_sede": null,
+ "fuentes": [
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-hacer-para-que-me-paguen-una-deuda.aspx",
+  "puerta/tabla_rutas.md (equipo, verificada 12-dic-2026)",
+  "front/js/motor/rutas.js (equipo)"
+ ]
+}

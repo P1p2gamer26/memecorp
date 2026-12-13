@@ -1,0 +1,138 @@
+{
+ "id": "violencia_intrafamiliar",
+ "titulo": "Violencia o amenazas en mi familia",
+ "puerta": "comisaria_familia",
+ "autoridad": "Comisaría de Familia",
+ "alternativas": [
+  {
+   "puerta": "policia",
+   "autoridad": "Policía (línea 123)",
+   "cuando": "Si hay peligro en este momento: llama primero al 123."
+  },
+  {
+   "puerta": "fiscalia",
+   "autoridad": "Fiscalía",
+   "cuando": "Para denunciar el delito de violencia intrafamiliar (Código Penal, art. 229), además o en lugar de la medida de protección."
+  },
+  {
+   "puerta": "juez",
+   "autoridad": "Juez civil o promiscuo municipal",
+   "cuando": "En municipios donde no hay Comisaría de Familia."
+  },
+  {
+   "puerta": "icbf_defensoria_familia",
+   "autoridad": "Defensor de Familia",
+   "cuando": "Si hay niños, niñas o adolescentes involucrados."
+  }
+ ],
+ "cuando_aplica": [
+  "Mi pareja me pega o me amenaza",
+  "Un familiar me maltrata en la casa",
+  "Me gritan, me humillan o me controlan la plata en casa",
+  "Tengo miedo de alguien de mi familia"
+ ],
+ "no_aplica": [
+  "Solo es un problema de dinero para los hijos: ver cuota_alimentos.",
+  "El agresor es un vecino o desconocido: ver convivencia_rina_ahora o denuncia_penal.",
+  "Un niño sufre maltrato y quien consulta no es de la familia: ver derechos_menor_icbf."
+ ],
+ "preguntas": [
+  {
+   "id": "ahora",
+   "texto": "¿Estás en peligro ahora mismo?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si sí, la primera respuesta es llamar al 123; el trámite viene después."
+  },
+  {
+   "id": "hijos",
+   "texto": "¿Hay niños, niñas o adolescentes involucrados?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si sí, también interviene el Defensor de Familia (141)."
+  },
+  {
+   "id": "lesion",
+   "texto": "¿Te hirieron y necesitas atención médica?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si sí, primero atención en salud y 123; guardar el dictamen médico."
+  }
+ ],
+ "pasos": [
+  "Si estás en peligro ahora, llama al 123. Si necesitas hablar antes con alguien, la línea 155 orienta gratis las 24 horas.",
+  "Ve a la Comisaría de Familia y pide una medida de protección. La puede pedir la persona agredida; puede ser verbal o escrita. Hazlo dentro de los 30 días siguientes a los hechos (LegalApp).",
+  "La Comisaría puede dictar medidas provisionales de inmediato (el comisario las puede dictar en hasta cuatro horas hábiles si hay al menos indicios leves) y cita a audiencia en los 10 días siguientes.",
+  "Puedes ir aunque no tengas pruebas a la mano; si las tienes (mensajes, fotos, denuncias previas), llévalas.",
+  "Si quieres, también puedes denunciar el delito ante la Fiscalía."
+ ],
+ "llevar": [
+  "Tu documento de identidad, si lo tienes a mano",
+  "Nombre y dirección de quien te agrede",
+  "Mensajes, fotos, historia clínica o denuncias anteriores, si las tienes",
+  "Si hay niños: sus registros civiles"
+ ],
+ "costo": "No tiene costo ante la Comisaría de Familia (verificar en LegalApp: el campo de costo estaba en blanco en la página leída).",
+ "necesita_abogado": "depende: la persona agredida puede presentar la solicitud ella misma (Ley 294, art. 9); la frase «sin abogado» no está confirmada en el texto de la ley leído: verificar antes de mostrarla.",
+ "conciliacion_previa": "No aplica: no se concilia la violencia; se piden medidas de protección.",
+ "en_linea": null,
+ "normas": [
+  {
+   "norma": "Ley 2126 de 2021",
+   "articulo": "art. 5",
+   "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168066"
+  },
+  {
+   "norma": "Ley 294 de 1996",
+   "articulo": "arts. 4 a 19 (en especial 5, 9 y 11)",
+   "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5387"
+  },
+  {
+   "norma": "Ley 575 de 2000",
+   "articulo": "reforma de la Ley 294",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFC%C3%B3mo-puedo-solicitar-protecci%C3%B3n-en-una-Comisaria-de-Familia.aspx"
+  },
+  {
+   "norma": "Ley 1257 de 2008",
+   "articulo": "arts. 16, 17 y 18",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFC%C3%B3mo-puedo-solicitar-protecci%C3%B3n-en-una-Comisaria-de-Familia.aspx"
+  },
+  {
+   "norma": "Decreto 4799 de 2011",
+   "articulo": "verificar artículos",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFC%C3%B3mo-puedo-solicitar-protecci%C3%B3n-en-una-Comisaria-de-Familia.aspx"
+  }
+ ],
+ "menores": "Si quien consulta es menor de edad, no tiene que ir solo con esto a un juez: puede llamar gratis a la línea 141 del ICBF (24 horas) o acudir a la Defensoría de Familia o la Comisaría de Familia, que atienden a niñas, niños y adolescentes (Ley 1098 de 2006). Si eres menor y sufres violencia en casa, puedes ir tú mismo a la Comisaría de Familia o llamar al 141; el Defensor de Familia puede pedir las medidas.",
+ "tipo_sede": "comisaria_familia",
+ "fuentes": [
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFC%C3%B3mo-puedo-solicitar-protecci%C3%B3n-en-una-Comisaria-de-Familia.aspx",
+  "puerta/tabla_rutas.md (equipo, verificada 12-dic-2026)",
+  "front/js/motor/rutas.js (equipo)",
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Instituciones.aspx"
+ ]
+}

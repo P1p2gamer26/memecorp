@@ -1,0 +1,81 @@
+{
+ "id": "queja_banco_entidad_financiera",
+ "titulo": "Problema con un banco",
+ "puerta": "superintendencia",
+ "autoridad": "Superintendencia Financiera de Colombia",
+ "alternativas": [
+  {
+   "puerta": "juez",
+   "autoridad": "Juez civil",
+   "cuando": "Si lo que quieres es recuperar dinero o una indemnización; la Superintendencia no lo ordena."
+  }
+ ],
+ "cuando_aplica": [
+  "El banco me cobró de más",
+  "Me descontaron plata sin autorización",
+  "Me negaron un reclamo",
+  "Tengo un problema con un crédito",
+  "Me aparece un cobro que no hice"
+ ],
+ "no_aplica": [
+  "Me reportaron en centrales de riesgo: ver reporte_centrales_riesgo.",
+  "Un préstamo entre personas: ver deuda_con_documento."
+ ],
+ "preguntas": [
+  {
+   "id": "reclamo",
+   "texto": "¿Ya reclamaste ante el banco?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si no, primero ante la entidad."
+  },
+  {
+   "id": "devolver",
+   "texto": "¿Quieres que te devuelvan plata?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si sí, la Superintendencia no la ordena; ir a consultorio jurídico."
+  }
+ ],
+ "pasos": [
+  "Reclama ante el banco y guarda el número del reclamo.",
+  "Presenta la queja ante la Superintendencia Financiera.",
+  "Si quieres recuperar dinero, habla con un consultorio jurídico."
+ ],
+ "llevar": [
+  "Soportes de pago o extractos",
+  "Número y respuesta del reclamo",
+  "Documento de identidad"
+ ],
+ "costo": "verificar",
+ "necesita_abogado": "no",
+ "conciliacion_previa": "No aplica a la queja.",
+ "en_linea": {
+  "nombre": "Superintendencia Financiera de Colombia",
+  "url": "https://www.superfinanciera.gov.co"
+ },
+ "normas": [],
+ "menores": "Si quien consulta es menor de edad, no tiene que ir solo con esto a un juez: puede llamar gratis a la línea 141 del ICBF (24 horas) o acudir a la Defensoría de Familia o la Comisaría de Familia, que atienden a niñas, niños y adolescentes (Ley 1098 de 2006).",
+ "tipo_sede": "consultorio_juridico",
+ "fuentes": [
+  "puerta/tabla_rutas.md (equipo, verificada 12-dic-2026)",
+  "front/js/motor/rutas.js (equipo)",
+  "https://www.superfinanciera.gov.co"
+ ]
+}

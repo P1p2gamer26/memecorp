@@ -1,0 +1,236 @@
+[
+ {
+  "tipo": "comisaria_familia",
+  "dataset": "Caracterización de las comisarías de familia en el territorio nacional (MinJusticia, datos.gov.co 7tuu-upb2)",
+  "url_api": "https://www.datos.gov.co/resource/7tuu-upb2.json?$limit=5000",
+  "cobertura": "Nacional (1.249 filas, ~1.018 municipios)",
+  "registros": 1249,
+  "actualizado": "2026-07-09",
+  "campos": {
+   "nombre": "nombre_comisaria",
+   "direccion": "direcci_n_comisara",
+   "municipio": "nombre_1",
+   "departamento": "nombre",
+   "telefono": "telefono_de_contacto",
+   "lat": "latitud_de_ubicaci_n_de_la",
+   "lon": "longitud_de_ubicaci_n_de"
+  },
+  "notas": "Coordenadas SUCIAS: texto con separador de miles (\"4,734,496.00\"), a veces latitud y longitud intercambiadas (\"6307490\" en columna longitud), sin punto decimal. Parseadas en sedes.json: 1.157 de 1.244 con coords válidas; 87 sin coords o descartadas por estar a >4° de la mediana del departamento. Columna extra coordenadas_de_ubicaci_n en DMS. Algunas filas sin dirección (comisarías móviles). Licencia CC BY-SA 4.0."
+ },
+ {
+  "tipo": "casa_justicia",
+  "dataset": "Directorio de Casas de Justicia y Centros de Convivencia Ciudadana (MinJusticia, bmcc-69wd)",
+  "url_api": "https://www.datos.gov.co/resource/bmcc-69wd.json?$limit=5000",
+  "cobertura": "Nacional",
+  "registros": 158,
+  "actualizado": "2026-10-05",
+  "campos": {
+   "nombre": "casa_de_justicia",
+   "direccion": "direcci_n",
+   "municipio": "municipio",
+   "departamento": "departamento",
+   "telefono": "numero_fijo",
+   "lat": null,
+   "lon": null
+  },
+  "notas": "Solo dirección: hay que geocodificar. Extra: correos_institucionales, horario_de_atencion."
+ },
+ {
+  "tipo": "centro_conciliacion",
+  "dataset": "Directorio de Centros de Conciliación, Arbitraje y Amigable Composición (MinJusticia SICAAC, 7p9a-zd9k)",
+  "url_api": "https://www.datos.gov.co/resource/7p9a-zd9k.json?$limit=5000",
+  "cobertura": "Nacional",
+  "registros": 1035,
+  "actualizado": "2026-11-06",
+  "campos": {
+   "nombre": "nombre",
+   "direccion": "direcci_n_centro",
+   "municipio": "ciudad",
+   "departamento": "departamento",
+   "telefono": "tel_fono_centro",
+   "lat": null,
+   "lon": null
+  },
+  "notas": "1.035 filas pero solo ~436 centros distintos (filas repetidas, 459 tras deduplicar por nombre+dirección+ciudad). Solo dirección. Extra: clase_centro (persona jurídica sin ánimo de lucro, universidad, cámara de comercio...), correo_centro. Complemento: Centros de Conciliación de la Policía Nacional jysc-4jm5 (15 filas, solo dirección, última actualización de datos 2022)."
+ },
+ {
+  "tipo": "consultorio_juridico",
+  "dataset": "Directorio Consultorios Jurídicos de las Instituciones de Educación Superior (MinJusticia, 4cym-4b76)",
+  "url_api": "https://www.datos.gov.co/resource/4cym-4b76.json?$limit=5000",
+  "cobertura": "Nacional",
+  "registros": 189,
+  "actualizado": "2026-03-17",
+  "campos": {
+   "nombre": "universidad",
+   "direccion": "direccion",
+   "municipio": "ciudad",
+   "departamento": "departamento",
+   "telefono": "telefono_celular",
+   "lat": null,
+   "lon": null
+  },
+  "notas": "Solo dirección (a veces con la ciudad dentro del texto). Extra: horario_de_atenci_n_del_consultorio_jur_dico, correo. Se omite director_consultorio_jur (nombre de persona)."
+ },
+ {
+  "tipo": "icbf",
+  "dataset": "Georreferenciación de Centros Zonales - ICBF (tkbc-zme7)",
+  "url_api": "https://www.datos.gov.co/resource/tkbc-zme7.json?$limit=5000",
+  "cobertura": "Nacional",
+  "registros": 218,
+  "actualizado": "2026-07-23",
+  "campos": {
+   "nombre": "nombre_centro_zonal",
+   "direccion": "direccion",
+   "municipio": "municipio",
+   "departamento": "departamento",
+   "telefono": "telefono",
+   "lat": "longitud_gd",
+   "lon": "latitud_gd"
+  },
+  "notas": "OJO: columnas con nombre invertido: longitud_gd contiene la LATITUD (-4.22) y latitud_gd la LONGITUD (-69.94). Hay también latitud_gds/longitud_gds en DMS y georreferenciaci_n \"POINT (lat lon)\" (también invertido). 218/218 con coords válidas."
+ },
+ {
+  "tipo": "fiscalia_ura",
+  "dataset": "Directorio de sedes y despachos de la FGN - FeatureServer DirectorioFiscaliaCompleto (ArcGIS Online, Fiscalía)",
+  "url_api": "https://services.arcgis.com/lq8KepGWoqMa93pJ/arcgis/rest/services/DirectorioFiscaliaCompleto/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&resultOffset=0&resultRecordCount=5000&f=json (paginar con resultOffset; maxRecordCount 5000)",
+  "cobertura": "Nacional (656 municipios)",
+  "registros": 5104,
+  "actualizado": "2026 (dataDate del servicio; sin campo de fecha en filas)",
+  "campos": {
+   "nombre": "DESPACHO / UNIDAD / TIPOUNIDAD",
+   "direccion": "DIRECCION",
+   "municipio": "MUNICIPIO",
+   "departamento": "DEPARTAMENTO",
+   "telefono": "TELEFONO",
+   "lat": "LATITUD",
+   "lon": "LONGITUD"
+  },
+  "notas": "5.104 despachos (fiscalías), no sedes: se deduplican por dirección+coords a ~1.590 sedes. TIPOUNIDAD distingue URI (292 despachos), CAIVAS, CAVIF, Unidad Local, URPA, etc. Coordenadas WGS84 limpias en todas las filas. Extra: HORARIO, CORREO (de funcionarios: no usar). Se agregan además 334 salas de recepción de denuncias de Fiscalía del servicio Directorio (ver siguiente entrada)."
+ },
+ {
+  "tipo": "fiscalia_ura",
+  "dataset": "Salas de denuncia (Fiscalía + Policía) - FeatureServer Directorio (ArcGIS Online, app \"Salas de Denuncia cerca de mí\")",
+  "url_api": "https://services.arcgis.com/lq8KepGWoqMa93pJ/arcgis/rest/services/Directorio/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+  "cobertura": "Nacional (567 municipios)",
+  "registros": 789,
+  "actualizado": "2026 (sin campo de fecha)",
+  "campos": {
+   "nombre": "UNIDAD",
+   "direccion": "DIRECCION",
+   "municipio": "MUNICIPIO",
+   "departamento": "DEPARTAMENTO",
+   "telefono": "TELEFONO",
+   "lat": "LATITUD",
+   "lon": "LONGITUD"
+  },
+  "notas": "789 filas: 364 ENTIDAD=FISCALÍA (334 recepción de denuncias + 30 PQRS) y 425 ENTIDAD=POLICÍA (estaciones de Policía donde se recibe denuncia; guardadas en sedes.json como tipo denuncia_policia, filas con SERVICIO=RECEPCIÓN DE DENUNCIAS). Coordenadas limpias. Mejor fuente para \"dónde denunciar\"."
+ },
+ {
+  "tipo": "notaria",
+  "dataset": "Notarías de Bogotá - catastrobogota MapServer sitiosinteres/notarias",
+  "url_api": "https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/sitiosinteres/notarias/MapServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=json",
+  "cobertura": "SOLO Bogotá D.C.",
+  "registros": 80,
+  "actualizado": "sin fecha",
+  "campos": {
+   "nombre": "NOTNOMNOT",
+   "direccion": "NOTDIRECCI",
+   "municipio": null,
+   "departamento": null,
+   "telefono": "NOTTELEFON",
+   "lat": "geometry.y",
+   "lon": "geometry.x"
+  },
+  "notas": "Con coordenadas. Se omite NOTNNOTARI (nombre del notario). NO hay dataset nacional abierto con dirección en datos.gov.co (SNR solo publica estadísticas: pchq-nca4). Directorio nacional de 923 notarías: supernotariado.gov.co (HTML) y el agregador NO oficial notariasdecolombia.com (páginas por municipio, sin API; no se descargó por ser no oficial). Ver también datosabiertos.bogota.gov.co/dataset/notaria."
+ },
+ {
+  "tipo": "inspeccion_policia",
+  "dataset": "Inspecciones de Policía Bogotá - mapas.gobiernobogota.gov.co inspeccionpolicia MapServer/0",
+  "url_api": "https://mapas.gobiernobogota.gov.co/waserver/rest/services/inspeccionpolicia/MapServer/0/query?where=1%3D1&outFields=LOCALIDAD,NOM_INSPECCION,DIRECCION,TELEFONO&outSR=4326&returnGeometry=true&f=json",
+  "cobertura": "SOLO Bogotá D.C.",
+  "registros": 209,
+  "actualizado": "sin fecha",
+  "campos": {
+   "nombre": "NOM_INSPECCION",
+   "direccion": "DIRECCION",
+   "municipio": null,
+   "departamento": null,
+   "telefono": "TELEFONO",
+   "lat": "geometry.y",
+   "lon": "geometry.x"
+  },
+  "notas": "Con coordenadas (geometry). No existe fuente nacional abierta de inspecciones de policía. Solo nombres de inspección, sin nombre del inspector (campo NOMBRE_INSPECTOR omitido). Otros: datos.gov.co fac9-t9r4 (Chía, no es directorio)."
+ },
+ {
+  "tipo": "inspeccion_policia",
+  "dataset": "Oficinas de Atención al Ciudadano Policía Nacional (vqev-tc8j)",
+  "url_api": "https://www.datos.gov.co/resource/vqev-tc8j.json",
+  "cobertura": "Nacional (71 oficinas)",
+  "registros": 71,
+  "actualizado": "2026-08-28",
+  "campos": {
+   "nombre": "mebogmetundecasmepuy",
+   "direccion": "cadaoficinacuentaconsudireccion",
+   "municipio": "bogotacalimedellintunjaibague",
+   "departamento": "boyacasantandercundinamarca",
+   "telefono": null,
+   "lat": null,
+   "lon": null
+  },
+  "notas": "NO son inspecciones de policía (son oficinas de atención al ciudadano de la Policía). Columnas con nombres corruptos. No se incluyó en sedes.json."
+ },
+ {
+  "tipo": "juzgado",
+  "dataset": null,
+  "url_api": null,
+  "cobertura": null,
+  "registros": 0,
+  "actualizado": null,
+  "campos": {
+   "nombre": null,
+   "direccion": null,
+   "municipio": null,
+   "departamento": null,
+   "telefono": null,
+   "lat": null,
+   "lon": null
+  },
+  "notas": "Sin fuente abierta estructurada: ramajudicial.gov.co publica \"Directorio Despachos Judiciales\" por distrito en páginas/PDF con correos y teléfonos, sin API ni coordenadas. Croma tiene rama_judicial_emails_search/by_court (correos, no dirección); no probado."
+ },
+ {
+  "tipo": "conciliador_equidad_juez_paz",
+  "dataset": null,
+  "url_api": null,
+  "cobertura": null,
+  "registros": 0,
+  "actualizado": null,
+  "campos": {
+   "nombre": null,
+   "direccion": null,
+   "municipio": null,
+   "departamento": null,
+   "telefono": null,
+   "lat": null,
+   "lon": null
+  },
+  "notas": "Sin dataset abierto con sedes/direcciones en datos.gov.co (búsqueda \"jueces de paz\" sin resultados útiles). Son personas, no sedes; remitir a la casa de justicia / alcaldía / personería del municipio."
+ },
+ {
+  "tipo": "inspeccion_trabajo",
+  "dataset": null,
+  "url_api": null,
+  "cobertura": "22 direcciones territoriales (solo en página web)",
+  "registros": 0,
+  "actualizado": null,
+  "campos": {
+   "nombre": null,
+   "direccion": null,
+   "municipio": null,
+   "departamento": null,
+   "telefono": null,
+   "lat": null,
+   "lon": null
+  },
+  "notas": "mintrabajo.gov.co/el-ministerio/directorio/direcciones-territoriales lista ~22 direcciones territoriales en HTML dinámico (sin dirección en el scrape). datos.gov.co solo tiene estadísticas (b346-rc9m consultas por dirección territorial: sin direcciones). Recomendado: tabla manual de ~22 filas por departamento."
+ }
+]

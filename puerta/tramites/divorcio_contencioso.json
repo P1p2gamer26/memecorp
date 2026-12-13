@@ -1,0 +1,120 @@
+{
+ "id": "divorcio_contencioso",
+ "titulo": "Divorcio cuando la otra persona no quiere",
+ "puerta": "juez",
+ "autoridad": "Juez de Familia (demanda presentada por un abogado)",
+ "alternativas": [
+  {
+   "puerta": "consultorio_juridico",
+   "autoridad": "Consultorio jurídico de universidad / Defensoría del Pueblo",
+   "cuando": "Para orientación gratis o para que te asignen un abogado si no puedes pagarlo."
+  },
+  {
+   "puerta": "notaria",
+   "autoridad": "Notaría",
+   "cuando": "Solo si la otra persona cambia de opinión y aceptan divorciarse de mutuo acuerdo: ver divorcio_mutuo_acuerdo."
+  }
+ ],
+ "cuando_aplica": [
+  "Me quiero divorciar y mi pareja no quiere",
+  "Mi esposo o esposa se niega a firmar el divorcio",
+  "Quiero separarme y no hay acuerdo",
+  "Me abandonó y quiero el divorcio"
+ ],
+ "no_aplica": [
+  "Los dos quieren divorciarse: ver divorcio_mutuo_acuerdo.",
+  "Hay violencia ahora o peligro: primero la protección, ver violencia_intrafamiliar.",
+  "No hay matrimonio, solo unión libre: ver union_marital_hecho."
+ ],
+ "preguntas": [
+  {
+   "id": "acuerdo",
+   "texto": "¿Está de acuerdo tu pareja en divorciarse?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ],
+    [
+     "nose",
+     "No sé"
+    ]
+   ],
+   "cambia": "Si sí, la ruta es divorcio_mutuo_acuerdo."
+  },
+  {
+   "id": "violencia",
+   "texto": "¿Hay golpes, amenazas o miedo?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si sí, se atiende primero la protección (violencia_intrafamiliar) y se remite a una persona."
+  },
+  {
+   "id": "hijos_menores",
+   "texto": "¿Hay hijos menores de edad?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si sí, el juez fija también custodia y alimentos provisionales."
+  }
+ ],
+ "pasos": [
+  "Si hay peligro, primero protege tu seguridad (ver violencia_intrafamiliar).",
+  "Busca un abogado: la ley exige que la demanda de divorcio la presente un abogado. Si no puedes pagarlo, pide ayuda en un consultorio jurídico.",
+  "El abogado presenta la demanda ante el Juez de Familia con tus documentos y pruebas.",
+  "El juez puede ordenar medidas mientras decide (vivir separados, custodia y alimentos provisionales) y decide el divorcio en sentencia.",
+  "La sentencia se envía al registro civil para que quede anotada."
+ ],
+ "llevar": [
+  "Registro civil de matrimonio",
+  "Registro civil de nacimiento de los hijos menores, si hay",
+  "Poder para el abogado",
+  "Pruebas de la causa del divorcio (mensajes, denuncias, testigos)"
+ ],
+ "costo": "Honorarios del abogado (LegalApp). Costas del proceso: verificar. En consultorios jurídicos universitarios la asesoría es gratuita.",
+ "necesita_abogado": "si",
+ "conciliacion_previa": "verificar: el divorcio por causal toca el estado civil y no se concilia; lo que sí se puede conciliar antes son alimentos, custodia y visitas. Confirmar con la Ley 2220 de 2022 (art. 67-68 sobre requisito de procedibilidad).",
+ "en_linea": null,
+ "normas": [
+  {
+   "norma": "Código Civil",
+   "articulo": "art. 154 (causales de divorcio): verificar",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-debo-hacer-para-divorciarme-cuando-mi-esposa--no-esta-de-acuerdo.aspx"
+  },
+  {
+   "norma": "Código General del Proceso (Ley 1564 de 2012)",
+   "articulo": "verificar artículos del proceso de divorcio",
+   "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425"
+  },
+  {
+   "norma": "Ley 1098 de 2006",
+   "articulo": "art. 111 (alimentos) si hay hijos",
+   "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=22106"
+  }
+ ],
+ "menores": "Si quien consulta es menor de edad, no tiene que ir solo con esto a un juez: puede llamar gratis a la línea 141 del ICBF (24 horas) o acudir a la Defensoría de Familia o la Comisaría de Familia, que atienden a niñas, niños y adolescentes (Ley 1098 de 2006). Cuando el divorcio lo pide una persona menor de edad, sus padres y el Defensor de Familia pueden intervenir (LegalApp).",
+ "tipo_sede": null,
+ "fuentes": [
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-debo-hacer-para-divorciarme-cuando-mi-esposa--no-esta-de-acuerdo.aspx",
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Instituciones.aspx"
+ ]
+}

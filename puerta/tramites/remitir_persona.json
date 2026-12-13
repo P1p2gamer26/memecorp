@@ -1,0 +1,41 @@
+{
+ "id": "remitir_persona",
+ "titulo": "Necesito hablar con una persona",
+ "puerta": "consultorio_juridico",
+ "autoridad": "Una persona que te oriente (consultorio jurídico, Casa de Justicia, Defensoría)",
+ "alternativas": [
+  {
+   "puerta": "entidad_publica",
+   "autoridad": "Defensoría del Pueblo",
+   "cuando": "01 8000 914 814"
+  }
+ ],
+ "cuando_aplica": [
+  "No sé a quién acudir",
+  "Mi caso es complicado",
+  "Tengo varias cosas a la vez",
+  "No entiendo mi situación",
+  "Prefiero que alguien me explique"
+ ],
+ "no_aplica": [],
+ "preguntas": [],
+ "pasos": [
+  "Busca la Casa de Justicia o el consultorio jurídico más cercano.",
+  "Llama a la Defensoría del Pueblo: 01 8000 914 814.",
+  "Cuéntales lo mismo que escribiste aquí."
+ ],
+ "llevar": [
+  "Documento de identidad",
+  "Papeles o mensajes"
+ ],
+ "costo": "Gratis.",
+ "necesita_abogado": "no",
+ "conciliacion_previa": "No aplica.",
+ "en_linea": null,
+ "normas": [],
+ "menores": "Si quien consulta es menor de edad, no tiene que ir solo con esto a un juez: puede llamar gratis a la línea 141 del ICBF (24 horas) o acudir a la Defensoría de Familia o la Comisaría de Familia, que atienden a niñas, niños y adolescentes (Ley 1098 de 2006).",
+ "tipo_sede": "casa_justicia",
+ "fuentes": [
+  "front/js/motor/rutas.js (equipo)"
+ ]
+}

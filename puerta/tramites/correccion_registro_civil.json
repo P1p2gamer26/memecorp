@@ -1,0 +1,59 @@
+{
+ "id": "correccion_registro_civil",
+ "titulo": "Corregir un error en el registro civil",
+ "puerta": "notaria",
+ "autoridad": "Notaría o Registraduría que lo inscribió",
+ "alternativas": [],
+ "cuando_aplica": [
+  "Mi nombre está mal escrito",
+  "Hay un error en mi fecha de nacimiento",
+  "Quiero corregir mi registro civil",
+  "Me equivocaron un dato en el registro",
+  "Necesito cambiar mi nombre"
+ ],
+ "no_aplica": [
+  "Reconocer un hijo: ver reconocimiento_paternidad."
+ ],
+ "preguntas": [
+  {
+   "id": "tipo",
+   "texto": "¿Es un error de ortografía o de datos?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Cambia si basta solicitud o escritura pública."
+  }
+ ],
+ "pasos": [
+  "Presenta la solicitud escrita explicando el error.",
+  "Lleva el registro civil a corregir.",
+  "Si es otro tipo de error, se hace por escritura pública."
+ ],
+ "llevar": [
+  "Registro civil",
+  "Cédula"
+ ],
+ "costo": "verificar",
+ "necesita_abogado": "no",
+ "conciliacion_previa": "No aplica.",
+ "en_linea": null,
+ "normas": [
+  {
+   "norma": "Decreto-ley 1260 de 1970",
+   "articulo": "arts. 88 a 100",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-debo-hacer-para-arreglar-o-corregir-mi-registro-civil.aspx"
+  }
+ ],
+ "menores": "Si quien consulta es menor de edad, no tiene que ir solo con esto a un juez: puede llamar gratis a la línea 141 del ICBF (24 horas) o acudir a la Defensoría de Familia o la Comisaría de Familia, que atienden a niñas, niños y adolescentes (Ley 1098 de 2006).",
+ "tipo_sede": "notaria",
+ "fuentes": [
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-debo-hacer-para-arreglar-o-corregir-mi-registro-civil.aspx"
+ ]
+}

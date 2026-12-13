@@ -9,18 +9,41 @@ async function pedir(ruta, opciones = {}) {
   const corte = new AbortController();
   const reloj = setTimeout(() => corte.abort(), cfg().tiempoMaximoMs || 20000);
   try {
-    const res = await fetch(cfg().api + ruta, { ...opciones, signal: corte.signal, headers: { 'content-type': 'application/json', ...opciones.headers } });
+    const res = await fetch((opciones.base ?? cfg().api) + ruta, { ...opciones, signal: corte.signal, headers: { 'content-type': 'application/json', ...opciones.headers } });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.json();
   } finally { clearTimeout(reloj); }
 }
 
+/** Chat con el modelo local (puerta/chat.py). Sale anonimizado; si falla, null y se usan las reglas. */
+async function conversar(relato, respuestas, ubicacion) {
+  const base = cfg().chat;
+  if (!base) return null;
+  try {
+    const o = await pedir('/v1/chat', { method: 'POST', base, body: JSON.stringify({ mensajes: [{ rol: 'persona', texto: anonimizar(relato) }], respuestas, ubicacion }) });
+    if (o.tipo === 'pregunta' && o.pregunta?.texto && o.pregunta.opciones?.length) return { tipo: 'pregunta', ...o.pregunta, entendimos: o.entendimos, emergencia: o.emergencia, lineas: o.lineas, origen: 'chat' };
+    if (o.tipo === 'respuesta' && o.autoridad) return { ...o, origen: 'chat' };
+  } catch (e) { console.warn('El chat no respondió; se usa el motor local.', e.message); }
+  return null;
+}
+
+/** Sedes cercanas del catálogo del back, por coordenadas o municipio. Nunca se envía el relato. */
+export async function sedesCercanas(tipo, ubicacion) {
+  const q = new URLSearchParams({ tipo, ...Object.fromEntries(Object.entries(ubicacion).filter(([, v]) => v != null && v !== '')) });
+  return (await pedir(`/v1/sedes?${q}`, { base: cfg().chat })).sedes || [];
+}
+
 /** Orienta un relato. El peligro se revisa aquí, antes de salir a la red. */
-export async function orientar(relato, respuestas) {
+export async function orientar(relato, respuestas, ubicacion = {}) {
   const local = reglas(relato, respuestas);
   // Los otros temas se muestran aparte; la ruta principal sigue siendo la del motor.
   const otros = local.tipo === 'respuesta' ? otrosTemas(relato, local.ruta) : [];
-  if (!hayBack() || local.emergencia) return { ...local, origen: 'reglas', otros };
+  // Si el navegador ve peligro, responde aquí con las líneas y el relato no sale a la red.
+  if (local.emergencia) return { ...local, origen: 'reglas', otros };
+  // Sin peligro local, el chat orienta; él mismo revisa el riesgo otra vez con reglas más amplias.
+  const charla = await conversar(relato, respuestas, ubicacion);
+  if (charla) return charla;
+  if (!hayBack()) return { ...local, origen: 'reglas', otros };
   try {
     const o = await pedir('/v1/orientar', { method: 'POST', body: JSON.stringify({ relato: anonimizar(relato), respuestas, preguntar: true }) });
     if (o.tipo === 'pregunta' && o.texto && Array.isArray(o.opciones) && o.opciones.length) return { ...o, origen: 'agente' };

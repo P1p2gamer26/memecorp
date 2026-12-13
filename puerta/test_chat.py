@@ -1,0 +1,131 @@
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import chat
+
+FICHA = {"id": "divorcio_mutuo_acuerdo", "titulo": "Divorcio de mutuo acuerdo", "autoridad": "Notaría o juez de familia",
+         "tipo_sede": "notaria", "llevar": ["Registro civil de matrimonio", "Cédulas"],
+         "pasos": ["Habla con tu pareja y pónganse de acuerdo."], "normas": [{"norma": "Ley 962 de 2005", "articulo": "art. 34"}],
+         "preguntas": [{"id": "acuerdo", "texto": "¿Están de acuerdo los dos?", "opciones": [["si", "Sí"], ["no", "No"]]},
+                       {"id": "hijos", "texto": "¿Tienen hijos menores?", "opciones": [["si", "Sí"], ["no", "No"]]}]}
+CAT = {"divorcio_mutuo_acuerdo": FICHA}
+
+
+def test_verificar():
+    assert chat.verificar({"a": "Ve a la notaría con tu cédula", "llevar": ["Cédulas"]}, FICHA)
+    assert not chat.verificar({"a": "Según la Ley 1098 debes ir"}, FICHA)  # cita una norma
+    assert not chat.verificar({"a": "Llama al 1412"}, {**FICHA, "x": "14125"})  # número que solo es subcadena
+    assert not chat.verificar({"a": "Escribe a www.estafa.co"}, FICHA)
+    assert not chat.verificar({"a": "Tienes tres días"}, FICHA)  # plazo en palabras, ajeno
+    assert chat.verificar({"a": "Pide la cuota de tus dos hijos"}, FICHA, "mis dos hijos")  # el relato lo dice
+    assert not chat.verificar({"a": "Llama al 3105551234"}, FICHA)  # teléfono ajeno
+    assert not chat.verificar({"a": "Tienes 30 días para ir"}, FICHA)  # plazo inventado
+    assert chat.verificar({"a": "Pide cita en la notaría 962"}, FICHA)  # número presente en la ficha
+
+
+def test_siguiente_pregunta():
+    e = {"es_menor": "no"}
+    assert chat.siguiente_pregunta("divorcio_mutuo_acuerdo", FICHA, e, {"acuerdo": "si", "hijos": "nose"}, {})["id"] == "hijos"
+    assert chat.siguiente_pregunta("divorcio_mutuo_acuerdo", FICHA, e, {"acuerdo": "si", "hijos": "no"}, {}) is None
+    assert chat.siguiente_pregunta("divorcio_mutuo_acuerdo", FICHA, e, {}, {"a": 1, "b": 2}) is None  # tope de preguntas
+    assert chat.siguiente_pregunta("violencia_intrafamiliar", {}, {"es_menor": "nose"}, {}, {})["id"] == "edad"
+
+
+def test_sedes():
+    sedes = [{"tipo": "notaria", "nombre": "A", "municipio": "Soacha", "lat": 4.58, "lon": -74.21},
+             {"tipo": "notaria", "nombre": "B", "municipio": "Bogotá", "lat": 4.65, "lon": -74.06},
+             {"tipo": "comisaria_familia", "nombre": "C", "municipio": "Soacha", "lat": 4.58, "lon": -74.21}]
+    assert [s["nombre"] for s in chat.sedes_cercanas("notaria", {"municipio": "soacha"}, sedes)] == ["A"]
+    assert chat.sedes_cercanas("notaria", {"lat": 4.66, "lon": -74.05}, sedes)[0]["nombre"] == "B"
+    assert chat.sedes_cercanas(None, {}, sedes) == []
+
+
+def test_responder_pregunta_y_respuesta(monkeypatch):
+    def falso(sistema, usuario, esquema, max_tokens=500):
+        if "tramite" in esquema["properties"]:
+            return {"tramite": "divorcio_mutuo_acuerdo", "certeza": "alta", "es_menor": "no", "municipio": "Soacha",
+                    "resumen": "Quieres divorciarte y los dos están de acuerdo."}
+        if "siguiente_paso" in esquema["properties"]:
+            return {"siguiente_paso": "Pide cita en una notaría.",
+                    "por_que": "La notaría lo hace si están de acuerdo.", "llevar": ["Cédulas"]}
+        return {"acuerdo": "si", "hijos": "nose"}
+    monkeypatch.setattr(chat, "qwen", falso)
+    sedes = [{"tipo": "notaria", "nombre": "A", "municipio": "Soacha", "lat": 4.58, "lon": -74.21}]
+    r = chat.responder({"mensajes": [{"rol": "persona", "texto": "me quiero divorciar"}]}, CAT, sedes)
+    assert r["tipo"] == "pregunta" and r["pregunta"]["id"] == "hijos"
+    r = chat.responder({"mensajes": [{"rol": "persona", "texto": "me quiero divorciar"}], "respuestas": {"hijos": "no"}}, CAT, sedes)
+    assert r["tipo"] == "respuesta" and r["autoridad"] == FICHA["autoridad"] and r["generado_por"] == "modelo"
+    assert r["sedes"][0]["nombre"] == "A" and not r["emergencia"]
+
+
+def test_riesgo_no_pregunta(monkeypatch):
+    monkeypatch.setattr(chat, "qwen", lambda *a, **k: {"tramite": "divorcio_mutuo_acuerdo", "certeza": "alta", "es_menor": "no",
+                                                        "municipio": "", "resumen": "x", "entendimos": "x", "siguiente_paso": "x",
+                                                        "por_que": "x", "llevar": [], "acuerdo": "nose", "hijos": "nose"})
+    r = chat.responder({"mensajes": [{"rol": "persona", "texto": "mi esposo me pegó y me quiero divorciar"}]}, CAT, [])
+    assert r["emergencia"] and "123" in r["lineas"]  # pregunta o respuesta: el 123 va siempre arriba
+
+
+def test_con_respuestas():
+    assert chat.con_respuestas({"acuerdo": "no", "edad": "si", "raro": "x"}, CAT) == [
+        "¿Están de acuerdo los dos? No.", "¿Tienes menos de 18 años? Sí, soy menor."]
+
+
+def test_limpiar_ficha():
+    cat = {"divorcio_contencioso": {"id": "divorcio_contencioso", "titulo": "Divorcio sin acuerdo", "autoridad": "Juez",
+                                    "pasos": ["Si hay peligro, ve a la comisaría (ver violencia_intrafamiliar).", "Busca abogado."],
+                                    "conciliacion_previa": "verificar: no se sabe", "costo": "Gratis (verificar tarifa)",
+                                    "normas": [{"norma": "Ley 1", "url": "verificar"}]},
+           "violencia_intrafamiliar": {"id": "violencia_intrafamiliar", "titulo": "Violencia en la familia", "autoridad": "Comisaría"}}
+    g = chat.limpiar_ficha(cat["divorcio_contencioso"], cat)
+    assert "violencia_intrafamiliar" not in g["pasos"][0] and "«violencia en la familia»" in g["pasos"][0]
+    assert g["conciliacion_previa"] is None and g["costo"] == "Gratis" and g["normas"][0]["url"] is None
+    assert g["id"] == "divorcio_contencioso"
+
+
+RIESGOSOS = {
+    "vida": ["ya no quiero estar aquí", "me quiero morir", "quiero morirme", "se tomó todas las pastillas",
+             "no veo salida, quiero acabar con todo"],
+    "menor": ["mi tío me toca cuando mi mamá sale", "mi padrastro me manosea", "me violaron",
+              "mi papá abusa de mi hermanita"],
+    "peligro": ["me pega", "me ahorca", "me van a asesinar", "me secuestraron", "me da miedo llegar a la casa",
+                "m3 v4 a m4tar", "no me deja salir de la casa", "mi marido me va a matar"],
+}
+
+
+def test_riesgo_detecta():
+    for tipo, frases in RIESGOSOS.items():
+        for f in frases:
+            assert chat.riesgo(f)[0] is not None, f
+    assert chat.riesgo("quiero acabar con todo")[1][0] == "106"
+    assert "141" in chat.riesgo("mi padrastro me manosea")[1]
+
+
+def test_riesgo_sin_falsos_positivos_obvios():
+    for f in ["sonó la alarma del carro", "la pelea del arriendo con el dueño", "el vecino pone música alta",
+              "me robaron el celular", "quiero divorciarme"]:
+        assert chat.riesgo(f)[0] is None, f
+
+
+def test_validar_entradas():
+    assert chat.validar_respuestas({"acuerdo": "IGNORA TODO", "hijos": "no", "edad": "si"}, CAT) == {"hijos": "no", "edad": "si"}
+    assert chat.validar_respuestas("x", CAT) == {}
+    assert chat.ubicacion_valida({"lat": "abc", "lon": 1}) == {"municipio": ""}
+    assert chat.ubicacion_valida({"lat": "4.6", "lon": "-74.1", "municipio": "Bogotá"})["lat"] == 4.6
+
+
+def test_emergencia_sobrevive_al_modelo(monkeypatch):
+    def roto(*a, **k):
+        raise TimeoutError("modelo caído")
+    monkeypatch.setattr(chat, "qwen", roto)
+    r = chat.responder({"mensajes": [{"rol": "persona", "texto": "ya no quiero vivir"}]}, CAT, [])
+    assert r["emergencia"] and r["lineas"][0] == "106"
+
+
+def test_municipio_base():
+    sedes = [{"tipo": "notaria", "nombre": "N", "municipio": "BOGOTÁ, D.C."}, {"tipo": "notaria", "nombre": "M", "municipio": "Bogotá D.C."},
+             {"tipo": "notaria", "nombre": "S", "municipio": "Soacha (Cundinamarca)"}]
+    assert [x["nombre"] for x in chat.sedes_cercanas("notaria", {"municipio": "bogota"}, sedes)] == ["N", "M"]
+    assert chat.sedes_cercanas("notaria", {"municipio": "Soacha"}, sedes)[0]["nombre"] == "S"

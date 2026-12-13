@@ -1,0 +1,94 @@
+{
+ "id": "deuda_sin_documento",
+ "titulo": "Me deben plata y no hay documento firmado",
+ "puerta": "centro_conciliacion",
+ "autoridad": "Centro de conciliación (luego, si no hay acuerdo, juez civil)",
+ "alternativas": [
+  {
+   "puerta": "conciliador_equidad_juez_paz",
+   "autoridad": "Conciliador en equidad o juez de paz",
+   "cuando": "Si los dos quieren arreglar por las buenas; gratis."
+  },
+  {
+   "puerta": "consultorio_juridico",
+   "autoridad": "Consultorio jurídico universitario",
+   "cuando": "Conciliación gratis y orientación."
+  }
+ ],
+ "cuando_aplica": [
+  "Le presté plata a alguien sin firmar nada",
+  "Me deben y solo tengo mensajes o transferencias",
+  "Fue un préstamo de palabra",
+  "Un amigo o familiar no me devuelve la plata",
+  "Quiero cobrar pero no tengo pagaré"
+ ],
+ "no_aplica": [
+  "Hay un pagaré o documento firmado: ver deuda_con_documento.",
+  "Es un banco: ver queja_banco_entidad_financiera."
+ ],
+ "preguntas": [
+  {
+   "id": "documento",
+   "texto": "¿Quien debe firmó algún documento?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ],
+    [
+     "nose",
+     "No sé"
+    ]
+   ],
+   "cambia": "Si sí, deuda_con_documento."
+  },
+  {
+   "id": "pruebas",
+   "texto": "¿Tienes mensajes, transferencias o testigos?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Sirven como pruebas del préstamo."
+  }
+ ],
+ "pasos": [
+  "Reúne mensajes, transferencias y testigos.",
+  "Solicita la audiencia en un centro de conciliación (en consultorios universitarios es gratis).",
+  "Si llegan a un acuerdo, queda en un acta.",
+  "Si no, pide la constancia de no acuerdo: la necesitas para ir al juez."
+ ],
+ "llevar": [
+  "Tu documento de identidad",
+  "Mensajes, transferencias o testigos",
+  "Dirección o teléfono de quien debe"
+ ],
+ "costo": "Gratis en consultorios jurídicos y conciliadores en equidad; centros privados cobran: verificar.",
+ "necesita_abogado": "no",
+ "conciliacion_previa": "Sí: requisito de procedibilidad para procesos declarativos conciliables (Ley 2220 de 2022, arts. 67 y 68).",
+ "en_linea": null,
+ "normas": [
+  {
+   "norma": "Ley 2220 de 2022",
+   "articulo": "arts. 67 y 68",
+   "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766"
+  }
+ ],
+ "menores": "Si quien consulta es menor de edad, no tiene que ir solo con esto a un juez: puede llamar gratis a la línea 141 del ICBF (24 horas) o acudir a la Defensoría de Familia o la Comisaría de Familia, que atienden a niñas, niños y adolescentes (Ley 1098 de 2006).",
+ "tipo_sede": "centro_conciliacion",
+ "fuentes": [
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Como-puedo-presentar-una-solicitud-de-conciliacion.aspx",
+  "puerta/tabla_rutas.md (equipo, verificada 12-dic-2026)",
+  "front/js/motor/rutas.js (equipo)"
+ ]
+}

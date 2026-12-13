@@ -1,0 +1,123 @@
+{
+ "id": "divorcio_mutuo_acuerdo",
+ "titulo": "Divorcio de mutuo acuerdo",
+ "puerta": "notaria",
+ "autoridad": "Notaría (con un abogado que presente la solicitud)",
+ "alternativas": [
+  {
+   "puerta": "juez",
+   "autoridad": "Juzgado de Familia",
+   "cuando": "Si prefieren o necesitan el trámite ante juez (por ejemplo, si la notaría no lo puede tramitar en su caso). La vía judicial exige abogado."
+  },
+  {
+   "puerta": "centro_conciliacion",
+   "autoridad": "Centro de conciliación / Comisaría de Familia",
+   "cuando": "Solo para acordar custodia, visitas y alimentos de los hijos antes del divorcio; no declara el divorcio."
+  }
+ ],
+ "cuando_aplica": [
+  "Los dos están casados y los dos quieren divorciarse.",
+  "Los dos pueden ponerse de acuerdo (o con un abogado) sobre los hijos y los bienes.",
+  "Es un matrimonio civil o religioso inscrito en el registro civil."
+ ],
+ "no_aplica": [
+  "Uno de los dos no quiere divorciarse: ver divorcio_contencioso.",
+  "Solo quieren dejar de vivir juntos sin divorciarse (separación de cuerpos): verificar con una persona orientadora.",
+  "No están casados, solo viven juntos: ver union_marital_hecho."
+ ],
+ "preguntas": [
+  {
+   "id": "acuerdo",
+   "texto": "¿Están de acuerdo los dos en divorciarse?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si no, la ruta es divorcio_contencioso (juez de familia)."
+  },
+  {
+   "id": "hijos_menores",
+   "texto": "¿Tienen hijos menores de edad?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ]
+   ],
+   "cambia": "Si sí, hay que acordar custodia, visitas y alimentos y se avisa al Defensor de Familia (el trámite tarda más)."
+  },
+  {
+   "id": "bienes",
+   "texto": "¿Tienen bienes que repartir?",
+   "opciones": [
+    [
+     "si",
+     "Sí"
+    ],
+    [
+     "no",
+     "No"
+    ],
+    [
+     "nose",
+     "No sé"
+    ]
+   ],
+   "cambia": "Si sí, se agrega la liquidación de la sociedad conyugal."
+  }
+ ],
+ "pasos": [
+  "Hablen con un abogado: la ley pide que sea un abogado quien presente la solicitud en la notaría.",
+  "Pongan por escrito el acuerdo: el divorcio, y si hay hijos, quién los cuida, las visitas y la cuota de alimentos; si hay bienes, cómo se reparten.",
+  "El abogado presenta la solicitud y los documentos en la notaría que ustedes elijan.",
+  "Si hay hijos menores, la notaría avisa al Defensor de Familia, que tiene 15 días para dar su concepto.",
+  "El notario firma la escritura pública que declara el divorcio y la informa al registro civil. Pide copias para tus trámites."
+ ],
+ "llevar": [
+  "Registro civil de nacimiento de los dos",
+  "Copia del registro civil de matrimonio",
+  "Cédulas de los dos",
+  "Poder para el abogado",
+  "Documento con la petición y el acuerdo de divorcio",
+  "Si hay hijos: registro civil de nacimiento de los hijos, acuerdo de custodia, visitas y cuota de alimentos",
+  "Si hay bienes: acuerdo y liquidación de bienes"
+ ],
+ "costo": "Hay que pagar los honorarios del abogado y los derechos notariales; suben si hay hijos o bienes. Valor exacto: verificar (tarifas de la Superintendencia de Notariado y Registro).",
+ "necesita_abogado": "si",
+ "conciliacion_previa": "No se exige conciliación previa cuando los dos están de acuerdo (el divorcio de mutuo acuerdo se hace directamente en la notaría o ante juez). Verificar en la Ley 2220 de 2022 si el equipo necesita citar artículo.",
+ "en_linea": null,
+ "normas": [
+  {
+   "norma": "Decreto 4436 de 2005",
+   "articulo": "verificar artículos",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Divorcio-ante-Notar%C3%ADa.aspx"
+  },
+  {
+   "norma": "Ley 962 de 2005",
+   "articulo": "art. 34",
+   "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Divorcio-ante-Notar%C3%ADa.aspx"
+  },
+  {
+   "norma": "Código Civil",
+   "articulo": "art. 154 (causales de divorcio; el mutuo acuerdo es una de ellas): verificar",
+   "url": "verificar"
+  }
+ ],
+ "menores": "Si quien consulta es menor de edad, no tiene que ir solo con esto a un juez: puede llamar gratis a la línea 141 del ICBF (24 horas) o acudir a la Defensoría de Familia o la Comisaría de Familia, que atienden a niñas, niños y adolescentes (Ley 1098 de 2006). Si quien se casó o quiere divorciarse es menor de edad, sus padres y el Defensor de Familia pueden intervenir (LegalApp). Los hijos menores de la pareja siempre pasan por el Defensor de Familia dentro del trámite.",
+ "tipo_sede": "notaria",
+ "fuentes": [
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Divorcio-ante-Notar%C3%ADa.aspx",
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-debo-hacer-para-divorciarme-cuando-mi-esposa--no-esta-de-acuerdo.aspx",
+  "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Instituciones.aspx"
+ ]
+}
