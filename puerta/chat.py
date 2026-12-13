@@ -461,7 +461,12 @@ def sedes_cercanas(tipo, ubicacion, sedes, n=3):
     if lat is not None and lon is not None:
         con = [s for s in del_tipo if s.get("lat") is not None and s.get("lon") is not None]
         # shortcut: distancia plana en grados, basta para ordenar sedes cercanas; usar haversine si se mide en km.
-        return sorted(con, key=lambda s: (float(s["lat"]) - lat) ** 2 + (float(s["lon"]) - lon) ** 2)[:n]
+        cerca = lambda xs: sorted(xs, key=lambda s: (float(s["lat"]) - lat) ** 2 + (float(s["lon"]) - lon) ** 2)
+        if con:
+            return cerca(con)[:n]
+        # Tipos sin coordenadas en los datos abiertos (conciliación, consultorios): el municipio de la sede más cercana.
+        todas = cerca(s for s in sedes if s.get("lat") is not None and s.get("lon") is not None)
+        ubicacion = {"municipio": todas[0].get("municipio") if todas else ""}
     m = municipio_base(ubicacion.get("municipio"))
     return [s for s in del_tipo if m and municipio_base(s.get("municipio")).startswith(m)][:n]
 

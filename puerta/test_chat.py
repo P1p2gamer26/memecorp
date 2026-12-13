@@ -245,3 +245,11 @@ def test_seguimiento_opcion_y_plantilla(monkeypatch):
     o = chat.responder({"mensajes": [{"rol": "persona", "texto": "el papá no da plata"}],
                         "seguimiento": {"tramite": t, "texto": "y ahora me amenazó con matarme"}}, cat, [])
     assert o["emergencia"]
+
+
+def test_sedes_sin_coordenadas_usan_municipio_cercano():
+    sedes = [{"tipo": "fiscalia_ura", "nombre": "F", "municipio": "MEDELLÍN", "lat": 6.25, "lon": -75.57},
+             {"tipo": "fiscalia_ura", "nombre": "G", "municipio": "CALI", "lat": 3.4, "lon": -76.5},
+             {"tipo": "centro_conciliacion", "nombre": "C1", "municipio": "Medellín (Antioquia)"},
+             {"tipo": "centro_conciliacion", "nombre": "C2", "municipio": "Cali"}]
+    assert [s["nombre"] for s in chat.sedes_cercanas("centro_conciliacion", {"lat": 6.2, "lon": -75.6}, sedes)] == ["C1"]
