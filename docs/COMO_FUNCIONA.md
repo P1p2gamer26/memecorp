@@ -1,0 +1,103 @@
+# Cómo funciona «¿A qué puerta toco?»
+
+Una persona cuenta su problema con sus palabras. El sistema le dice a qué oficina ir, por qué, qué llevar, qué decir al llegar, qué pasa si le resuelven o no, y le muestra la sede más cercana en el mapa. Todo corre en un solo computador: el modelo de lenguaje, los datos y el sitio. **Orienta, no asesora.**
+
+## Diagrama
+
+```mermaid
+flowchart TD
+    P([Persona en el celular]) -->|cuenta su problema| F
+
+    subgraph Navegador["Navegador (front/)"]
+        F[Chat ¿A qué puerta toco?]
+        G[Ubicación al entrar<br/>redondeada a ~100 m]
+        R[Reglas locales<br/>clasificador.js]
+        A[Anonimizar<br/>quita teléfonos, cédulas, correos]
+        F --> G
+        F --> R
+        R -->|peligro| L1[Líneas 123 / 155 / 141 / 106<br/>el relato no sale a la red]
+        R -->|sin peligro| A
+    end
+
+    A -->|HTTPS| T[Túnel ngrok]
+    T --> S[servidor.mjs<br/>sitio + reenvío /v1]
+    S --> C
+
+    subgraph Back["Este PC (puerta/chat.py)"]
+        C[Orquestador del chat]
+        C --> RG[Riesgo: vida, menor, peligro<br/>antes del modelo]
+        C --> E5[multilingual-e5-base<br/>5 trámites candidatos<br/>4 casos parecidos]
+        E5 --> Q[Qwen3-4B-Instruct local<br/>llama.cpp + Vulkan, GTX 1650<br/>salida JSON con esquema]
+        Q --> CF[Confianza por logprobs<br/>baja → «¿te refieres a…?» o remitir]
+        CF --> PR[Preguntas que faltan<br/>golpes, acuerdo, edad…]
+        PR --> RD[Redacción para alguien sin experiencia<br/>paso a paso, qué decir, qué llevar]
+        RD --> V[Verificador<br/>sin números, leyes ni oficinas<br/>que la ficha no tenga]
+        V --> OP[Todas las opciones en pestañas<br/>cómo va tu caso, qué falta,<br/>si sale bien, si no]
+        C --> SG[Seguimiento<br/>«ya fui y me pidieron otro papel»]
+    end
+
+    subgraph Datos["Datos con fuente"]
+        FI[(30 fichas de trámites<br/>autoridad, normas, pasos, documentos)]
+        SE[(4.571 sedes oficiales<br/>datos.gov.co)]
+        N[(Normas verificadas en SIDN<br/>p. ej. Ley 2220 de 2022)]
+    end
+
+    FI --> C
+    SE --> C
+    N --> FI
+    OP --> F
+    SG --> F
+```
+
+## Lo que usamos por debajo
+
+| Pieza | Qué hace | Dónde |
+|---|---|---|
+| **Qwen3-4B-Instruct-2507** (Q4_K_M, 2,4 GB) | Entiende el relato, elige el trámite entre candidatos, hace las preguntas que faltan y redacta en lenguaje sencillo | `llama.cpp` (Vulkan) en la GTX 1650 de este PC, unidad `memecorp-qwen` |
+| **multilingual-e5-base** | Busca los 5 trámites más parecidos y los 4 casos etiquetados más cercanos como ejemplos | dentro de `puerta/chat.py` |
+| **Capa entrenada (bge-m3 + regresión logística)** | Experimento de clasificador propio: 76 % de acierto de ruta frente a 25–33 % de la base | `puerta/capa_entrenada.py`, [resultados](../puerta/RESULTADOS_CAPA.md) |
+| **Reglas del navegador** | Detectan peligro sin enviar el relato y sugieren ruta cuando están seguras | `front/js/motor/` |
+| **Fichas de trámites** | La autoridad, las normas y los pasos salen de aquí, nunca del modelo | `puerta/tramites/*.json` |
+| **Sedes** | Comisarías, Fiscalía, Policía, ICBF, inspecciones, conciliación, consultorios, casas de justicia, notarías | `puerta/datos/sedes.json` (datos abiertos) |
+| **Croma (SIDN, SUIT)** | Verificar el texto de las normas citadas | consultas durante el desarrollo |
+| **Firecrawl** | Reunir relatos reales anonimizados para probar con casos nunca vistos | `puerta/casos_reales/` |
+| **Verificador** | Rechaza texto del modelo con plazos, cifras, enlaces, leyes u oficinas que la ficha no respalde; entonces usa la plantilla de la ficha | `verificar()` y `autoridades_ok()` en `chat.py` |
+| **systemd de usuario** | Mantiene vivos el modelo, el chat, el sitio y el túnel; límites de memoria para que el kernel no mate al modelo | `memecorp-qwen`, `memecorp-chat`, `memecorp-web`, `memecorp-tunel` |
+| **GitHub Actions + runner en este PC** | Corre las pruebas y, si pasan, publica el sitio | `.github/workflows/deploy.yml` |
+| **ngrok** | Saca el sitio a internet desde este PC | https://starr-priceable-lisha.ngrok-free.dev |
+
+## Resultados medidos
+
+Acierto = la autoridad («puerta») correcta. Meta del reto: 85 %. Medido el 13 de diciembre de 2026 (ronda 5, `puerta/evaluar_chat.py`).
+
+| Conjunto | Casos | Acierto | Con la pregunta «¿te refieres a…?» |
+|---|---|---|---|
+| Casos nuevos | 30 | **97 %** | 97 % |
+| Set de casos del equipo | 50 | **90 %** | 90 % |
+| Casos difíciles (relatos coloquiales) | 20 | **85 %** | 90 % |
+| Ciego: relatos reales nunca vistos | 78 | 68 % | **78 %** |
+| **Total** | **178** | **81 %** (144) | **86 %** (153) |
+
+Otras pruebas que corren en cada cambio:
+
+- 24 pruebas del back (`puerta/test_chat.py`): riesgo y falsos positivos, verificador, preguntas, sedes, seguimiento, emergencia aunque el modelo falle.
+- 9 pruebas de integración del front (`pruebas/integracion.mjs`): un riesgo para la vida no sale a la red, el relato sale sin teléfono, cédula ni correo, entre otras.
+- Evaluación de las reglas (`pruebas/evaluar.mjs --min 0.85`): 100 casos, bloquea el despliegue si baja de 85 %.
+
+Tiempos: entender un caso toma unos 5 s; la respuesta completa, unos 25 s; cada opción extra, de 6 a 15 s. Todo por debajo de los 2 minutos del reto.
+
+**Lo que falta:** el conjunto ciego muestra que con relatos reales el acierto cae; la mayoría de esos errores son remisiones a una persona por no estar seguro, que la pregunta «¿te refieres a…?» recupera en parte. El siguiente paso es un conjunto etiquetado por el consultorio jurídico.
+
+## Cuidados
+
+- **Peligro primero:** el riesgo se revisa en el navegador y en el back, antes del modelo, y las líneas de ayuda salen aunque el modelo falle.
+- **Datos personales:** el relato se anonimiza antes de salir del navegador; el back no escribe relatos en los registros; la ubicación se redondea y no se guarda.
+- **Sin inventos:** autoridad, normas y pasos vienen de fichas con fuente oficial; lo que redacta el modelo pasa por el verificador.
+
+## Correrlo
+
+```bash
+systemctl --user start memecorp-qwen memecorp-chat memecorp-web memecorp-tunel
+```
+
+Más detalle: [PLAN_MODELO.md](../PLAN_MODELO.md) (decisiones y rondas de mejora), [DESPLIEGUE.md](../DESPLIEGUE.md), [arquitectura](ARQUITECTURA.md).

@@ -5,6 +5,15 @@ Prototipo de MemeCorp para el GovTech Hackathon 2026. **No es un sitio oficial d
 - **¿A qué puerta toco?** Cuentas tu problema y te dice a qué autoridad ir, por qué y qué llevar.
 - **Mis procesos al día.** Reúne en una vista las novedades, accesos, solicitudes y audiencias de un abogado.
 
+**Cómo funciona por dentro, diagrama y resultados: [docs/COMO_FUNCIONA.md](docs/COMO_FUNCIONA.md).** En línea: https://starr-priceable-lisha.ngrok-free.dev
+
+| Conjunto | Casos | Acierto de autoridad (modelo local + reglas) |
+|---|---|---|
+| Casos nuevos | 30 | 97 % |
+| Set del equipo | 50 | 90 % |
+| Difíciles | 20 | 85 % (90 % con «¿te refieres a…?») |
+| Relatos reales nunca vistos | 78 | 68 % (78 % con «¿te refieres a…?») |
+
 ## Verlo
 
 Necesitas Node 18 o superior. No hay nada que instalar.
