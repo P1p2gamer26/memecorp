@@ -27,6 +27,7 @@
   "Quiero fijar los días de visita"
  ],
  "no_aplica": [
+  "Si el problema es que no da plata para el niño: ver cuota_alimentos.",
   "Solo quieres cobrar o fijar la cuota de dinero: ver cuota_alimentos (aunque conviene fijarla en el mismo trámite).",
   "Hay violencia: ver violencia_intrafamiliar.",
   "Quieres sacar al niño del país: ver permiso_salida_pais_menor."

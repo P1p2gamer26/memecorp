@@ -48,15 +48,20 @@ EQUIV = {"alimentos_ordinario": "cuota_alimentos", "arriendo_restitucion": "arri
          "convivencia_policia_en_sitio": "convivencia_rina_ahora"}
 
 
+# Etiquetas puestas al día con el catálogo de 30 trámites (archivo aparte; los CSV originales no se tocan).
+ETIQUETAS = {r["id"]: r["tramite"] for r in csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                                                        "etiquetas_catalogo.csv"), encoding="utf-8"))}
+
+
 def esperado(fila, cat):
-    t = fila.get("tramite") or fila["ruta_esperada"]
+    t = ETIQUETAS.get(fila.get("id")) or fila.get("tramite") or fila["ruta_esperada"]
     return t if t in cat or t == chat.REMITIR else EQUIV.get(t, t)
 
 
 def medir(ruta_csv, cat):
     filas = list(csv.DictReader(open(ruta_csv, encoding="utf-8-sig")))
     sug = reglas([f["relato"] for f in filas])
-    ok = ok_puerta = remitidos = 0
+    ok = ok_puerta = remitidos = con_pregunta = 0
     errores, t0, confs = [], time.time(), []
     for f, r in zip(filas, sug):
         esp = esperado(f, cat)
@@ -72,6 +77,10 @@ def medir(ruta_csv, cat):
                 conf = e.get("confianza", 1)
                 confs.append((conf, e["tramite"] == esp))
                 pred = e["tramite"] if conf >= UMBRAL else chat.REMITIR  # como en el chat: manda la confianza medida
+                if pred == chat.REMITIR and esp != chat.REMITIR:
+                    # En el chat, la duda se vuelve «¿tu problema se parece más a cuál de estos?» con 3 opciones.
+                    tres = list(dict.fromkeys([e["tramite"]] + e.get("candidatos", [])))[:3]
+                    con_pregunta += esp in tres
         except Exception as err:
             pred = chat.REMITIR
             print(f"  error: {err}")
@@ -84,6 +93,7 @@ def medir(ruta_csv, cat):
     n = len(filas)
     print(f"\n{os.path.basename(ruta_csv)}: n={n} · trámite {ok}/{n} ({ok / n:.0%}) · puerta {ok_puerta}/{n} "
           f"({ok_puerta / n:.0%}) · remitidos {remitidos} · {(time.time() - t0) / n:.1f} s/caso")
+    print(f"  con la pregunta «¿te refieres a…?»: trámite {ok + con_pregunta}/{n} ({(ok + con_pregunta) / n:.0%})")
     for u in (0.5, 0.6, 0.7, 0.8, 0.9):  # para calibrar el umbral: aciertos vs remitidos por el filtro
         quedan = [ok_ for c, ok_ in confs if c >= u]
         print(f"  umbral {u}: responde {len(quedan)}/{len(confs)}, acierta {sum(quedan)}/{len(quedan) or 1}")

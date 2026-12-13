@@ -1,3 +1,4 @@
+import json
 import os
 import sys
 
@@ -177,3 +178,53 @@ def test_paso_a_paso():
     p = chat.paso_a_paso({"llevar": ["Cédula"], "que_decir": "Vengo a divorciarme", "pasos": ["Firma."]}, FICHA, sedes, False)
     assert p[0].startswith("Alista") and "Notaría 1" in p[1] and "Calle 1" in p[1] and p[2].startswith("Cuando llegues")
     assert chat.paso_a_paso({}, FICHA, [], True)[0].startswith("Si estás en peligro")
+
+
+# ---- Estadística (PLAN_ESTADISTICAS.md) ----
+RELATO = "Vivo en la calle 45 # 12-30 de Soacha y mi esposo no paga la cuota de mi hija Laura"
+SALIDA = {"tipo": "respuesta", "tramite": "cuota_alimentos", "tipo_sede": "comisaria", "tipo_riesgo": None,
+          "es_menor": "no", "certeza": "alta", "remite": False, "generado_por": "modelo", "municipio": "Soacha",
+          "entendimos": RELATO, "texto": {"entendimos": RELATO}, "lat": 4.58, "lon": -74.21,
+          "sedes": [{"nombre": "Comisaría 1", "direccion": "Calle 13 # 7-30", "municipio": "Soacha", "lat": 4.58, "lon": -74.21}]}
+CLAVES = {"hora", "municipio", "tramite", "tipo_sede", "riesgo", "menor", "certeza", "remitido", "preguntas",
+          "eligio_otra", "generado_por", "segundos", "version", "origen"}
+
+
+def test_fila_sin_datos_de_la_persona():
+    from datetime import datetime
+    f = chat.fila_caso(SALIDA, {"edad": "no", "tramite": "cuota_alimentos"}, 4.567, {"soacha"},
+                       datetime(2026, 12, 13, 14, 37, 12))
+    assert set(f) == CLAVES
+    texto = json.dumps(f, ensure_ascii=False)
+    for prohibido in ("calle", "Laura", "esposo", "4.58", "74.21", "Comisaría"):
+        assert prohibido not in texto, prohibido
+    assert f["hora"] == "2026-12-13 14:00:00"  # redondeada a la hora
+    assert (f["municipio"], f["preguntas"], f["eligio_otra"], f["remitido"]) == ("soacha", 1, 1, 0)
+
+
+def test_fila_municipio_fuera_de_lista():
+    f = chat.fila_caso({**SALIDA, "municipio": "calle 45 #12-30", "sedes": []}, {}, 1, {"soacha"})
+    assert f["municipio"] == "sin dato"
+    # sin municipio escrito, se usa el de la sede más cercana (nunca las coordenadas)
+    assert chat.fila_caso({**SALIDA, "municipio": ""}, {}, 1, {"soacha"})["municipio"] == "soacha"
+    # campos del modelo fuera de su lista quedan vacíos
+    assert chat.fila_caso({**SALIDA, "es_menor": "tiene 15 años", "certeza": "x"}, {}, 1, set())["menor"] == ""
+
+
+def test_registrar_sin_config_no_conecta(monkeypatch):
+    monkeypatch.delenv("CLICKHOUSE_URL", raising=False)
+    monkeypatch.delenv("CLICKHOUSE_ESCRIBE", raising=False)
+    monkeypatch.setattr(chat.urllib.request, "urlopen", lambda *a, **k: (_ for _ in ()).throw(AssertionError("conectó")))
+    assert chat.registrar({"x": 1}) is None
+
+
+def test_registrar_falla_sin_romper(monkeypatch):
+    enviados = []
+    def caido(req, timeout):
+        enviados.append((req.full_url, req.data, timeout))
+        raise OSError("caído")
+    monkeypatch.setenv("CLICKHOUSE_URL", "https://ch.ejemplo:8443")
+    monkeypatch.setenv("CLICKHOUSE_ESCRIBE", "u:p")
+    monkeypatch.setattr(chat.urllib.request, "urlopen", caido)
+    chat.registrar({"tramite": "x"}).join(2)
+    assert enviados and "INSERT" in enviados[0][0] and enviados[0][1] == b'{"tramite": "x"}' and enviados[0][2] == 3

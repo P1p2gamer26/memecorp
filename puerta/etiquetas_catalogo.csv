@@ -1,0 +1,12 @@
+id,tramite,razon
+N-20,despido_o_salarios_no_pagados,"Etiquetado con la tabla vieja de 10 rutas (laboral = fuera); el catálogo de 30 trámites lo cubre: Inspección del Trabajo"
+REM-01,despido_o_salarios_no_pagados,"Igual: liquidación no pagada, Inspección del Trabajo"
+N-21,consumidor_garantia,"Producto dañado y almacén que no responde: garantía ante la SIC"
+N-22,tutela_salud,"EPS que no autoriza una cirugía: tutela en salud"
+N-25,sucesion,"Padre fallecido y herederos en desacuerdo: sucesión"
+N-27,custodia_visitas,"No le dejan ver a sus hijos: régimen de visitas"
+REM-05,divorcio_mutuo_acuerdo,"Divorcio sin juez: notaría, si hay mutuo acuerdo"
+ALI-05,cuota_alimentos,"La herramienta no calcula la cuota, pero la autoridad que la fija es la Comisaría o Defensoría de Familia"
+N-09,arriendo_inquilino_derechos,"Habla el arrendatario: la tabla vieja solo tenía la ruta del dueño"
+ARR-03,arriendo_inquilino_derechos,"Habla el arrendatario al que quieren sacar"
+ARR-06,arriendo_inquilino_derechos,"Soy arrendatario: derechos del inquilino"

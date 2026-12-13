@@ -9,16 +9,20 @@ Reparto de trabajo:
 - Autoridad, normas, costo, enlaces y sedes salen del catálogo y de los datos abiertos, nunca del modelo.
 - El verificador descarta el texto del modelo si menciona leyes, artículos o teléfonos que no están en la ficha.
 """
+import base64
 import glob
 import math
 import threading
 import json
 import os
 import re
+import time
 import unicodedata
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import parse_qs
+from datetime import datetime
+from urllib.parse import parse_qs, quote
+from zoneinfo import ZoneInfo
 
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -586,12 +590,60 @@ def _responder(relato, respuestas, peticion, cat, sedes, emergencia, tipo_riesgo
             "fuentes": ficha.get("fuentes", [])}
 
 
+# ---- Estadística: una fila sin datos de la persona por cada respuesta entregada ----------------------
+# Lista blanca: nunca relato, resumen, coordenadas, dirección, IP ni id de sesión (PLAN_ESTADISTICAS.md).
+VERSION = os.environ.get("VERSION_MODELO", "qwen3-4b")
+BOGOTA = ZoneInfo("America/Bogota")
+
+
+def fila_caso(salida, respuestas, segundos, municipios, ahora=None):
+    """La fila que va a ClickHouse. `municipios`: los de sedes.json; cualquier otro texto queda «sin dato»."""
+    ahora = (ahora or datetime.now(BOGOTA)).replace(minute=0, second=0, microsecond=0)  # hora local de Bogotá
+    m = municipio_base(salida.get("municipio")) or municipio_base(((salida.get("sedes") or [{}])[0]).get("municipio"))
+    def de(v, validos):
+        return v if v in validos else ""
+    return {"hora": ahora.strftime("%Y-%m-%d %H:%M:%S"), "municipio": m if m in municipios else "sin dato",
+            "tramite": str(salida.get("tramite") or ""), "tipo_sede": str(salida.get("tipo_sede") or ""),
+            "riesgo": de(salida.get("tipo_riesgo"), LINEAS_RIESGO), "menor": de(salida.get("es_menor"), ("si", "no", "nose")),
+            "certeza": de(salida.get("certeza"), ("alta", "media", "baja")), "remitido": int(bool(salida.get("remite"))),
+            "preguntas": len([k for k in respuestas if k != "tramite"]), "eligio_otra": int("tramite" in respuestas),
+            "generado_por": de(salida.get("generado_por"), ("modelo", "plantilla")), "segundos": round(segundos, 2),
+            "version": VERSION, "origen": os.environ.get("ORIGEN_CASOS", "real")}
+
+
+def registrar(fila):
+    """Envía la fila en un hilo aparte; si ClickHouse falla, la persona igual tiene su respuesta. Sin config, nada."""
+    url, cred = os.environ.get("CLICKHOUSE_URL"), os.environ.get("CLICKHOUSE_ESCRIBE")
+    if not url or not cred:
+        return None
+    def enviar():
+        try:
+            req = urllib.request.Request(url.rstrip("/") + "/?query=" + quote("INSERT INTO casos FORMAT JSONEachRow"),
+                                         json.dumps(fila).encode(),
+                                         {"authorization": "Basic " + base64.b64encode(cred.encode()).decode()})
+            urllib.request.urlopen(req, timeout=3).close()
+        except Exception as err:
+            print(f"estadística no guardada: {type(err).__name__}")
+    hilo = threading.Thread(target=enviar, daemon=True)
+    hilo.start()
+    return hilo
+
+
+def cargar_env(ruta=os.path.join(AQUI, "..", ".env")):
+    """memecorp/.env sin dependencias; lo ya definido en el entorno manda."""
+    if os.path.exists(ruta):
+        for linea in open(ruta, encoding="utf-8"):
+            k, sep, v = linea.strip().partition("=")
+            if sep and k.isidentifier():
+                os.environ.setdefault(k, v)
+
+
 ORIGEN_FRONT = os.environ.get("ORIGEN_FRONT", "http://localhost:4173,http://127.0.0.1:8080,http://localhost:8080")
 OCUPADO = threading.BoundedSemaphore(int(os.environ.get("PEDIDOS_SIMULTANEOS", 2)))  # Qwen atiende de a uno
 
 
 class Manejador(BaseHTTPRequestHandler):
-    cat, sedes = {}, []
+    cat, sedes, municipios = {}, [], set()
 
     def _enviar(self, codigo, datos):
         cuerpo = json.dumps(datos, ensure_ascii=False).encode()
@@ -644,7 +696,12 @@ class Manejador(BaseHTTPRequestHandler):
                 if e["tramite"] in self.cat and not sug:
                     e["confianza"] = round(confianza(rel, self.cat[e["tramite"]]), 3)
                 return self._enviar(200, e)
-            self._enviar(200, responder(peticion, self.cat, self.sedes))
+            t0 = time.monotonic()
+            salida = responder(peticion, self.cat, self.sedes)
+            self._enviar(200, salida)
+            if salida.get("tipo") == "respuesta":
+                registrar(fila_caso(salida, validar_respuestas(peticion.get("respuestas"), self.cat),
+                                    time.monotonic() - t0, self.municipios))
         except Exception as err:
             print(f"error: {type(err).__name__}")  # sin el texto: puede traer el relato
             self._enviar(500, {"error": "no pudimos orientar este caso ahora"})
@@ -656,6 +713,8 @@ class Manejador(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    cargar_env()
     Manejador.cat, Manejador.sedes = cargar_catalogo(), cargar_sedes()
+    Manejador.municipios = {municipio_base(s.get("municipio")) for s in Manejador.sedes} - {""}
     print(f"{len(Manejador.cat)} trámites, {len(Manejador.sedes)} sedes. http://127.0.0.1:8092/v1/chat")
     ThreadingHTTPServer(("127.0.0.1", int(os.environ.get("PUERTO", 8092))), Manejador).serve_forever()
