@@ -8,8 +8,8 @@ Solo texto para decir en voz (≈ 270 palabras, ~2:00 a ritmo calmado). Los corc
 En Colombia, mucha gente con un conflicto cotidiano no sabe a qué puerta tocar. Va a la equivocada, pierde semanas y se rinde.
 
 **[0:12 · Lo que hicimos en campo]**
-Escribimos a un pequeño foro de abogados para saber qué casos llegan más. Alimentos encabeza la lista. Y le pedimos los casos con respuestas ambiguas, los que más confunden a la gente, para probar y afinar la herramienta. Es un foro pequeño: orienta, no generaliza.
-*(Pendiente: reemplazar por cifras reales cuando las tengamos, p. ej. «X de N abogados» y «K preguntas nuevas por sus casos».)*
+Escribimos a un foro de abogados para saber qué casos llegan más. Alimentos encabeza la lista, y sus casos ambiguos son los que hoy usamos para probar la herramienta. Además, validamos muchos de esos casos con los mentores del Track Justicia.
+*(Sin cifras por ahora. Cuando las tengamos: «X de N abogados» y cuántas preguntas o reglas nacieron de sus casos.)*
 
 **[0:30 · Solución]**
 Aquí la persona cuenta su problema como quiera: escrito o con la voz, en cualquier idioma. Un agente extrae solo los hechos. Y el agente no decide nada. Decide un motor de reglas, hechas por nosotros a partir de fuentes oficiales: las APIs de Croma, la Secretaría del Senado y las fuentes que nos dieron los mentores del Track Justicia. Cada regla lleva la ley que la respalda y se versiona a mano. Por eso los mismos hechos siempre dan la misma respuesta. Y si no existe una regla oficial, no inventamos: la persona pasa con un humano.
