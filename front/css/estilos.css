@@ -211,6 +211,16 @@ dialog > * + * { margin-top: 1rem; } dialog h2 { font-size: 1.5rem; font-weight:
 .opcion__btn:hover { background: var(--niebla); }
 .opcion span { color: var(--gris); }
 .opcion__det { padding: 0 1rem 1rem; }
+/* Pestañas de opciones: todas preparadas, se cambian con un toque o con las flechas */
+.pestanas { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .5rem; margin: .5rem 0 0; }
+.pestanas [role="tab"] { text-align: left; background: var(--papel); border: 2px solid var(--linea); border-radius: .75rem .75rem 0 0; padding: .7rem .9rem; min-height: 44px; display: grid; gap: .15rem; cursor: pointer; color: inherit; font: inherit; }
+.pestanas [role="tab"] span { color: var(--gris); font-size: .9rem; }
+.pestanas [role="tab"][aria-selected="true"] { border-color: var(--azul); background: var(--niebla); box-shadow: inset 0 -4px 0 var(--azul); }
+.pestanas [role="tab"]:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+.panel-op { border: 2px solid var(--azul); border-radius: 0 0 .75rem .75rem; padding: 1rem 1.25rem; }
+.panel-op h4, .seguimiento h4 { margin: 1rem 0 .3rem; }
+.estado-caso { background: var(--ambar-f); border-radius: .75rem; padding: .6rem 1rem; margin: .8rem 0; }
+.falta li { margin: .2rem 0; }
 /* Paso a paso para personas sin experiencia: letra grande, números grandes, aire entre pasos */
 .paso-a-paso { background: var(--niebla); border-radius: .75rem; padding: 1rem 1.25rem; }
 .pasos-simples { padding-left: 2rem; display: grid; gap: .9rem; font-size: 1.2rem; line-height: 1.5; }

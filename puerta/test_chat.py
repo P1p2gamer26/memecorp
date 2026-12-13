@@ -253,3 +253,10 @@ def test_sedes_sin_coordenadas_usan_municipio_cercano():
              {"tipo": "centro_conciliacion", "nombre": "C1", "municipio": "Medellín (Antioquia)"},
              {"tipo": "centro_conciliacion", "nombre": "C2", "municipio": "Cali"}]
     assert [s["nombre"] for s in chat.sedes_cercanas("centro_conciliacion", {"lat": 6.2, "lon": -75.6}, sedes)] == ["C1"]
+
+
+def test_sugerida_se_ignora_si_niega_violencia():
+    cat = chat.cargar_catalogo()
+    s = {"ruta": "violencia_intrafamiliar", "certeza": "alta"}
+    assert chat.sugerida_valida(s, cat, "me pega y me amenaza") == "violencia_intrafamiliar"
+    assert chat.sugerida_valida(s, cat, "no le da plata al niño. No hay golpes ni amenazas") is None

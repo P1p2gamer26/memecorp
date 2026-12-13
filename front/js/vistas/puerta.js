@@ -3,7 +3,7 @@ import { orientar, buscarSedes, LOCALIDADES, seguirCaso } from '../servicio.js';
 import { RUTAS, PUERTAS, NORMAS, LINEAS } from '../motor/rutas.js';
 import { cuadro, conectarCuadro } from './cuadro.js';
 import { puerta as dibujo } from './inicio.js';
-import { responderChat, responderSeguimiento } from './respuesta_chat.js';
+import { responderChat, responderSeguimiento, conectarPestanas } from './respuesta_chat.js';
 
 export const titulo = '¿A qué puerta toco?';
 let hilo, caso, inicio;
@@ -63,6 +63,7 @@ function nuevo(relato) {
 /** Deja la caja abajo para seguir la conversación sobre el mismo caso. */
 function seguirConversando() {
   caso.seguir = true;
+  burbuja('<strong>¿Quieres contarme algo más?</strong> Escríbelo aquí abajo. Por ejemplo: «ya fui y me pidieron otro papel» o «se me olvidó decir que…».');
   const z = $('#zona-cuadro');
   z.hidden = false;
   const t = $('textarea', z);
@@ -86,6 +87,21 @@ async function seguimiento(texto, opcion) {
     if (!o.otro_problema) caso.relato += texto ? `\n${texto}` : '';
   }
   seguirConversando();
+}
+
+/** Prepara todas las opciones una tras otra (el modelo atiende de a una) y las va pintando en sus pestañas. */
+async function explorar(nodo, mio) {
+  const listas = new Map();
+  const pintar = conectarPestanas(nodo, listas);
+  for (const t of [...nodo.querySelectorAll('[role="tab"]')]) {
+    const i = Number(t.dataset.opcion);
+    if (listas.has(i)) continue;
+    let o = null;
+    try { o = await seguirCaso(mio.relato, mio.tramite, '', i, ubicacion); } catch { /* la pestaña dice que no se pudo */ }
+    if (mio !== caso) return;
+    listas.set(i, o?.tipo === 'seguimiento' ? o : null);
+    pintar();
+  }
 }
 
 /** La persona eligió otra opción (otro trámite): se pide su detalle sin perder lo ya contado. */
@@ -128,14 +144,8 @@ async function avanzar() {
       if (ev.target.closest('[data-a="otro"]')) { caso = null; hilo.innerHTML = ''; $('#zona-cuadro').hidden = false; $('#relato')?.focus(); }
       const op = ev.target.closest('[data-tramite]');
       if (op) elegir(op.dataset.tramite, op.dataset.titulo);
-      const alt = ev.target.closest('[data-opcion]');
-      if (alt) {
-        burbuja(e(`Quiero ir a: ${alt.dataset.autoridad}. ¿Qué pasa allá?`), 'persona');
-        $('#zona-cuadro').hidden = true;
-        seguimiento('', Number(alt.dataset.opcion));
-      }
     });
-    if (o.tramite && o.tramite !== 'remitir_persona') mio.tramite = o.tramite;
+    if (o.tramite && o.tramite !== 'remitir_persona') { mio.tramite = o.tramite; explorar(nodo, mio); }
     seguirConversando();
     nodo.scrollIntoView({ block: 'start', behavior: quieto() ? 'auto' : 'smooth' });
     $('#res-titulo', nodo)?.focus({ preventScroll: true });

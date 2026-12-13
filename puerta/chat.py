@@ -519,17 +519,21 @@ def primer_paso(ficha, emergencia):
     return (utiles or pasos)[0]
 
 
-def sugerida_valida(s, cat):
+# Las reglas del navegador no entienden negaciones: «no hay golpes» les suena a violencia. Ahí decide el modelo.
+NIEGA_VIOLENCIA = re.compile(r"\b(no|ni|nunca|sin)\b[^.?!]{0,25}\b(golpe\w*|pega\w*|amenaz\w*|violen\w*|maltrat\w*|agred\w*)")
+
+
+def sugerida_valida(s, cat, relato=""):
     """Ruta del motor de reglas del navegador, solo si está segura y no es remitir: esas reglas aciertan casi
     todo en los casos de su tabla, y el modelo cubre lo que queda fuera (divorcio, trabajo, tutela…)."""
-    if not isinstance(s, dict) or s.get("certeza") != "alta":
+    if not isinstance(s, dict) or s.get("certeza") != "alta" or NIEGA_VIOLENCIA.search(normalizar(relato)):
         return None
     t = EQUIV.get(s.get("ruta"), s.get("ruta"))
     return t if t in cat and t != REMITIR else None
 
 
 def _responder(relato, respuestas, peticion, cat, sedes, emergencia, tipo_riesgo, lineas):
-    sugerida = sugerida_valida(peticion.get("sugerida"), cat)
+    sugerida = sugerida_valida(peticion.get("sugerida"), cat, relato)
     # Las respuestas entran al relato: así «no estamos de acuerdo» puede cambiar el trámite (p. ej. a contencioso).
     relato = relato + "".join(f"\n{t}" for t in con_respuestas(respuestas, cat))
     elegido = respuestas.get("tramite") if respuestas.get("tramite") in cat else None
@@ -618,8 +622,9 @@ SEDE_DE = {"comisaria_familia": "comisaria_familia", "inspeccion_policia": "insp
 
 def seguir(relato, pregunta, ficha, opcion):
     """Respuesta corta a una pregunta de seguimiento, o qué pasa si escoge una opción (y si sale bien o no)."""
-    esquema = {"type": "object", "required": ["otro_problema", "respuesta", "pasos", "si_sale_bien", "si_no_sale"],
+    esquema = {"type": "object", "required": ["otro_problema", "respuesta", "pasos", "si_sale_bien", "si_no_sale", "estado", "falta"],
                "properties": {"otro_problema": {"type": "boolean"}, "respuesta": {"type": "string"},
+                              "estado": {"type": "string"}, "falta": {"type": "array", "maxItems": 4, "items": {"type": "string"}},
                               "pasos": {"type": "array", "maxItems": 5, "items": {"type": "string"}},
                               "si_sale_bien": {"type": "string"}, "si_no_sale": {"type": "string"}}}
     base = {k: ficha.get(k) for k in ("titulo", "autoridad", "pasos", "llevar", "alternativas", "conciliacion_previa",
@@ -628,7 +633,10 @@ def seguir(relato, pregunta, ficha, opcion):
                "frases de máximo 15 palabras, sin palabras de abogado. "
                "otro_problema: true solo si la pregunta cuenta un problema distinto que no tiene que ver con la ficha. "
                "respuesta: contesta su pregunta en dos o tres frases. "
-               "pasos: qué hacer ahora, máximo 5, uno por frase. "
+               "pasos: qué hacer en esa oficina, paso a paso en orden (llegar, qué decir, qué entregar, qué te dan), máximo 5. "
+               "estado: en una frase, cómo va su caso según lo que contó (ej.: «Todavía no has ido a ninguna oficina.» "
+               "o «Ya fuiste a la comisaría, pero te pidieron otros papeles.»). "
+               "falta: lo que le falta para terminar, en orden, máximo 4 cosas cortas. "
                "si_sale_bien: qué pasa si en esa oficina le resuelven. "
                "si_no_sale: qué hacer si no le resuelven o le dicen que no (otra oficina de la ficha). "
                "Al documento de identidad dile «cédula», nunca «DNI». "
@@ -637,7 +645,7 @@ def seguir(relato, pregunta, ficha, opcion):
                "No inventes plazos, teléfonos, costos, direcciones, normas ni oficinas que no estén en la ficha.\n"
                "Ficha: " + json.dumps(base, ensure_ascii=False))
     usuario = f"Lo que contó: {relato}\n" + (f"Escogió ir a: {opcion}\n" if opcion else "") + f"Ahora pregunta: {pregunta}"
-    return qwen(sistema, usuario, esquema, 550)
+    return qwen(sistema, usuario, esquema, 750)
 
 
 def responder_seguimiento(relato, seg, peticion, cat, sedes, emergencia, tipo_riesgo, lineas):
@@ -664,7 +672,8 @@ def responder_seguimiento(relato, seg, peticion, cat, sedes, emergencia, tipo_ri
     return {**base, "generado_por": "plantilla",
             "respuesta": (alt or {}).get("cuando") or f"{ficha['autoridad']} es la oficina que te ayuda con esto.",
             "pasos": [x for x in ficha.get("pasos") or [] if not normalizar(x).startswith("si hay peligro")][:4],
-            "si_sale_bien": "", "si_no_sale": "Si no te resuelven, ve a un consultorio jurídico: te orientan gratis."}
+            "si_sale_bien": "", "si_no_sale": "Si no te resuelven, ve a un consultorio jurídico: te orientan gratis.",
+            "estado": "", "falta": []}
 
 
 # ---- Estadística: una fila sin datos de la persona por cada respuesta entregada ----------------------
@@ -837,7 +846,7 @@ class Manejador(BaseHTTPRequestHandler):
                 raise ValueError("cuerpo")
             if self.path == "/v1/entender":  # para evaluar sin cargar otra copia de e5 en memoria
                 rel = str(peticion.get("relato", ""))[:MAX_RELATO]
-                sug = sugerida_valida(peticion.get("sugerida"), self.cat)
+                sug = sugerida_valida(peticion.get("sugerida"), self.cat, rel)
                 e = entender(rel, self.cat, sug)
                 if e["tramite"] in self.cat and not sug:
                     e["confianza"] = round(confianza(rel, self.cat[e["tramite"]]), 3)

@@ -34,32 +34,64 @@ function sedesHtml(sedes, conMapa = true) {
     <p class="menor">Datos abiertos del Estado. Confirma horario antes de ir.</p>`;
 }
 
-// Siempre hay más de una salida: cada opción se puede tocar y el chat explica qué pasa allá, si sale bien y si no.
+// Siempre hay más de una salida. Las opciones van en pestañas y se preparan solas apenas llega la respuesta:
+// para cada una, qué hacer allá paso a paso, si sale bien, si no, cómo va el caso, qué falta y dónde queda.
 function opcionesHtml(o) {
-  const ops = o.opciones || [];
-  if (ops.length < 2) return '';
-  const tarjeta = (x) => {
-    if (x.tipo === 'otro_problema') return `<li class="opcion"><button type="button" class="opcion__btn" data-tramite="${e(x.tramite)}" data-titulo="${e(x.titulo)}"><strong>${e(x.titulo)}</strong><span>${e(x.autoridad)} · también lo contaste. Ver sus pasos</span></button></li>`;
-    const i = x.tipo === 'principal' ? -1 : (o.alternativas || []).findIndex((a) => a.autoridad === x.autoridad);
-    const texto = x.tipo === 'principal' ? `Recomendada: ${x.titulo}.` : (x.cuando || 'Otra puerta posible.');
-    return `<li class="opcion${x.tipo === 'principal' ? ' opcion--principal' : ''}"><button type="button" class="opcion__btn" data-opcion="${i}" data-autoridad="${e(x.autoridad)}"><strong>${e(x.autoridad)}</strong><span>${e(texto)} Toca para saber qué pasa allá.</span></button></li>`;
-  };
-  return `<section><h3>Tienes ${ops.length} opciones</h3><p class="menor">Toca una y te explico qué pasa si vas allá.</p><ul class="opciones-chat">${ops.map(tarjeta).join('')}</ul></section>`;
+  const ops = (o.opciones || []).filter((x) => x.tipo !== 'otro_problema');
+  const otros = (o.opciones || []).filter((x) => x.tipo === 'otro_problema');
+  const idx = (x) => (x.tipo === 'principal' ? -1 : (o.alternativas || []).findIndex((a) => a.autoridad === x.autoridad));
+  const pestanas = ops.length < 2 ? '' : `<section class="explorar"><h3>Tienes ${ops.length} opciones</h3>
+    <p class="menor">Toca cada una para ver qué haces allá, qué pasa si te resuelven o no, y dónde queda.</p>
+    <div role="tablist" class="pestanas" aria-label="Opciones">${ops.map((x, k) => `<button type="button" role="tab" id="tab-op-${k}" aria-controls="panel-op" aria-selected="${k === 0}" tabindex="${k === 0 ? 0 : -1}" data-opcion="${idx(x)}" data-autoridad="${e(x.autoridad)}"><strong>${k === 0 ? 'Recomendada' : `Opción ${k + 1}`}</strong><span>${e(x.autoridad)}</span></button>`).join('')}</div>
+    <div role="tabpanel" id="panel-op" class="panel-op" aria-live="polite" aria-labelledby="tab-op-0"><p>Preparando esta opción…</p></div></section>`;
+  const resto = otros.length ? `<section><h3>También contaste otro problema</h3><ul class="opciones-chat">${otros.map((x) => `<li class="opcion"><button type="button" class="opcion__btn" data-tramite="${e(x.tramite)}" data-titulo="${e(x.titulo)}"><strong>${e(x.titulo)}</strong><span>${e(x.autoridad)} · ver sus pasos</span></button></li>`).join('')}</ul></section>` : '';
+  return pestanas + resto;
 }
 
-/** Respuesta a una pregunta de seguimiento o a una opción elegida: qué hacer, si sale bien, si no, y dónde queda. */
+/** Contenido de una opción o de una respuesta de seguimiento. */
+export function opcionHtml(o) {
+  if (!o) return '<p>No pude preparar esta opción. Toca otra o pregunta abajo.</p>';
+  return `${o.emergencia ? `<p class="urgente"><strong>Si estás en peligro, llama ya:</strong> ${(o.lineas || ['123']).map(linea).join('')}</p>` : ''}
+    <h4>${e(o.autoridad)}</h4>
+    ${o.respuesta ? `<p>${conTel(o.respuesta)}</p>` : ''}
+    ${o.estado || o.falta?.length ? `<div class="estado-caso"><h4>Cómo va tu caso</h4>${o.estado ? `<p>${conTel(o.estado)}</p>` : ''}
+      ${o.falta?.length ? `<p><strong>Lo que falta:</strong></p><ol class="falta">${o.falta.map((x) => `<li>${conTel(x)}</li>`).join('')}</ol>` : ''}</div>` : ''}
+    ${o.pasos?.length ? `<h4>Qué haces allá, paso a paso</h4><ol class="pasos-simples">${o.pasos.map((x) => `<li>${conTel(x)}</li>`).join('')}</ol>` : ''}
+    ${o.si_sale_bien ? `<p><strong>Si te resuelven:</strong> ${conTel(o.si_sale_bien)}</p>` : ''}
+    ${o.si_no_sale ? `<p><strong>Si no te resuelven:</strong> ${conTel(o.si_no_sale)}</p>` : ''}
+    ${o.sedes?.length ? `<h4>Dónde queda la más cercana</h4>${sedesHtml(o.sedes)}` : ''}`;
+}
+
+/** Pinta en el panel la opción elegida (si ya está lista) y conecta las pestañas con flechas del teclado. */
+export function conectarPestanas(nodo, listas) {
+  const tabs = [...nodo.querySelectorAll('[role="tab"]')];
+  const panel = $('#panel-op', nodo);
+  if (!tabs.length) return () => {};
+  const pintar = () => {
+    const t = tabs.find((x) => x.getAttribute('aria-selected') === 'true');
+    const o = listas.get(Number(t.dataset.opcion));
+    panel.setAttribute('aria-labelledby', t.id);
+    panel.innerHTML = o === undefined ? '<p>Preparando esta opción… puede tardar unos segundos.</p>' : opcionHtml(o);
+  };
+  const elegir = (t) => { tabs.forEach((x) => { x.setAttribute('aria-selected', String(x === t)); x.tabIndex = x === t ? 0 : -1; }); pintar(); };
+  tabs.forEach((t, k) => {
+    t.addEventListener('click', () => elegir(t));
+    t.addEventListener('keydown', (ev) => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[ev.key];
+      if (!d) return;
+      const n = tabs[(k + d + tabs.length) % tabs.length];
+      n.focus(); elegir(n);
+    });
+  });
+  pintar();
+  return pintar;
+}
+
+/** Respuesta a una pregunta de seguimiento («ya fui y me dijeron…»). */
 export function responderSeguimiento(o, hilo) {
   const nodo = document.createElement('div');
   nodo.className = 'burbuja burbuja--sistema seguimiento';
-  nodo.innerHTML = `<span class="sr">Sistema: </span>
-    ${o.emergencia ? `<p class="urgente"><strong>Si estás en peligro, llama ya:</strong> ${(o.lineas || ['123']).map(linea).join('')}</p>` : ''}
-    <p><strong>${e(o.autoridad)}</strong></p>
-    ${o.respuesta ? `<p>${conTel(o.respuesta)}</p>` : ''}
-    ${o.pasos?.length ? `<h3>Qué hacer ahora</h3><ol class="pasos-simples">${o.pasos.map((x) => `<li>${conTel(x)}</li>`).join('')}</ol>` : ''}
-    ${o.si_sale_bien ? `<p><strong>Si te resuelven:</strong> ${conTel(o.si_sale_bien)}</p>` : ''}
-    ${o.si_no_sale ? `<p><strong>Si no te resuelven:</strong> ${conTel(o.si_no_sale)}</p>` : ''}
-    ${o.sedes?.length ? `<h3>La más cercana</h3>${sedesHtml(o.sedes)}` : ''}
-    <p class="menor">Es orientación, no asesoría jurídica. Puedes seguir preguntando abajo.</p>`;
+  nodo.innerHTML = `<span class="sr">Sistema: </span>${opcionHtml(o)}<p class="menor">Es orientación, no asesoría jurídica. Puedes seguir preguntando abajo.</p>`;
   hilo.append(nodo);
   return nodo;
 }
