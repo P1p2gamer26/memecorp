@@ -629,6 +629,63 @@ def registrar(fila):
     return hilo
 
 
+MINIMO = 5  # todo grupo con menos casos sale como null («menos de 5»): con pocos casos se puede señalar a alguien
+_N = f"if(count() < {MINIMO}, NULL, count())"
+_VIOL = "riesgo != '' OR tramite IN ('violencia_intrafamiliar', 'derechos_menor_icbf')"
+CONSULTAS = {
+    "resumen": "SELECT count() total, countIf(remitido = 1) remitidos, countIf(riesgo != '') con_riesgo, "
+               "countIf(origen = 'prueba') prueba, uniqIf(municipio, municipio != 'sin dato') municipios, "
+               "toString(min(hora)) desde, toString(max(hora)) hasta FROM casos",
+    "municipios": f"SELECT municipio, {_N} n, if(count() < {MINIMO}, '', topK(1)(tramite)[1]) tramite FROM casos "
+                  "WHERE municipio != 'sin dato' GROUP BY municipio ORDER BY count() DESC",
+    "tramites": f"SELECT tramite, {_N} n, if(count() < {MINIMO}, NULL, round(avg(remitido) * 100)) pct_remitido "
+                "FROM casos GROUP BY tramite ORDER BY count() DESC",
+    "horas": f"SELECT toDayOfWeek(hora) dia, toHour(hora) h, {_N} n, "
+             f"if(countIf({_VIOL}) < {MINIMO}, NULL, countIf({_VIOL})) violencia "
+             "FROM casos GROUP BY dia, h",
+    "riesgo": f"SELECT riesgo, {_N} n FROM casos WHERE riesgo != '' GROUP BY riesgo ORDER BY count() DESC",
+    "sedes_pedidas": f"SELECT municipio, tipo_sede, {_N} n FROM casos WHERE municipio != 'sin dato' AND tipo_sede != '' "
+                     "GROUP BY municipio, tipo_sede HAVING count() >= {MINIMO} ORDER BY count() DESC",
+}
+
+
+def consultar(sql):
+    url, cred = os.environ.get("CLICKHOUSE_URL"), os.environ.get("CLICKHOUSE_LEE")
+    if not url or not cred:
+        raise RuntimeError("sin CLICKHOUSE_LEE")
+    req = urllib.request.Request(url.rstrip("/") + "/?output_format_json_quote_64bit_integers=0",
+                                 (sql.replace("{MINIMO}", str(MINIMO)) + " FORMAT JSON").encode(),
+                                 {"authorization": "Basic " + base64.b64encode(cred.encode()).decode()})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return json.load(r)["data"]
+
+
+def coordenadas(sedes):
+    """Centro de cada municipio según sus sedes. shortcut: el nombre sin departamento choca («la union» hay varias);
+    se toma el departamento con más sedes. Guardar el código DANE en la fila si el mapa necesita precisión."""
+    grupos, nombres = {}, {}
+    for s in sedes:
+        m = municipio_base(s.get("municipio"))
+        nombres.setdefault(m, re.sub(r"\(.*?\)|,.*$|\s+d\.?\s?c\.?$", "", str(s.get("municipio") or ""), flags=re.I).strip().title())
+        if m and s.get("lat") is not None and s.get("lon") is not None:
+            grupos.setdefault(m, {}).setdefault(normalizar(s.get("departamento") or ""), []).append((float(s["lat"]), float(s["lon"])))
+    out = {}
+    for m, deps in grupos.items():
+        pts = max(deps.values(), key=len)
+        out[m] = [round(sum(p[0] for p in pts) / len(pts), 3), round(sum(p[1] for p in pts) / len(pts), 3), nombres[m]]
+    return {**{m: [None, None, n] for m, n in nombres.items() if m}, **out}  # sin coordenadas: solo el nombre
+
+
+def estadisticas(cat, sedes, coords):
+    d = {k: consultar(q) for k, q in CONSULTAS.items()}
+    tiene = {(municipio_base(s.get("municipio")), s.get("tipo")) for s in sedes}
+    d["sin_sede"] = [x for x in d.pop("sedes_pedidas") if (x["municipio"], x["tipo_sede"]) not in tiene][:12]
+    d["coords"] = coords
+    d["titulos"] = {**{t: f["titulo"] for t, f in cat.items()}, REMITIR: "Remitido a una persona"}
+    d["minimo"] = MINIMO
+    return d
+
+
 def cargar_env(ruta=os.path.join(AQUI, "..", ".env")):
     """memecorp/.env sin dependencias; lo ya definido en el entorno manda."""
     if os.path.exists(ruta):
@@ -643,7 +700,7 @@ OCUPADO = threading.BoundedSemaphore(int(os.environ.get("PEDIDOS_SIMULTANEOS", 2
 
 
 class Manejador(BaseHTTPRequestHandler):
-    cat, sedes, municipios = {}, [], set()
+    cat, sedes, municipios, coords, cache = {}, [], set(), {}, (0, None)
 
     def _enviar(self, codigo, datos):
         cuerpo = json.dumps(datos, ensure_ascii=False).encode()
@@ -672,6 +729,16 @@ class Manejador(BaseHTTPRequestHandler):
             except ValueError:
                 return self._enviar(400, {"error": "coordenadas inválidas"})
             return self._enviar(200, {"sedes": sedes_cercanas(p.get("tipo"), ubic, self.sedes, 5)})
+        if ruta == "/v1/estadisticas":
+            hoy = time.time()
+            if hoy - Manejador.cache[0] > 300:  # 5 min: el tablero no necesita más frescura y ClickHouse duerme
+                try:
+                    Manejador.cache = (hoy, estadisticas(self.cat, self.sedes, self.coords))
+                except Exception as err:
+                    print(f"estadísticas no disponibles: {type(err).__name__}")
+                    if not Manejador.cache[1]:
+                        return self._enviar(503, {"error": "estadísticas no disponibles"})
+            return self._enviar(200, Manejador.cache[1])
         self._enviar(404, {"error": "no existe"})
 
     def do_POST(self):
@@ -716,5 +783,6 @@ if __name__ == "__main__":
     cargar_env()
     Manejador.cat, Manejador.sedes = cargar_catalogo(), cargar_sedes()
     Manejador.municipios = {municipio_base(s.get("municipio")) for s in Manejador.sedes} - {""}
+    Manejador.coords = coordenadas(Manejador.sedes)
     print(f"{len(Manejador.cat)} trámites, {len(Manejador.sedes)} sedes. http://127.0.0.1:8092/v1/chat")
     ThreadingHTTPServer(("127.0.0.1", int(os.environ.get("PUERTO", 8092))), Manejador).serve_forever()

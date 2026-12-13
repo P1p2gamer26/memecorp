@@ -7,8 +7,9 @@ const VISTAS = {
   procesos: () => import('./vistas/procesos.js'),
   entrar: () => import('./vistas/entrar.js'),
   transparencia: () => import('./vistas/transparencia.js'),
+  estadisticas: () => import('./vistas/estadisticas.js'),
 };
-const MENU = [['puerta', '¿A qué puerta toco?'], ['procesos', 'Mis procesos al día'], ['transparencia', 'Cómo funciona']];
+const MENU = [['puerta', '¿A qué puerta toco?'], ['procesos', 'Mis procesos al día'], ['estadisticas', 'Estadísticas'], ['transparencia', 'Cómo funciona']];
 
 const ajustes = (() => { try { return JSON.parse(localStorage.getItem('ajustes')) || {}; } catch { return {}; } })();
 const TAM = [100, 112.5, 125, 150];
