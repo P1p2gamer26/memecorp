@@ -39,9 +39,20 @@ function nuevo(relato) {
 
 async function avanzar() {
   const mio = caso;
-  const espera = setTimeout(() => burbuja('Buscando la puerta correcta…').classList.add('espera'), 400);
+  // Espera visible: segundos y, si tarda, las líneas de ayuda por si es urgente.
+  let reloj;
+  const espera = setTimeout(() => {
+    const b = burbuja('<span>Buscando la puerta correcta…</span> <span class="seg" aria-hidden="true"></span>');
+    b.classList.add('espera');
+    const t0 = performance.now();
+    reloj = setInterval(() => {
+      const s = Math.round((performance.now() - t0) / 1000);
+      $('.seg', b).textContent = `${s} s`;
+      if (s === 20) b.insertAdjacentHTML('beforeend', '<p>Está tardando un poco. Si es urgente, llama al <a href="tel:123">123</a>.</p>');
+    }, 1000);
+  }, 400);
   const o = await orientar(mio.relato, mio.respuestas);
-  clearTimeout(espera);
+  clearTimeout(espera); clearInterval(reloj);
   $('.espera', hilo)?.remove();
   if (mio !== caso) return;
   if (o.tipo === 'pregunta') {

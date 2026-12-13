@@ -17,9 +17,26 @@ import chat
 CHAT = os.environ.get("CHAT_URL", "http://127.0.0.1:8092")
 
 
-def entender(relato):
+import subprocess
+
+FRONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "front", "js", "motor", "clasificador.js")
+
+
+def reglas(relatos):
+    """Salida del motor de reglas del navegador para cada relato (lo que el front manda como «sugerida»)."""
+    js = (f"import {{ orientar }} from '{os.path.abspath(FRONT)}';"
+          "let d='';process.stdin.on('data',c=>d+=c).on('end',()=>{"
+          "console.log(JSON.stringify(JSON.parse(d).map(r=>{const o=orientar(r,{});"
+          "return {tipo:o.tipo,ruta:o.ruta,certeza:o.certeza,emergencia:!!o.emergencia};})));});")
+    out = subprocess.run(["node", "--input-type=module", "-e", js], input=json.dumps(relatos), capture_output=True,
+                         text=True, check=True)
+    return json.loads(out.stdout)
+
+
+def entender(relato, sugerida=None):
     """Pasa por el servidor del chat: una sola copia de e5 en RAM (dos copias tumbaron a Qwen por memoria)."""
-    req = urllib.request.Request(f"{CHAT}/v1/entender", json.dumps({"relato": relato}).encode(), {"content-type": "application/json"})
+    req = urllib.request.Request(f"{CHAT}/v1/entender", json.dumps({"relato": relato, "sugerida": sugerida}).encode(),
+                                 {"content-type": "application/json"})
     with urllib.request.urlopen(req, timeout=120) as r:
         return json.load(r)
 
@@ -37,13 +54,21 @@ def esperado(fila, cat):
 
 def medir(ruta_csv, cat):
     filas = list(csv.DictReader(open(ruta_csv, encoding="utf-8-sig")))
+    sug = reglas([f["relato"] for f in filas])
     ok = ok_puerta = remitidos = 0
     errores, t0 = [], time.time()
-    for f in filas:
+    for f, r in zip(filas, sug):
         esp = esperado(f, cat)
         try:
-            e = entender(f["relato"])
-            pred = e["tramite"] if e["certeza"] != "baja" else chat.REMITIR
+            tipo_riesgo, _ = chat.riesgo(f["relato"])
+            s = chat.sugerida_valida(r if r["tipo"] == "respuesta" else None, cat)
+            if tipo_riesgo in ("vida",) or (r["emergencia"] and r["ruta"] == chat.REMITIR):
+                pred = chat.REMITIR  # el front responde con líneas de ayuda y remite
+            elif s:
+                pred = s  # las reglas están seguras: el chat usa esa ruta
+            else:
+                e = entender(f["relato"])
+                pred = e["tramite"] if e["certeza"] != "baja" else chat.REMITIR
         except Exception as err:
             pred = chat.REMITIR
             print(f"  error: {err}")

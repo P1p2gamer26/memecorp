@@ -44,21 +44,6 @@
    "cambia": "Si sí, 123 o 141."
   },
   {
-   "id": "quien",
-   "texto": "¿Quien consulta es el menor?",
-   "opciones": [
-    [
-     "si",
-     "Sí"
-    ],
-    [
-     "no",
-     "No"
-    ]
-   ],
-   "cambia": "Si sí, 141 directamente."
-  },
-  {
    "id": "lesion",
    "texto": "¿Hay lesiones físicas?",
    "opciones": [

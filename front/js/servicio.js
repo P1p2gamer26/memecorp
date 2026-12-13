@@ -16,11 +16,11 @@ async function pedir(ruta, opciones = {}) {
 }
 
 /** Chat con el modelo local (puerta/chat.py). Sale anonimizado; si falla, null y se usan las reglas. */
-async function conversar(relato, respuestas, ubicacion) {
+async function conversar(relato, respuestas, ubicacion, sugerida) {
   const base = cfg().chat;
   if (!base) return null;
   try {
-    const o = await pedir('/v1/chat', { method: 'POST', base, body: JSON.stringify({ mensajes: [{ rol: 'persona', texto: anonimizar(relato) }], respuestas, ubicacion }) });
+    const o = await pedir('/v1/chat', { method: 'POST', base, body: JSON.stringify({ mensajes: [{ rol: 'persona', texto: anonimizar(relato) }], respuestas, ubicacion, sugerida }) });
     if (o.tipo === 'pregunta' && o.pregunta?.texto && o.pregunta.opciones?.length) return { tipo: 'pregunta', ...o.pregunta, entendimos: o.entendimos, emergencia: o.emergencia, lineas: o.lineas, origen: 'chat' };
     if (o.tipo === 'respuesta' && o.autoridad) return { ...o, origen: 'chat' };
   } catch (e) { console.warn('El chat no respondió; se usa el motor local.', e.message); }
@@ -41,7 +41,9 @@ export async function orientar(relato, respuestas, ubicacion = {}) {
   // Si el navegador ve peligro, responde aquí con las líneas y el relato no sale a la red.
   if (local.emergencia) return { ...local, origen: 'reglas', otros };
   // Sin peligro local, el chat orienta; él mismo revisa el riesgo otra vez con reglas más amplias.
-  const charla = await conversar(relato, respuestas, ubicacion);
+  // Las reglas pasan su ruta como sugerencia: si están seguras, el chat la usa y solo explica y ubica.
+  const sugerida = local.tipo === 'respuesta' ? { ruta: local.ruta, certeza: local.certeza } : null;
+  const charla = await conversar(relato, respuestas, ubicacion, sugerida);
   if (charla) return charla;
   if (!hayBack()) return { ...local, origen: 'reglas', otros };
   try {

@@ -24,25 +24,6 @@
  ],
  "preguntas": [
   {
-   "id": "otra_via",
-   "texto": "¿Hay otra autoridad que pueda resolverlo pronto?",
-   "opciones": [
-    [
-     "si",
-     "Sí"
-    ],
-    [
-     "no",
-     "No"
-    ],
-    [
-     "nose",
-     "No sé"
-    ]
-   ],
-   "cambia": "Si sí, primero esa vía (la tutela es subsidiaria: verificar)."
-  },
-  {
    "id": "urgente",
    "texto": "¿Es urgente?",
    "opciones": [
@@ -56,21 +37,6 @@
     ]
    ],
    "cambia": "Si sí, tutela."
-  },
-  {
-   "id": "entidad",
-   "texto": "¿La contra quien es una entidad o un particular?",
-   "opciones": [
-    [
-     "entidad",
-     "Entidad pública"
-    ],
-    [
-     "particular",
-     "Particular"
-    ]
-   ],
-   "cambia": "Cambia a quién se dirige."
   }
  ],
  "pasos": [

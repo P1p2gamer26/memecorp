@@ -55,25 +55,6 @@
     ]
    ],
    "cambia": "Si sí, hay que acordar custodia, visitas y alimentos y se avisa al Defensor de Familia (el trámite tarda más)."
-  },
-  {
-   "id": "bienes",
-   "texto": "¿Tienen bienes que repartir?",
-   "opciones": [
-    [
-     "si",
-     "Sí"
-    ],
-    [
-     "no",
-     "No"
-    ],
-    [
-     "nose",
-     "No sé"
-    ]
-   ],
-   "cambia": "Si sí, se agrega la liquidación de la sociedad conyugal."
   }
  ],
  "pasos": [

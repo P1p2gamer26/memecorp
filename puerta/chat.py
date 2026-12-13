@@ -94,6 +94,9 @@ def limpiar_ficha(f, cat):
         if isinstance(v, str):
             if normalizar(v).startswith("verificar"):
                 return None
+            v = " ".join(x for x in re.split(r"(?<=[.;])\s+", v) if "legalapp" not in normalizar(x))  # notas de fuente
+            if not v:
+                return None
             v = patron.sub(lambda m: f"«{titulos[m.group(1)]}»", v) if patron else v
             v = re.sub(r"\s*\(?\bverificar\b[^.)]*[.)]?", "", v, flags=re.I).strip(" ,;:")
             return v or None
@@ -155,13 +158,23 @@ def candidatos(relato, cat, k=K_CANDIDATOS):
         return list(cat)
 
 
-def entender(relato, cat):
+# Rutas del motor de reglas del navegador -> ids del catálogo.
+EQUIV = {"alimentos_ordinario": "cuota_alimentos", "arriendo_restitucion": "arriendo_propietario_restitucion",
+         "deuda_ejecutiva": "deuda_con_documento", "deuda_declarativa": "deuda_sin_documento",
+         "deuda_entidad_vigilada": "queja_banco_entidad_financiera", "convivencia_inspector": "convivencia_ruido_molestias",
+         "convivencia_policia_en_sitio": "convivencia_rina_ahora"}
+
+
+def entender(relato, cat, sugerida=None):
     cands = candidatos(relato, cat)
+    if sugerida in cat and sugerida not in cands:
+        cands = [sugerida] + cands[:-1]
     lista = "\n".join(f"- {i}: {cat[i]['titulo']}. Aplica: {'; '.join(cat[i].get('cuando_aplica', []))}."
                       + (f" No aplica: {'; '.join(cat[i].get('no_aplica', []))}." if cat[i].get("no_aplica") else "")
                       for i in cands)
     esquema = {"type": "object", "required": ["tramite", "certeza", "es_menor", "municipio", "resumen"],
                "properties": {"tramite": {"type": "string", "enum": cands + [REMITIR]},
+                              "otros_tramites": {"type": "array", "maxItems": 2, "items": {"type": "string", "enum": cands}},
                               "certeza": {"type": "string", "enum": ["alta", "media", "baja"]},
                               "es_menor": {"type": "string", "enum": ["si", "no", "nose"]},
                               "municipio": {"type": "string"},
@@ -171,7 +184,10 @@ def entender(relato, cat):
                "graves sin uno principal, o no hay certeza.\nEntre adivinar y remitir, remite. "
                "es_menor: «si» solo si la persona dice que es menor de edad. municipio: donde vive o está la "
                "persona, vacío si no lo dice. resumen: una o dos frases en tú, con lo que contó, sin nombres. "
-               "En el resumen respeta quién hizo qué: si dice «me debe», la otra persona te debe a ti; si dice "
+               "otros_tramites: solo si cuenta OTRO problema distinto que necesita otra autoridad (p. ej. le deben el sueldo "
+               "Y el papá no da la cuota); si no, lista vacía. "
+               "En el resumen usa solo lo que la persona escribió: no agregues hechos, documentos ni pruebas que no "
+               "mencionó; las líneas de preguntas y respuestas no van al resumen. Respeta quién hizo qué: si dice «me debe», la otra persona te debe a ti; si dice "
                "«le debo», tú le debes. No agregues hechos que no contó.\n"
                "Ejemplo de resumen: «un man me debe 2 millones y me firmó una letra» -> «Una persona te debe 2 "
                "millones y te firmó una letra, pero no te paga.»\n"
@@ -246,8 +262,7 @@ def redactar(relato, entendido, ficha, respuestas):
     sistema = ("Escribes para una persona en Colombia que no sabe de leyes. Usa SOLO la ficha. Tutea, frases cortas. "
                "siguiente_paso: toma el primer paso de la ficha que le aplica a su caso (si un paso es sobre peligro y no "
                "contó peligro, sáltalo) y adáptalo: qué hacer, dónde y con qué, en "
-               "una o dos frases (ej.: «Ve a la Comisaría de Familia de tu municipio y pide una audiencia para fijar la "
-               "cuota de tus dos hijos»). por_que: por qué esa autoridad, en dos frases, sin citar leyes ni números. llevar: elige de la "
+               "una o dos frases, nombrando solo la autoridad de la ficha. por_que: por qué esa autoridad, en dos frases, sin citar leyes ni números. llevar: elige de la "
                "lista solo lo que le aplica según lo que contó. No inventes plazos, teléfonos, costos ni normas.\n"
                "Ficha: " + json.dumps(base, ensure_ascii=False))
     usuario = (f"Relato: {relato}\nResumen: {entendido['resumen']}\n"
@@ -328,11 +343,41 @@ def responder(peticion, cat, sedes):
                 "tramite": REMITIR, "remite": True, "certeza": "baja", "entendimos": "", **REMISION, "sedes": []}
 
 
+AUTORIDADES = re.compile(r"\b(comisari\w*|inspecci\w*|inspector\w*|juez\w*|juzgado\w*|fiscali\w*|notari\w*|policia|"
+                         r"conciliaci\w*|conciliador\w*|icbf|defensori\w*|superintendenci\w*|consultorio\w*|casa de justicia|"
+                         r"personeri\w*|alcaldi\w*|eps)\b")
+
+
+def autoridades_ok(texto, ficha):
+    """El texto libre solo puede nombrar autoridades que la ficha ya nombra (la principal, alternativas o pasos)."""
+    permitido = normalizar(json.dumps({k: ficha.get(k) for k in ("autoridad", "alternativas", "pasos")}, ensure_ascii=False))
+    usadas = {m.group(0)[:6] for m in AUTORIDADES.finditer(normalizar(" ".join(str(v) for v in texto.values())))}
+    return all(u in permitido for u in usadas)
+
+
+def primer_paso(ficha, emergencia):
+    pasos = ficha.get("pasos") or [""]
+    utiles = [x for x in pasos if emergencia or not normalizar(x).startswith("si hay peligro")]
+    return (utiles or pasos)[0]
+
+
+def sugerida_valida(s, cat):
+    """Ruta del motor de reglas del navegador, solo si está segura y no es remitir: esas reglas aciertan casi
+    todo en los casos de su tabla, y el modelo cubre lo que queda fuera (divorcio, trabajo, tutela…)."""
+    if not isinstance(s, dict) or s.get("certeza") != "alta":
+        return None
+    t = EQUIV.get(s.get("ruta"), s.get("ruta"))
+    return t if t in cat and t != REMITIR else None
+
+
 def _responder(relato, respuestas, peticion, cat, sedes, emergencia, tipo_riesgo, lineas):
+    sugerida = sugerida_valida(peticion.get("sugerida"), cat)
     # Las respuestas entran al relato: así «no estamos de acuerdo» puede cambiar el trámite (p. ej. a contencioso).
     relato = relato + "".join(f"\n{t}" for t in con_respuestas(respuestas, cat))
-    e = entender(relato, cat)
-    tramite = e["tramite"]
+    e = entender(relato, cat, sugerida)
+    tramite = sugerida or e["tramite"]
+    if sugerida:
+        e["certeza"] = "alta"
     ficha = cat.get(tramite)
     if respuestas.get("edad") == "si" or e.get("es_menor") == "si":
         e["es_menor"] = "si"
@@ -348,27 +393,33 @@ def _responder(relato, respuestas, peticion, cat, sedes, emergencia, tipo_riesgo
     ubic = ubicacion_valida(peticion.get("ubicacion"))
     if not ubic.get("municipio") and e.get("municipio"):
         ubic = {**ubic, "municipio": e["municipio"]}
+    otros = [{"tramite": o, "titulo": cat[o]["titulo"], "autoridad": cat[o]["autoridad"]}
+             for o in dict.fromkeys(e.get("otros_tramites") or []) if o in cat and o not in (tramite, REMITIR)][:2]
     salida = {"tipo": "respuesta", "emergencia": emergencia, "tipo_riesgo": tipo_riesgo, "lineas": lineas,
               "certeza": e["certeza"], "entendimos": e["resumen"], "es_menor": e.get("es_menor"),
-              "municipio": ubic.get("municipio", "")}
-    if not ficha or e["certeza"] == "baja":
-        return {**salida, "tramite": REMITIR, "remite": True, **REMISION,
+              "municipio": ubic.get("municipio", ""), "otros": otros}
+    if not ficha or tramite == REMITIR or e["certeza"] == "baja":
+        return {**salida, "tramite": REMITIR, "remite": True, **REMISION, "tipo_sede": "consultorio_juridico",
                 "sedes": sedes_cercanas("consultorio_juridico", ubic, sedes) or sedes_cercanas("casa_justicia", ubic, sedes)}
     texto, generado = None, "plantilla"
     try:
         t = redactar(relato, e, ficha, respuestas)
-        if verificar(t, ficha, relato):
+        if verificar(t, ficha, relato) and autoridades_ok(t, ficha):
             texto, generado = {**t, "entendimos": e["resumen"]}, "modelo"
     except Exception as err:  # modelo caído o JSON roto: la ficha sola sigue sirviendo
-        print(f"redactar falló: {err}")
-    texto = texto or {"entendimos": e["resumen"], "siguiente_paso": (ficha.get("pasos") or [""])[0],
-                      "por_que": "", "llevar": ficha.get("llevar") or []}
+        print(f"redactar falló: {type(err).__name__}")
+    texto = texto or {"entendimos": e["resumen"], "siguiente_paso": primer_paso(ficha, emergencia),
+                      "por_que": f"{ficha['autoridad']} es la autoridad que atiende casos como el tuyo.",
+                      "llevar": ficha.get("llevar") or []}
+    concil = ficha.get("conciliacion_previa")
     return {**salida, "tramite": tramite, "titulo": ficha.get("titulo"), "puerta": ficha.get("puerta"),
             "autoridad": ficha["autoridad"], "alternativas": ficha.get("alternativas", []),
             "remite": e["certeza"] != "alta", "texto": texto, "generado_por": generado,
             "pasos": ficha.get("pasos", []), "llevar_todo": ficha.get("llevar", []), "normas": ficha.get("normas", []),
             "costo": ficha.get("costo"), "necesita_abogado": ficha.get("necesita_abogado"),
-            "conciliacion_previa": ficha.get("conciliacion_previa"), "en_linea": ficha.get("en_linea"),
+            # Solo si la conciliación es requisito: «No aplica» suelto confunde (lo vio la evaluadora).
+            "conciliacion_previa": concil if concil and normalizar(concil).startswith("si") else None,
+            "en_linea": ficha.get("en_linea"),
             "menores": ficha.get("menores") if e.get("es_menor") == "si" else None,
             "tipo_sede": ficha.get("tipo_sede"), "sedes": sedes_cercanas(ficha.get("tipo_sede"), ubic, sedes),
             "fuentes": ficha.get("fuentes", [])}

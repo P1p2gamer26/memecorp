@@ -129,3 +129,18 @@ def test_municipio_base():
              {"tipo": "notaria", "nombre": "S", "municipio": "Soacha (Cundinamarca)"}]
     assert [x["nombre"] for x in chat.sedes_cercanas("notaria", {"municipio": "bogota"}, sedes)] == ["N", "M"]
     assert chat.sedes_cercanas("notaria", {"municipio": "Soacha"}, sedes)[0]["nombre"] == "S"
+
+
+def test_autoridades_y_paso():
+    f = {"autoridad": "Juez civil", "pasos": ["Si hay peligro, llama al 123.", "Busca un abogado y ve al juez."], "alternativas": []}
+    assert chat.autoridades_ok({"a": "Ve al juez civil de tu ciudad"}, f)
+    assert not chat.autoridades_ok({"a": "Ve a la Comisaría de Familia"}, f)
+    assert chat.primer_paso(f, False).startswith("Busca") and chat.primer_paso(f, True).startswith("Si hay")
+
+
+def test_sugerida():
+    cat = {"cuota_alimentos": {}, "remitir_persona": {}}
+    assert chat.sugerida_valida({"ruta": "alimentos_ordinario", "certeza": "alta"}, cat) == "cuota_alimentos"
+    assert chat.sugerida_valida({"ruta": "alimentos_ordinario", "certeza": "media"}, cat) is None
+    assert chat.sugerida_valida({"ruta": "remitir_persona", "certeza": "alta"}, cat) is None
+    assert chat.sugerida_valida("x", cat) is None

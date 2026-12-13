@@ -28,25 +28,6 @@
  ],
  "preguntas": [
   {
-   "id": "comite",
-   "texto": "¿Tu empresa tiene comité de convivencia laboral?",
-   "opciones": [
-    [
-     "si",
-     "Sí"
-    ],
-    [
-     "no",
-     "No"
-    ],
-    [
-     "nose",
-     "No sé"
-    ]
-   ],
-   "cambia": "Si sí, empezar allí; si no, inspector."
-  },
-  {
    "id": "fisica",
    "texto": "¿Hay agresión física o sexual?",
    "opciones": [
@@ -60,25 +41,6 @@
     ]
    ],
    "cambia": "Si sí, denuncia_penal."
-  },
-  {
-   "id": "inspector",
-   "texto": "¿Hay inspector del trabajo cerca?",
-   "opciones": [
-    [
-     "si",
-     "Sí"
-    ],
-    [
-     "no",
-     "No"
-    ],
-    [
-     "nose",
-     "No sé"
-    ]
-   ],
-   "cambia": "Si no, personería o Defensoría."
   }
  ],
  "pasos": [

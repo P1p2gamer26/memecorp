@@ -12,6 +12,8 @@ const URGENTE = {
 const url = (u) => (/^https?:\/\//i.test(String(u || '')) ? String(u) : null);
 const enlace = (u, texto) => (url(u) ? `<a href="${e(url(u))}" target="_blank" rel="noreferrer">${e(texto)}${icono('externo')}<span class="sr"> (abre otra página)</span></a>` : e(texto));
 const linea = (n) => (LINEAS[n] ? `<a class="linea" href="tel:${n}">${icono('tel')}<strong>${n}</strong><span>${e(LINEAS[n].para)}</span></a>` : '');
+// Los números de las líneas de ayuda se vuelven enlaces para marcar con un toque.
+const conTel = (t) => e(t).replace(/\b(123|155|141|106|122)\b/g, '<a href="tel:$1">$1</a>');
 const lista = (xs, cls = '') => (xs?.length ? `<ul class="${cls}">${xs.map((x) => `<li>${e(x)}</li>`).join('')}</ul>` : '');
 
 function mapa(s) {
@@ -26,7 +28,7 @@ function mapa(s) {
 function sedesHtml(sedes) {
   if (!sedes?.length) return '';
   const [p, ...resto] = sedes;
-  const fila = (s) => `<li><strong>${e(s.nombre)}</strong><br>${e(s.direccion || '')}${s.municipio ? `<br>${e(s.municipio)}` : ''}${s.telefono ? `<br>Teléfono: ${e(s.telefono)}` : ''}</li>`;
+  const fila = (s) => `<li><strong>${e(s.nombre)}</strong><br>${e(s.direccion || '')}${s.municipio ? `<br>${e(s.municipio)}` : ''}${s.telefono ? `<br>Teléfono: <a href="tel:${e(String(s.telefono).replace(/[^\d+]/g, ''))}">${e(s.telefono)}</a>` : ''}</li>`;
   return `<ul class="sedes">${fila(p)}</ul>${mapa(p)}${resto.length ? `<details><summary>Otras ${resto.length} cerca</summary><ul class="sedes">${resto.map(fila).join('')}</ul></details>` : ''}
     <p class="menor">Datos abiertos del Estado. Confirma horario antes de ir.</p>`;
 }
@@ -40,20 +42,21 @@ export function responderChat(o, hilo, segundos) {
     ${o.emergencia ? `<section class="urgente"><h2>${URGENTE[o.tipo_riesgo] ? URGENTE[o.tipo_riesgo][0] : 'Primero, tu seguridad'}</h2><p>${URGENTE[o.tipo_riesgo] ? URGENTE[o.tipo_riesgo][1] : 'Si estás en peligro, llama ahora. Es gratis y atiende todo el día.'}</p><div class="lineas">${(o.lineas || []).map(linea).join('')}</div></section>` : ''}
     <header class="resultado__cabeza"><div>
       ${o.titulo ? `<p class="resultado__tema">${e(o.titulo)}</p>` : ''}
-      <h2 id="res-titulo" tabindex="-1">${o.tramite === 'remitir_persona' ? 'Habla con una persona antes de ir a una entidad' : `Toca esta puerta: ${e(o.autoridad)}`}</h2>
+      <h2 id="res-titulo" tabindex="-1">${o.tramite === 'remitir_persona' ? `Una persona te orienta gratis: ${e(o.autoridad)}` : `Toca esta puerta: ${e(o.autoridad)}`}</h2>
     </div></header>
     <div class="resultado__cuerpo">
       ${o.remite && o.tramite !== 'remitir_persona' ? '<p class="confirma"><strong>Confírmalo con una persona antes de presentar algo.</strong> Un consultorio jurídico lo revisa gratis.</p>' : ''}
       <section><h3>Lo que entendimos</h3><p>${e(t.entendimos || o.entendimos || '')}</p>
-        <p class="menor">¿Algo no es así? Escríbelo abajo en «Contar otro problema» con el dato correcto.</p></section>
-      ${t.siguiente_paso ? `<section class="siguiente"><h3>Tu siguiente paso</h3><p><strong>${e(t.siguiente_paso)}</strong></p></section>` : ''}
-      ${o.menores ? `<section><h3>Como eres menor de edad</h3><p>${e(o.menores)}</p></section>` : ''}
+        <p class="menor">¿Algo no es así? Pulsa «Contar otro problema» al final y cuéntalo otra vez con el dato correcto.</p></section>
+      ${t.siguiente_paso ? `<section class="siguiente"><h3>Tu siguiente paso</h3><p><strong>${conTel(t.siguiente_paso)}</strong></p></section>` : ''}
+      ${o.otros?.length ? `<section><h3>También contaste otro problema</h3><p>Ese va por otra puerta:</p><ul>${o.otros.map((x) => `<li><strong>${e(x.titulo)}</strong>: ${e(x.autoridad)}</li>`).join('')}</ul><p class="menor">Cuéntalo aparte con «Contar otro problema» para ver sus pasos.</p></section>` : ''}
+      ${o.menores && !String(t.siguiente_paso || '').includes(String(o.menores).slice(0, 40)) ? `<section><h3>Como eres menor de edad</h3><p>${conTel(o.menores)}</p></section>` : ''}
       <section><h3>Por qué esta puerta</h3>${t.por_que ? `<p>${e(t.por_que)}</p>` : ''}${o.por_que && !t.por_que ? `<p>${e(o.por_que)}</p>` : ''}
-        ${o.normas?.length ? `<ul class="normas" aria-label="Normas en que se basa">${o.normas.map((n) => `<li>${enlace(n.url, `${n.norma}${n.articulo ? `, ${n.articulo}` : ''}`)}</li>`).join('')}</ul>` : ''}
-        ${o.conciliacion_previa ? `<p>${e(o.conciliacion_previa)}</p>` : ''}</section>
+        ${o.conciliacion_previa ? `<p><strong>Antes de ir al juez tienes que intentar un acuerdo:</strong> ${e(o.conciliacion_previa.replace(/^s[ií][:.,]?\s*/i, ''))}</p>` : ''}
+        ${o.normas?.length ? `<details><summary>Normas en que se basa (${o.normas.length})</summary><ul class="normas">${o.normas.map((n) => `<li>${enlace(n.url, `${n.norma}${n.articulo ? `, ${n.articulo}` : ''}`)}</li>`).join('')}</ul></details>` : ''}</section>
       ${(t.llevar || []).length ? `<section><h3>Qué llevar</h3><ul class="llevar">${t.llevar.map((x) => `<li><label><input type="checkbox"> ${e(x)}</label></li>`).join('')}</ul></section>` : ''}
       ${o.tramite_probable || !o.sedes ? '' : `<section class="no-imprimir"><h3>Dónde queda</h3><div id="sedes-chat" aria-live="polite">${sedesHtml(o.sedes) || `<p>Dinos dónde estás para mostrarte la sede más cercana.</p>
-        <p><button type="button" class="btn btn--azul" data-a="ubicar">Usar mi ubicación</button></p>`}</div></section>`}
+        <p><button type="button" class="btn btn--azul" data-a="ubicar">Usar mi ubicación</button></p>${formMunicipio()}`}</div></section>`}
       <details><summary>Todo el trámite paso a paso</summary>
         ${o.pasos?.length ? `<ol class="pasos">${o.pasos.map((x) => `<li>${e(x)}</li>`).join('')}</ol>` : ''}
         ${o.llevar_todo?.length ? `<h4>Lista completa de documentos</h4>${lista(o.llevar_todo)}` : ''}
@@ -61,7 +64,7 @@ export function responderChat(o, hilo, segundos) {
         ${o.necesita_abogado ? `<p><strong>¿Necesitas abogado?</strong> ${e(o.necesita_abogado)}</p>` : ''}
         ${o.en_linea?.url ? `<p>${enlace(o.en_linea.url, o.en_linea.nombre || 'Hacerlo en línea')}</p>` : ''}
         ${o.alternativas?.length ? `<h4>Otras puertas posibles</h4><ul>${o.alternativas.map((a) => `<li><strong>${e(a.autoridad)}</strong>${a.cuando ? `: ${e(a.cuando)}` : ''}</li>`).join('')}</ul>` : ''}
-        ${o.fuentes?.length ? `<h4>Fuentes</h4><ul class="normas">${o.fuentes.filter(url).map((f) => `<li>${enlace(f, new URL(f).hostname)}</li>`).join('')}</ul>` : ''}
+        ${o.fuentes?.length ? `<h4>Fuentes</h4><ul class="normas">${[...new Set(o.fuentes.filter(url))].map((f, i) => `<li>${enlace(f, `${new URL(f).hostname.replace(/^www\./, '')} (${i + 1})`)}</li>`).join('')}</ul>` : ''}
       </details>
     </div>
     <footer class="resultado__pie no-imprimir">
@@ -80,6 +83,11 @@ export function responderChat(o, hilo, segundos) {
     if (a === 'imprimir') print();
     if (a === 'ubicar') ubicar(o.tipo_sede || 'consultorio_juridico', $('#sedes-chat', nodo));
   });
+  nodo.addEventListener('submit', (ev) => {
+    if (!ev.target.matches('.sede-muni')) return;
+    ev.preventDefault();
+    porMunicipio(o.tipo_sede || 'consultorio_juridico', $('#sedes-chat', nodo), $('input', ev.target).value.trim());
+  });
   return nodo;
 }
 
@@ -92,5 +100,17 @@ function ubicar(tipo, caja) {
       const sedes = await sedesCercanas(tipo, { lat: coords.latitude.toFixed(4), lon: coords.longitude.toFixed(4) });
       caja.innerHTML = sedesHtml(sedes) || '<p>No tenemos sedes de este tipo cerca en los datos públicos. Pregunta en la alcaldía.</p>';
     } catch { caja.innerHTML = '<p>No pudimos buscar sedes ahora. Intenta más tarde.</p>'; }
-  }, () => { caja.innerHTML = '<p>No pudimos usar tu ubicación. Pregunta en la alcaldía de tu municipio.</p>'; }, { timeout: 10000 });
+  }, () => { caja.innerHTML = `<p>No pudimos usar tu ubicación. Escribe tu municipio:</p>${formMunicipio()}`; }, { timeout: 10000 });
+}
+
+const formMunicipio = () => `<form class="sede-muni sede-form" novalidate><label for="muni-chat">Tu municipio</label>
+  <input id="muni-chat" autocomplete="address-level2"><button class="btn btn--linea">Buscar sedes</button></form>`;
+
+async function porMunicipio(tipo, caja, municipio) {
+  if (municipio.length < 3) { caja.insertAdjacentHTML('beforeend', '<p class="cuadro__error">Escribe el nombre de tu municipio.</p>'); return; }
+  caja.innerHTML = '<p>Buscando…</p>';
+  try {
+    const sedes = await sedesCercanas(tipo, { municipio });
+    caja.innerHTML = sedesHtml(sedes) || `<p>No encontramos sedes en ${e(municipio)} en los datos públicos. Pregunta en la alcaldía.</p>${formMunicipio()}`;
+  } catch { caja.innerHTML = `<p>No pudimos buscar sedes ahora. Intenta más tarde.</p>${formMunicipio()}`; }
 }

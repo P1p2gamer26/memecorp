@@ -61,21 +61,6 @@
     ]
    ],
    "cambia": "Si no, intentar acuerdo primero; si sí y no funcionó, inspección."
-  },
-  {
-   "id": "amenaza",
-   "texto": "¿Hay amenazas o miedo?",
-   "opciones": [
-    [
-     "si",
-     "Sí"
-    ],
-    [
-     "no",
-     "No"
-    ]
-   ],
-   "cambia": "Si sí, 123 y remitir a una persona."
   }
  ],
  "pasos": [

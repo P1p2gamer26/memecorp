@@ -44,25 +44,6 @@
    "cambia": "Si sí, llamar al 123 primero."
   },
   {
-   "id": "querella",
-   "texto": "¿Es un delito donde solo tú, como víctima, puedes iniciar el trámite (por ejemplo, lesiones leves)?",
-   "opciones": [
-    [
-     "si",
-     "Sí"
-    ],
-    [
-     "no",
-     "No"
-    ],
-    [
-     "nose",
-     "No sé"
-    ]
-   ],
-   "cambia": "Si sí, es una querella y tiene plazo de 6 meses."
-  },
-  {
    "id": "herido",
    "texto": "¿Necesitas atención médica?",
    "opciones": [

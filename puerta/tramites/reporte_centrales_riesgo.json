@@ -22,25 +22,6 @@
  ],
  "preguntas": [
   {
-   "id": "aviso",
-   "texto": "¿Te avisaron antes del reporte?",
-   "opciones": [
-    [
-     "si",
-     "Sí"
-    ],
-    [
-     "no",
-     "No"
-    ],
-    [
-     "nose",
-     "No sé"
-    ]
-   ],
-   "cambia": "Debe haber comunicación escrita previa (LegalApp: 20 días)."
-  },
-  {
    "id": "pago",
    "texto": "¿Ya pagaste?",
    "opciones": [

@@ -43,25 +43,6 @@
    "cambia": "Cambia la pretensión: pago o indemnización/reintegro."
   },
   {
-   "id": "inspector",
-   "texto": "¿Hay inspector del trabajo en tu municipio?",
-   "opciones": [
-    [
-     "si",
-     "Sí"
-    ],
-    [
-     "no",
-     "No"
-    ],
-    [
-     "nose",
-     "No sé"
-    ]
-   ],
-   "cambia": "Si no, personería o Defensoría del Pueblo."
-  },
-  {
    "id": "discapacidad",
    "texto": "¿Estás incapacitado, en condición de discapacidad o embarazada?",
    "opciones": [

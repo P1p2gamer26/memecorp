@@ -57,29 +57,10 @@
     ]
    ],
    "cambia": "Si sí, 123 y atención médica; la denuncia es por un delito más grave (denuncia_penal)."
-  },
-  {
-   "id": "seguro_perdido",
-   "texto": "¿Estás seguro de que fue un robo y no una pérdida?",
-   "opciones": [
-    [
-     "si",
-     "Sí"
-    ],
-    [
-     "no",
-     "No"
-    ],
-    [
-     "nose",
-     "No sé"
-    ]
-   ],
-   "cambia": "Si no sabes, remitir a una persona."
   }
  ],
  "pasos": [
-  "Llama a tu operador y pide bloquear el celular (el IMEI). Guarda el código que te den. No te pueden exigir la denuncia para bloquearlo.",
+  "Llama a tu operador y pide bloquear el celular (el IMEI). Guarda el código que te den. No te pueden exigir la denuncia para bloquearlo. Si ya no tienes el celular, llama desde otro teléfono o ve a un punto de atención del operador.",
   "Pon la denuncia por internet en ADenunciar (opción hurto de celular), en un CAI o en la Fiscalía. Da un número de radicado.",
   "Guarda el número de la denuncia.",
   "Reportar al operador no reemplaza la denuncia."
