@@ -1,0 +1,278 @@
+{
+  "$comment": "Extracto de motor-reglas reglas 2.1.0 / normas 1.2.0 para portar a v2: catálogo de contactos, qué reglas los usan y las anclas nuevas (texto oficial copiado tal cual).",
+  "origen": {
+    "reglas": "2.1.0",
+    "normas": "1.2.0",
+    "fecha": "2026-12-13"
+  },
+  "contactos": {
+    "fiscalia": {
+      "nombre": "Fiscalía General de la Nación",
+      "alcance": "nacional",
+      "sigep": {
+        "query": "fiscalia general de la nacion",
+        "order": "nacional"
+      },
+      "web": [
+        "fiscalia_denuncia.denuncia_facil",
+        "fiscalia_denuncia.linea_122",
+        "fiscalia_denuncia.sedes"
+      ],
+      "fundamento": [
+        "cpp.fiscalia_investiga"
+      ]
+    },
+    "comisaria": {
+      "nombre": "Comisaría de Familia",
+      "alcance": "municipal",
+      "sigep": {
+        "query": "alcaldia",
+        "order": "territorial",
+        "naturaleza": "ALCALD"
+      },
+      "nota": "Las comisarías de familia son del municipio o distrito, y la alcaldía debe tener medios telefónicos y virtuales de atención las 24 horas. Comunícate con la alcaldía y pide la Comisaría de Familia.",
+      "fundamento": [
+        "comisarias.naturaleza",
+        "comisarias.disponibilidad"
+      ]
+    },
+    "inspeccion_policia": {
+      "nombre": "Inspección de Policía",
+      "alcance": "municipal",
+      "sigep": {
+        "query": "alcaldia",
+        "order": "territorial",
+        "naturaleza": "ALCALD"
+      },
+      "nota": "Los inspectores de policía son de la alcaldía. Comunícate con la alcaldía y pide la Inspección de Policía.",
+      "fundamento": [
+        "policia.inspectores_alcaldia"
+      ]
+    },
+    "icbf": {
+      "nombre": "Defensoría de Familia (ICBF)",
+      "alcance": "nacional",
+      "sigep": {
+        "query": "instituto colombiano de bienestar familiar"
+      },
+      "nota": "Las Defensorías de Familia son dependencias del ICBF.",
+      "fundamento": [
+        "infancia.defensorias"
+      ]
+    },
+    "sic": {
+      "nombre": "Superintendencia de Industria y Comercio",
+      "alcance": "nacional",
+      "sigep": {
+        "query": "superintendencia de industria y comercio",
+        "order": "nacional"
+      },
+      "web": [
+        "sic_demandas.demandas",
+        "sic_demandas.modelo_reclamo"
+      ],
+      "fundamento": [
+        "consumidor.sic_competente"
+      ]
+    },
+    "superfinanciera": {
+      "nombre": "Superintendencia Financiera de Colombia",
+      "alcance": "nacional",
+      "sigep": {
+        "query": "superintendencia financiera",
+        "order": "nacional"
+      },
+      "fundamento": [
+        "consumidor.superfinanciera"
+      ]
+    },
+    "mintrabajo": {
+      "nombre": "Ministerio del Trabajo (Inspección del Trabajo)",
+      "alcance": "nacional",
+      "sigep": {
+        "query": "ministerio del trabajo",
+        "order": "nacional"
+      },
+      "fundamento": [
+        "inspeccion_trabajo.ministerio"
+      ]
+    },
+    "procuraduria": {
+      "nombre": "Procuraduría General de la Nación",
+      "alcance": "nacional",
+      "sigep": {
+        "query": "procuraduria general de la nacion",
+        "order": "nacional"
+      },
+      "fundamento": [
+        "conciliacion.procuradores"
+      ]
+    }
+  },
+  "contactos_por_regla": {
+    "VIOLENCIA": [
+      "comisaria",
+      "fiscalia"
+    ],
+    "ARRIENDO_VIAS_DE_HECHO": [
+      "inspeccion_policia"
+    ],
+    "VIOLENCIA_NO_FAMILIAR": [
+      "fiscalia"
+    ],
+    "ABANDONO_PERSONA_MAYOR": [
+      "fiscalia"
+    ],
+    "ENTIDAD_PUBLICA": [
+      "procuraduria"
+    ],
+    "DELITO": [
+      "fiscalia"
+    ],
+    "ALIMENTOS_MENORES": [
+      "icbf",
+      "comisaria",
+      "fiscalia"
+    ],
+    "ALIMENTOS_ADULTOS": [
+      "icbf",
+      "comisaria",
+      "fiscalia"
+    ],
+    "CUSTODIA_VISITAS": [
+      "icbf",
+      "comisaria"
+    ],
+    "UNION_MARITAL": [
+      "icbf",
+      "comisaria"
+    ],
+    "CONVIVENCIA": [
+      "inspeccion_policia"
+    ],
+    "ARRIENDO_INQUILINO_DESALOJADO": [
+      "inspeccion_policia"
+    ],
+    "ARRIENDO_INQUILINO_AVISO": [
+      "inspeccion_policia"
+    ],
+    "ARRIENDO_DESALOJO_DE_HECHO": [
+      "inspeccion_policia"
+    ],
+    "FINANCIERO": [
+      "superfinanciera",
+      "fiscalia"
+    ],
+    "CONSUMO": [
+      "sic"
+    ],
+    "LABORAL_FUERO_MATERNIDAD": [
+      "mintrabajo"
+    ],
+    "LABORAL": [
+      "mintrabajo"
+    ]
+  },
+  "anclas_nuevas": {
+    "comisarias.naturaleza": {
+      "norma": "Ley 2126 de 2021 (Comisarías de Familia)",
+      "articulo": "art. 3",
+      "dice": [
+        "Las Comisarías de Familia son dependencias o entidades de carácter administrativo e interdisciplinario del orden municipal o distrital"
+      ],
+      "texto_oficial": "motor-reglas/datos/funcion-publica/textos/comisarias.txt"
+    },
+    "comisarias.disponibilidad": {
+      "norma": "Ley 2126 de 2021 (Comisarías de Familia)",
+      "articulo": "art. 30 (lit. c)",
+      "dice": [
+        "deben establecer mecanismos que garanticen la disponibilidad por medio virtual o presencial de siete (7) días a la semana y veinticuatro (24) horas al día de las Comisarías de Familia",
+        "c. Suministrar inmediatamente los medios telefónicos y virtuales de uso exclusivo para que las comisarías de familia brinden orientación psicosocial y asesoría jurídica permanente a las y los usuarios"
+      ],
+      "texto_oficial": "motor-reglas/datos/funcion-publica/textos/comisarias.txt"
+    },
+    "policia.inspectores_alcaldia": {
+      "norma": "Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia Ciudadana)",
+      "articulo": "art. 206 parágrafo 2",
+      "dice": [
+        "Cada alcaldía tendrá el número de inspectores de Policía que el Alcalde considere necesario"
+      ],
+      "texto_oficial": "motor-reglas/datos/funcion-publica/textos/policia.txt"
+    },
+    "infancia.defensorias": {
+      "norma": "Ley 1098 de 2006 (Código de la Infancia y la Adolescencia)",
+      "articulo": "art. 79",
+      "dice": [
+        "Defensorías de Familia",
+        "Son dependencias del Instituto Colombiano de Bienestar Familiar"
+      ],
+      "texto_oficial": "motor-reglas/datos/funcion-publica/textos/infancia.txt"
+    },
+    "inspeccion_trabajo.ministerio": {
+      "norma": "Ley 1610 de 2013 (inspecciones del trabajo)",
+      "articulo": "art. 7 (modifica el CST art. 486 num. 2)",
+      "dice": [
+        "Los funcionarios del Ministerio del Trabajo y Seguridad Social que indique el Gobierno, tendrán el carácter de autoridades de policía para lo relacionado con la vigilancia y control"
+      ],
+      "texto_oficial": "motor-reglas/datos/funcion-publica/textos/inspeccion_trabajo.txt"
+    },
+    "conciliacion.procuradores": {
+      "norma": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+      "articulo": "art. 46",
+      "dice": [
+        "La Procuraduría General de la Nación deberá velar porque los procuradores judiciales facultados para conciliar"
+      ],
+      "texto_oficial": "motor-reglas/datos/funcion-publica/textos/conciliacion.txt"
+    }
+  },
+  "canales_web": {
+    "fiscalia_denuncia": {
+      "entidad": "Fiscalía General de la Nación",
+      "pagina": "https://www.fiscalia.gov.co/servicios-de-informacion-al-ciudadano/donde-y-como-denunciar/",
+      "archivo": "datos/web/fiscalia-donde-y-como-denunciar.txt",
+      "consultado": "2026-12-12",
+      "dice": [
+        "Denuncia fácil",
+        "desde celular al 122, las 24 horas de día, 365 días del año",
+        "Centros de Atención de la Fiscalía – CAF y Puntos de Atención de la Fiscalía – PAF"
+      ],
+      "canales": {
+        "denuncia_facil": {
+          "texto": "Denuncia Fácil (en línea)",
+          "url": "https://sicecon.fiscalia.gov.co/denuncia/ingresoPrincipal"
+        },
+        "linea_122": {
+          "texto": "Línea 122 desde celular (gratis, 24 horas)",
+          "telefono": "122",
+          "evidencia": "desde celular al 122"
+        },
+        "sedes": {
+          "texto": "Sedes para denunciar en persona (página oficial de la Fiscalía)",
+          "url": "https://www.fiscalia.gov.co/servicios-de-informacion-al-ciudadano/donde-y-como-denunciar/",
+          "evidencia": "Centros de Atención de la Fiscalía – CAF"
+        }
+      }
+    },
+    "sic_demandas": {
+      "entidad": "Superintendencia de Industria y Comercio",
+      "pagina": "https://sedeelectronica.sic.gov.co/temas/asuntos-jurisdiccionales/demandas-y-gestion-de-expedientes",
+      "archivo": "datos/web/sic-demandas-y-gestion-de-expedientes.txt",
+      "consultado": "2026-12-12",
+      "dice": [
+        "Radicar demandas en materia de Protección al Consumidor",
+        "es necesario agotar el reclamo directo ante el proveedor o productor antes de acudir a la SIC"
+      ],
+      "canales": {
+        "demandas": {
+          "texto": "Demandar ante la SIC (canales en línea)",
+          "url": "https://sedeelectronica.sic.gov.co/temas/asuntos-jurisdiccionales/demandas-y-gestion-de-expedientes",
+          "evidencia": "Radicar demandas en materia de Protección al Consumidor"
+        },
+        "modelo_reclamo": {
+          "texto": "Modelo de reclamo directo de la SIC",
+          "url": "https://sedeelectronica.sic.gov.co/sites/default/files/2026-03/reclamo_directo.docx"
+        }
+      }
+    }
+  }
+}
