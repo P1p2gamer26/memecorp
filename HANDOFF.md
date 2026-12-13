@@ -23,6 +23,7 @@ Carpeta de trabajo: `puertas-dev/`.
 | Repo (clon de github.com/P1p2gamer26/memecorp, rama `main`) | `memecorp/` |
 | V1: front estático + reglas locales | `memecorp/front/`, `puerta/`, `pruebas/` |
 | V2: Claude extrae hechos, motor de reglas, Postgres, panel de revisión | `memecorp/v2/` (Render: servicio `memecorp-v2`, rama git `v2`) |
+| Panel de confianza (KPIs, flujo y camino de una decisión) | `#/panel` en la V2; `v2/audit/kpis.mjs`, `v2/audit/arbol.mjs`, `v2/front/js/vistas/panel.js` |
 | Motor de reglas versionado (hechos → ruta con cita) | `motor-reglas/` (`motor.mjs`, `reglas.json`, `normas.json`, `VERSIONES.md`) |
 | Cómo funciona + diagrama | `memecorp/docs/COMO_FUNCIONA.md`, `docs/ARQUITECTURA.md` |
 | Documentos oficiales (transparencia, impacto, datos personales, accesibilidad, normas) | `memecorp/docs/oficial/` |
@@ -59,7 +60,8 @@ Pruebas (desde `memecorp/`): `node pruebas/integracion.mjs` (9 pruebas) y `node 
 
 ## 7. Estado y pendientes
 - Última medición (verificada 13 dic 2026, rama `v2`, commit c6431ca, solo reglas): integración 9/9; 50/50 del equipo, 30/30 nuevos, 19/20 relatos coloquiales (falla D-10, préstamo por Nequi: sale `remitir_persona`, se esperaba `deuda_declarativa`). La primera medición de los coloquiales fue 5/20: **los 100 % no prueban generalización** (reglas escritas viendo los casos). Decirlo así en el pitch.
-- **V2, banco de 2.0.0 con `claude-haiku-5-5` (13 dic 2026, sin commit todavía, cambios locales sobre c6431ca):** relatos → modelo → reglas **93,3 % (84/90)**, normas inventadas 0, p95 3,75 s; reglas con hechos dados 65/65. Antes de corregir etiquetas daba 87 % (80/92). Fallan 6: R-19 y MR-18 (prioridad de `FINANCIERO` frente a `DEUDA_*`, requiere revisión jurídica), R-02, R-25, R-28 y MR-46 (prompt de extracción). Las etiquetas de R-23, MR-44 y MR-09 se cambiaron y están pendientes de visto bueno jurídico: el número sube en parte por eso. La medición con Opus de antes ya no está en el repo.
+- **V2, banco de 2.0.0 con `claude-haiku-5-5` (13 dic 2026, commit 8938f5a, rama `v2`):** relatos → modelo → reglas **93,3 % (84/90)**, normas inventadas 0, p95 3,75 s; reglas con hechos dados 65/65. Antes de corregir etiquetas daba 87 % (80/92). Fallan 6: R-19 y MR-18 (prioridad de `FINANCIERO` frente a `DEUDA_*`, requiere revisión jurídica), R-02, R-25, R-28 y MR-46 (prompt de extracción). Las etiquetas de R-23, MR-44 y MR-09 se cambiaron y están pendientes de visto bueno jurídico: el número sube en parte por eso. La medición con Opus de antes ya no está en el repo.
+- **Despliegue de la V2: manual, por la API de Render.** Servicio `memecorp-v2`, rama `v2`, URL https://memecorp-v2.onrender.com. Un push a `v2` no publica nada: después de subir el commit hay que lanzar el despliegue (herramienta `trigger_deploy` de Render) y comprobar que quede `live`. `render.yaml` todavía dice `autoDeploy: true`; no coincide con cómo se despliega en la práctica.
 - Croma no tiene comisarías, inspecciones de policía, casas de justicia ni centros de conciliación: esas puertas salen con `fuente = fuera_de_croma` (fuentes: datos.gov.co / MinJusticia).
 - Pendiente: revisar la rama remota `propuesta/front-hub-justicia`, revisar si hay trabajo en la rama `v2` no reflejado en `docs/COMO_FUNCIONA.md`.
 - Para cerrar la entrega: video de 2 min, link público del prototipo (hoy ngrok; Render para V2), post en redes, lista de verificación en `docs/oficial/`.
