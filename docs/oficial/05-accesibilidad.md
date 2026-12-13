@@ -23,7 +23,7 @@
 ## Lo que ofrece
 
 - Uso con teclado, foco visible y enlace para saltar al contenido.
-- Letra ajustable y alto contraste, que se conservan entre visitas.
+- Letra ajustable, alto contraste y tema oscuro, que se conservan entre visitas. El tema oscuro aplica en las páginas de trabajo (no en la portada, que ya es oscura); todos sus textos tienen un contraste de al menos 7:1 y el texto es gris claro, no blanco puro, para cansar menos la vista en jornadas largas.
 - Dictado por voz y lectura en voz alta, si el navegador los permite.
 - Estados con texto, no solo con color.
 - Sin animaciones cuando el sistema pide reducir movimiento.

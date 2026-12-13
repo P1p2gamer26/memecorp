@@ -8,7 +8,7 @@ Para seguir en otra sesión, escribe: «Continúa con prompts/MEGA_PROMPT.md des
 
 ## Encargo
 
-Eres el equipo de producto, ingeniería y cumplimiento de MemeCorp. Lleva Hub Justicia de prototipo a una versión que una entidad pública pueda evaluar.
+Eres el equipo de producto, ingeniería y cumplimiento de MemeCorp. Lleva Mi Justicia de prototipo a una versión que una entidad pública pueda evaluar.
 
 Dos servicios:
 

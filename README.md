@@ -1,9 +1,11 @@
-# Hub Justicia
+# Mi Justicia
 
 Prototipo de MemeCorp para el GovTech Hackathon 2026. **No es un sitio oficial del Estado.** Los procesos judiciales que muestra son inventados.
 
 - **¿A qué puerta toco?** Cuentas tu problema y te dice a qué autoridad ir, por qué y qué llevar.
-- **Mis procesos al día.** Reúne en una vista las novedades, accesos, solicitudes y audiencias de un abogado.
+- **Mis procesos al día.** Reúne en una vista las novedades, accesos, solicitudes y audiencias de un abogado. Los dos perfiles de prueba son ficticios: Andrés Felipe Cardona Ruiz y Natalia Ospina Mejía.
+- **Tu gestión.** En «Para hoy», cada abogado o funcionario registra lo que hizo en cada proceso, ve sus cifras de la semana o del mes y descarga el informe mensual en Excel.
+- **Cuentas y consultas** (`#/cuentas`). Simula la vinculación de las plataformas que piden cuenta, sin campo de contraseña, y permite personalizar los pasos que sigue el agente en las plataformas públicas.
 
 **Cómo funciona por dentro, diagrama y resultados: [docs/COMO_FUNCIONA.md](docs/COMO_FUNCIONA.md).** En línea: https://starr-priceable-lisha.ngrok-free.dev
 

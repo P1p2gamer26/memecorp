@@ -2,7 +2,7 @@ export const titulo = 'Cómo funciona';
 
 // Espejo en lenguaje claro de docs/oficial/01-ficha-transparencia-algoritmica.md (Directiva Conjunta 007 de 2025, art. 9).
 const F = [
-  ['Nombre', 'Hub Justicia, con dos servicios: ¿A qué puerta toco? y Mis procesos al día.'],
+  ['Nombre', 'Mi Justicia, centro de dudas, contacto y procesos. Dos servicios: ¿A qué puerta toco? y Mis procesos al día.'],
   ['Para qué sirve', 'El primero te dice a qué autoridad ir según lo que cuentas. El segundo reúne avisos de procesos para quien litiga.'],
   ['Qué decide', 'Nada. Sugiere una autoridad y explica por qué. Tú decides si vas, y la autoridad decide si recibe tu caso.'],
   ['En qué etapa está', 'En desarrollo. Es un prototipo de hackathon con datos inventados.'],
