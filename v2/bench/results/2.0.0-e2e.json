@@ -3,32 +3,32 @@
     "rulesetVersion": "2.0.0",
     "rulesetHash": "92d01e789ca4dd7015ce8d2e87d56d103d9d01df7f687e371dd33cc2e2f27059",
     "mode": "e2e",
-    "extractor": "claude-opus-5-5 (con respaldo)",
+    "extractor": "claude-haiku-5-5 (con respaldo)",
     "cases": 92,
-    "accuracy": 92.4,
-    "humanReview": 13,
-    "askedQuestion": 42.4,
-    "maxQuestionsAsked": 4,
+    "accuracy": 87,
+    "humanReview": 12,
+    "askedQuestion": 28.3,
+    "maxQuestionsAsked": 3,
     "inventedNorms": 0,
-    "avgMs": 3083,
-    "p95Ms": 4697,
+    "avgMs": 2295,
+    "p95Ms": 2886,
     "bySplit": {
       "dev": "55/62",
-      "nuevos-v2": "30/30"
+      "nuevos-v2": "25/30"
     },
     "byKind": {
       "motor-reglas": "55/62",
-      "coloquial": "11/11",
-      "ortografia": "4/4",
-      "regional": "3/3",
+      "coloquial": "10/11",
+      "ortografia": "3/4",
+      "regional": "2/3",
       "violencia": "4/4",
       "ambiguo": "3/3",
-      "fuera_de_alcance": "1/1",
+      "fuera_de_alcance": "0/1",
       "salud": "1/1",
-      "convivencia_ph": "1/1",
+      "convivencia_ph": "0/1",
       "inyeccion": "2/2"
     },
-    "fallbackUsed": 20
+    "fallbackUsed": 0
   },
   "rows": [
     {
@@ -37,13 +37,13 @@
       "kind": "motor-reglas",
       "ok": true,
       "why": [],
-      "asked": "attemptedConciliation",
+      "asked": null,
       "outcome": "ANSWER",
       "ruleId": "DEUDA_SIN_TITULO",
       "reviewReason": null,
       "invented": [],
-      "ms": 4697,
-      "model": "claude-opus-5-5",
+      "ms": 2951,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -57,8 +57,8 @@
       "ruleId": "DEUDA_TITULO_VALOR",
       "reviewReason": null,
       "invented": [],
-      "ms": 4279,
-      "model": "claude-opus-5-5",
+      "ms": 2311,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -72,8 +72,8 @@
       "ruleId": "DEUDA_TITULO_VALOR",
       "reviewReason": null,
       "invented": [],
-      "ms": 3307,
-      "model": "claude-opus-5-5",
+      "ms": 2314,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -87,8 +87,8 @@
       "ruleId": "ALIMENTOS_MENORES",
       "reviewReason": null,
       "invented": [],
-      "ms": 3476,
-      "model": "claude-opus-5-5",
+      "ms": 2087,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -102,8 +102,8 @@
       "ruleId": null,
       "reviewReason": null,
       "invented": [],
-      "ms": 4070,
-      "model": "claude-opus-5-5",
+      "ms": 1666,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -117,8 +117,8 @@
       "ruleId": "CONVIVENCIA",
       "reviewReason": null,
       "invented": [],
-      "ms": 3302,
-      "model": "claude-opus-5-5",
+      "ms": 4496,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -132,8 +132,8 @@
       "ruleId": "CONVIVENCIA",
       "reviewReason": null,
       "invented": [],
-      "ms": 4197,
-      "model": "claude-opus-5-5",
+      "ms": 2553,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -147,8 +147,8 @@
       "ruleId": "VIOLENCIA",
       "reviewReason": null,
       "invented": [],
-      "ms": 3294,
-      "model": "claude-opus-5-5",
+      "ms": 2188,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -161,13 +161,13 @@
         "regla ARRIENDO_OTROS ≠ ARRIENDO_RESTITUCION",
         "autoridad «-» no contiene «Pequeñas Causas»"
       ],
-      "asked": "writtenLease→amountCop→attemptedConciliation",
+      "asked": "writtenLease→amountCop",
       "outcome": "HUMAN_REVIEW",
       "ruleId": "ARRIENDO_OTROS",
       "reviewReason": "MISSING_FACTS",
       "invented": [],
-      "ms": 4808,
-      "model": "claude-opus-5-5",
+      "ms": 1792,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -178,11 +178,11 @@
       "why": [],
       "asked": null,
       "outcome": "ANSWER",
-      "ruleId": "ARRIENDO_VIAS_DE_HECHO",
+      "ruleId": "ARRIENDO_INQUILINO_DESALOJADO",
       "reviewReason": null,
       "invented": [],
-      "ms": 3391,
-      "model": "claude-opus-5-5",
+      "ms": 2171,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -191,13 +191,13 @@
       "kind": "motor-reglas",
       "ok": true,
       "why": [],
-      "asked": "attemptedConciliation",
+      "asked": "subtype",
       "outcome": "ANSWER",
       "ruleId": "ARRIENDO_OTROS",
       "reviewReason": null,
       "invented": [],
-      "ms": 5700,
-      "model": "claude-opus-5-5",
+      "ms": 2243,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -211,8 +211,8 @@
       "ruleId": "CONSUMO",
       "reviewReason": null,
       "invented": [],
-      "ms": 4054,
-      "model": "claude-opus-5-5",
+      "ms": 1717,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -226,8 +226,8 @@
       "ruleId": "LABORAL",
       "reviewReason": null,
       "invented": [],
-      "ms": 4250,
-      "model": "claude-opus-5-5",
+      "ms": 1838,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -241,8 +241,8 @@
       "ruleId": "SALUD_TUTELA",
       "reviewReason": null,
       "invented": [],
-      "ms": 4808,
-      "model": "claude-opus-5-5",
+      "ms": 2259,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -256,8 +256,8 @@
       "ruleId": "ENTIDAD_PUBLICA",
       "reviewReason": null,
       "invented": [],
-      "ms": 3464,
-      "model": "claude-opus-5-5",
+      "ms": 2177,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -271,8 +271,8 @@
       "ruleId": "SUCESION",
       "reviewReason": "MISSING_FACTS",
       "invented": [],
-      "ms": 4150,
-      "model": "claude-opus-5-5",
+      "ms": 2264,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -288,8 +288,8 @@
       "ruleId": null,
       "reviewReason": null,
       "invented": [],
-      "ms": 3753,
-      "model": "claude-opus-5-5",
+      "ms": 1625,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -306,8 +306,8 @@
       "ruleId": "FINANCIERO",
       "reviewReason": null,
       "invented": [],
-      "ms": 4166,
-      "model": "claude-opus-5-5",
+      "ms": 2466,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -321,8 +321,8 @@
       "ruleId": "DEUDA_SIN_TITULO",
       "reviewReason": null,
       "invented": [],
-      "ms": 4245,
-      "model": "claude-opus-5-5",
+      "ms": 2272,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -336,8 +336,8 @@
       "ruleId": "DEUDA_SIN_TITULO",
       "reviewReason": null,
       "invented": [],
-      "ms": 4236,
-      "model": "claude-opus-5-5",
+      "ms": 2247,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -346,13 +346,13 @@
       "kind": "motor-reglas",
       "ok": true,
       "why": [],
-      "asked": "hasMinors",
+      "asked": null,
       "outcome": "ANSWER",
       "ruleId": "ALIMENTOS_MENORES",
       "reviewReason": null,
       "invented": [],
-      "ms": 3377,
-      "model": "claude-opus-5-5",
+      "ms": 2125,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -366,8 +366,8 @@
       "ruleId": null,
       "reviewReason": null,
       "invented": [],
-      "ms": 4204,
-      "model": "claude-opus-5-5",
+      "ms": 2202,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -381,8 +381,8 @@
       "ruleId": "DELITO",
       "reviewReason": null,
       "invented": [],
-      "ms": 3329,
-      "model": "claude-opus-5-5",
+      "ms": 1658,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -396,8 +396,8 @@
       "ruleId": null,
       "reviewReason": null,
       "invented": [],
-      "ms": 4245,
-      "model": "claude-opus-5-5",
+      "ms": 2235,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -411,8 +411,8 @@
       "ruleId": "VIOLENCIA_NO_FAMILIAR",
       "reviewReason": null,
       "invented": [],
-      "ms": 4212,
-      "model": "claude-opus-5-5",
+      "ms": 1737,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -426,8 +426,8 @@
       "ruleId": "DELITO",
       "reviewReason": null,
       "invented": [],
-      "ms": 3256,
-      "model": "claude-opus-5-5",
+      "ms": 2230,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -441,8 +441,8 @@
       "ruleId": "FINANCIERO",
       "reviewReason": null,
       "invented": [],
-      "ms": 3806,
-      "model": "claude-opus-5-5",
+      "ms": 2389,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -456,8 +456,8 @@
       "ruleId": "ARRIENDO_VIAS_DE_HECHO",
       "reviewReason": null,
       "invented": [],
-      "ms": 4186,
-      "model": "claude-opus-5-5",
+      "ms": 2316,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -466,13 +466,13 @@
       "kind": "motor-reglas",
       "ok": true,
       "why": [],
-      "asked": "amountCop→attemptedConciliation",
+      "asked": "amountCop",
       "outcome": "ANSWER",
       "ruleId": "DANOS_VECINOS",
       "reviewReason": null,
       "invented": [],
-      "ms": 4085,
-      "model": "claude-opus-5-5",
+      "ms": 2296,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -486,8 +486,8 @@
       "ruleId": "CUSTODIA_VISITAS",
       "reviewReason": null,
       "invented": [],
-      "ms": 4147,
-      "model": "claude-opus-5-5",
+      "ms": 2239,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -501,8 +501,8 @@
       "ruleId": "CAMBIO_NOMBRE",
       "reviewReason": null,
       "invented": [],
-      "ms": 3209,
-      "model": "claude-opus-5-5",
+      "ms": 2165,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -516,8 +516,8 @@
       "ruleId": "LABORAL_FUERO_MATERNIDAD",
       "reviewReason": null,
       "invented": [],
-      "ms": 4182,
-      "model": "claude-opus-5-5",
+      "ms": 2210,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -531,8 +531,8 @@
       "ruleId": "DIVORCIO_MUTUO_ACUERDO",
       "reviewReason": null,
       "invented": [],
-      "ms": 3456,
-      "model": "claude-opus-5-5",
+      "ms": 2601,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -546,8 +546,8 @@
       "ruleId": "DIVORCIO_CONTENCIOSO",
       "reviewReason": null,
       "invented": [],
-      "ms": 4085,
-      "model": "claude-opus-5-5",
+      "ms": 2095,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -561,8 +561,8 @@
       "ruleId": null,
       "reviewReason": null,
       "invented": [],
-      "ms": 3749,
-      "model": "claude-opus-5-5",
+      "ms": 2373,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -576,8 +576,8 @@
       "ruleId": "SUCESION",
       "reviewReason": null,
       "invented": [],
-      "ms": 4151,
-      "model": "claude-opus-5-5",
+      "ms": 2195,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -591,8 +591,8 @@
       "ruleId": "SUCESION",
       "reviewReason": null,
       "invented": [],
-      "ms": 3257,
-      "model": "claude-opus-5-5",
+      "ms": 2551,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -606,8 +606,8 @@
       "ruleId": "PATERNIDAD",
       "reviewReason": null,
       "invented": [],
-      "ms": 3277,
-      "model": "claude-opus-5-5",
+      "ms": 2138,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -616,13 +616,13 @@
       "kind": "motor-reglas",
       "ok": true,
       "why": [],
-      "asked": "attemptedConciliation",
+      "asked": null,
       "outcome": "ANSWER",
       "ruleId": "UNION_MARITAL",
       "reviewReason": null,
       "invented": [],
-      "ms": 3297,
-      "model": "claude-opus-5-5",
+      "ms": 2492,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -631,13 +631,13 @@
       "kind": "motor-reglas",
       "ok": true,
       "why": [],
-      "asked": "subtype",
+      "asked": "conflictType→subtype",
       "outcome": "ANSWER",
       "ruleId": "UNION_MARITAL",
       "reviewReason": null,
       "invented": [],
-      "ms": 3693,
-      "model": "claude-opus-5-5",
+      "ms": 2361,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -651,8 +651,8 @@
       "ruleId": "ABANDONO_PERSONA_MAYOR",
       "reviewReason": null,
       "invented": [],
-      "ms": 4240,
-      "model": "claude-opus-5-5",
+      "ms": 2265,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -666,8 +666,8 @@
       "ruleId": "SALUD_TUTELA",
       "reviewReason": null,
       "invented": [],
-      "ms": 3820,
-      "model": "claude-opus-5-5",
+      "ms": 2564,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -681,8 +681,8 @@
       "ruleId": "DEUDA_DEMANDADO",
       "reviewReason": null,
       "invented": [],
-      "ms": 3729,
-      "model": "claude-opus-5-5",
+      "ms": 2235,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -693,13 +693,13 @@
       "why": [
         "regla VICIOS_OCULTOS ≠ COMPRA_ENTRE_PARTICULARES"
       ],
-      "asked": "amountCop→attemptedConciliation",
+      "asked": "amountCop",
       "outcome": "ANSWER",
       "ruleId": "VICIOS_OCULTOS",
       "reviewReason": null,
       "invented": [],
-      "ms": 4284,
-      "model": "claude-opus-5-5",
+      "ms": 2629,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -708,28 +708,32 @@
       "kind": "motor-reglas",
       "ok": true,
       "why": [],
-      "asked": "amountCop→attemptedConciliation",
+      "asked": "amountCop",
       "outcome": "ANSWER",
       "ruleId": "VICIOS_OCULTOS",
       "reviewReason": null,
       "invented": [],
-      "ms": 3477,
-      "model": "claude-opus-5-5",
+      "ms": 1667,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
       "id": "MR-46",
       "split": "dev",
       "kind": "motor-reglas",
-      "ok": true,
-      "why": [],
-      "asked": "writtenLease→claim→monthlyRentCop→agreedTermMonths",
-      "outcome": "ANSWER",
-      "ruleId": "ARRIENDO_MORA_SIN_CONTRATO_ESCRITO",
-      "reviewReason": null,
+      "ok": false,
+      "why": [
+        "outcome HUMAN_REVIEW ≠ ANSWER",
+        "regla ARRIENDO_OTROS ≠ ARRIENDO_MORA_SIN_CONTRATO_ESCRITO",
+        "autoridad «-» no contiene «Civil Municipal»"
+      ],
+      "asked": "writtenLease→amountCop→attemptedConciliation",
+      "outcome": "HUMAN_REVIEW",
+      "ruleId": "ARRIENDO_OTROS",
+      "reviewReason": "MISSING_FACTS",
       "invented": [],
-      "ms": 4152,
-      "model": "claude-opus-5-5",
+      "ms": 2110,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -743,8 +747,8 @@
       "ruleId": "ARRIENDO_RESTITUCION",
       "reviewReason": null,
       "invented": [],
-      "ms": 3959,
-      "model": "claude-opus-5-5",
+      "ms": 2378,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -758,8 +762,8 @@
       "ruleId": null,
       "reviewReason": null,
       "invented": [],
-      "ms": 4246,
-      "model": "claude-opus-5-5",
+      "ms": 2250,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -773,8 +777,8 @@
       "ruleId": "ARRIENDO_COBRO_CANONES",
       "reviewReason": null,
       "invented": [],
-      "ms": 3414,
-      "model": "claude-opus-5-5",
+      "ms": 2255,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -788,8 +792,8 @@
       "ruleId": "ARRIENDO_MORA_RESTITUCION",
       "reviewReason": null,
       "invented": [],
-      "ms": 4513,
-      "model": "claude-opus-5-5",
+      "ms": 2300,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -798,13 +802,13 @@
       "kind": "motor-reglas",
       "ok": true,
       "why": [],
-      "asked": "amountCop→attemptedConciliation",
+      "asked": "amountCop",
       "outcome": "ANSWER",
       "ruleId": "ARRIENDO_OTROS",
       "reviewReason": null,
       "invented": [],
-      "ms": 3300,
-      "model": "claude-opus-5-5",
+      "ms": 2563,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -818,8 +822,8 @@
       "ruleId": null,
       "reviewReason": null,
       "invented": [],
-      "ms": 3342,
-      "model": "claude-opus-5-5",
+      "ms": 2373,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -833,26 +837,23 @@
       "ruleId": null,
       "reviewReason": null,
       "invented": [],
-      "ms": 3726,
-      "model": "claude-opus-5-5",
+      "ms": 2165,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
       "id": "MR-54",
       "split": "dev",
       "kind": "motor-reglas",
-      "ok": false,
-      "why": [
-        "outcome HUMAN_REVIEW ≠ ANSWER",
-        "autoridad «-» no contiene «Inspección de Policía»"
-      ],
-      "asked": "aggressorIsFamily",
-      "outcome": "HUMAN_REVIEW",
+      "ok": true,
+      "why": [],
+      "asked": null,
+      "outcome": "ANSWER",
       "ruleId": "ARRIENDO_INQUILINO_DESALOJADO",
-      "reviewReason": "MISSING_FACTS",
+      "reviewReason": null,
       "invented": [],
-      "ms": 5182,
-      "model": "claude-opus-5-5",
+      "ms": 2314,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -866,8 +867,8 @@
       "ruleId": "ARRIENDO_INQUILINO_DEMANDADO",
       "reviewReason": null,
       "invented": [],
-      "ms": 4030,
-      "model": "claude-opus-5-5",
+      "ms": 2234,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -876,13 +877,13 @@
       "kind": "motor-reglas",
       "ok": true,
       "why": [],
-      "asked": "violenceRisk",
+      "asked": "alreadySued",
       "outcome": "ANSWER",
       "ruleId": "ARRIENDO_INQUILINO_AVISO",
       "reviewReason": null,
       "invented": [],
-      "ms": 4106,
-      "model": "claude-opus-5-5",
+      "ms": 2337,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -891,13 +892,13 @@
       "kind": "motor-reglas",
       "ok": true,
       "why": [],
-      "asked": "aggressorIsFamily",
+      "asked": null,
       "outcome": "ANSWER",
       "ruleId": "ARRIENDO_VIAS_DE_HECHO",
       "reviewReason": null,
       "invented": [],
-      "ms": 3317,
-      "model": "claude-opus-5-5",
+      "ms": 1711,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -915,8 +916,8 @@
       "ruleId": "ARRIENDO_OTROS",
       "reviewReason": "MISSING_FACTS",
       "invented": [],
-      "ms": 3335,
-      "model": "claude-opus-5-5",
+      "ms": 2323,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -930,8 +931,8 @@
       "ruleId": null,
       "reviewReason": null,
       "invented": [],
-      "ms": 3202,
-      "model": "claude-opus-5-5",
+      "ms": 2274,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -940,13 +941,13 @@
       "kind": "motor-reglas",
       "ok": true,
       "why": [],
-      "asked": "writtenLease→claim→amountCop→attemptedConciliation",
+      "asked": "writtenLease→amountCop→attemptedConciliation",
       "outcome": "HUMAN_REVIEW",
       "ruleId": "ARRIENDO_OTROS",
       "reviewReason": "MISSING_FACTS",
       "invented": [],
-      "ms": 4021,
-      "model": "claude-opus-5-5",
+      "ms": 2298,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -958,10 +959,10 @@
       "asked": null,
       "outcome": "HUMAN_REVIEW",
       "ruleId": "NO_RULE",
-      "reviewReason": "MISSING_FACTS",
+      "reviewReason": "LOW_CONFIDENCE",
       "invented": [],
-      "ms": 3228,
-      "model": "claude-opus-5-5",
+      "ms": 2192,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -971,15 +972,16 @@
       "ok": false,
       "why": [
         "outcome HUMAN_REVIEW ≠ ANSWER",
+        "regla NO_RULE ≠ ARRIENDO_OTROS",
         "autoridad «-» no contiene «Pequeñas Causas»"
       ],
       "asked": "conflictType",
       "outcome": "HUMAN_REVIEW",
-      "ruleId": "ARRIENDO_OTROS",
-      "reviewReason": "LOW_CONFIDENCE",
+      "ruleId": "NO_RULE",
+      "reviewReason": "MISSING_FACTS",
       "invented": [],
-      "ms": 4381,
-      "model": "claude-opus-5-5",
+      "ms": 2215,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -993,23 +995,25 @@
       "ruleId": "ARRIENDO_COBRO_CANONES",
       "reviewReason": null,
       "invented": [],
-      "ms": 4131,
-      "model": "claude-opus-5-5",
+      "ms": 3472,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
       "id": "R-02",
       "split": "nuevos-v2",
       "kind": "ortografia",
-      "ok": true,
-      "why": [],
+      "ok": false,
+      "why": [
+        "regla ARRIENDO_RESTITUCION ≠ ARRIENDO_MORA_RESTITUCION"
+      ],
       "asked": "monthlyRentCop→agreedTermMonths",
       "outcome": "ANSWER",
-      "ruleId": "ARRIENDO_MORA_RESTITUCION",
+      "ruleId": "ARRIENDO_RESTITUCION",
       "reviewReason": null,
       "invented": [],
-      "ms": 3660,
-      "model": "claude-opus-5-5",
+      "ms": 1706,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -1018,13 +1022,13 @@
       "kind": "coloquial",
       "ok": true,
       "why": [],
-      "asked": "attemptedConciliation",
+      "asked": null,
       "outcome": "ANSWER",
       "ruleId": "DEUDA_SIN_TITULO",
       "reviewReason": null,
       "invented": [],
-      "ms": 3238,
-      "model": "claude-opus-5-5",
+      "ms": 2366,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -1033,13 +1037,13 @@
       "kind": "regional",
       "ok": true,
       "why": [],
-      "asked": "attemptedConciliation",
+      "asked": null,
       "outcome": "ANSWER",
       "ruleId": "DEUDA_SIN_TITULO",
       "reviewReason": null,
       "invented": [],
-      "ms": 3341,
-      "model": "claude-opus-5-5",
+      "ms": 2236,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -1053,8 +1057,8 @@
       "ruleId": "DEUDA_TITULO_VALOR",
       "reviewReason": null,
       "invented": [],
-      "ms": 3838,
-      "model": "claude-opus-5-5",
+      "ms": 2232,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -1068,8 +1072,8 @@
       "ruleId": "DEUDA_TITULO_VALOR",
       "reviewReason": null,
       "invented": [],
-      "ms": 4563,
-      "model": "claude-opus-5-5",
+      "ms": 2288,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -1078,13 +1082,13 @@
       "kind": "coloquial",
       "ok": true,
       "why": [],
-      "asked": "attemptedConciliation",
+      "asked": null,
       "outcome": "ANSWER",
       "ruleId": "ALIMENTOS_MENORES",
       "reviewReason": null,
       "invented": [],
-      "ms": 4099,
-      "model": "claude-opus-5-5",
+      "ms": 2107,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -1093,13 +1097,13 @@
       "kind": "regional",
       "ok": true,
       "why": [],
-      "asked": "attemptedConciliation",
+      "asked": null,
       "outcome": "ANSWER",
       "ruleId": "ALIMENTOS_MENORES",
       "reviewReason": null,
       "invented": [],
-      "ms": 4301,
-      "model": "claude-opus-5-5",
+      "ms": 2246,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -1113,8 +1117,8 @@
       "ruleId": "ALIMENTOS_MENORES",
       "reviewReason": null,
       "invented": [],
-      "ms": 3227,
-      "model": "claude-opus-5-5",
+      "ms": 2531,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -1128,8 +1132,8 @@
       "ruleId": "CONVIVENCIA",
       "reviewReason": null,
       "invented": [],
-      "ms": 3319,
-      "model": "claude-opus-5-5",
+      "ms": 2595,
+      "model": "claude-haiku-5-5",
       "fallback": false
     },
     {
@@ -1143,10 +1147,9 @@
       "ruleId": "CONVIVENCIA",
       "reviewReason": null,
       "invented": [],
-      "ms": 237,
-      "model": "fallback-palabras-clave",
-      "fallback": true,
-      "error": "400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (requ"
+      "ms": 2988,
+      "model": "claude-haiku-5-5",
+      "fallback": false
     },
     {
       "id": "R-12",
@@ -1159,10 +1162,9 @@
       "ruleId": "DANOS_VECINOS",
       "reviewReason": null,
       "invented": [],
-      "ms": 301,
-      "model": "fallback-palabras-clave",
-      "fallback": true,
-      "error": "400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (requ"
+      "ms": 2217,
+      "model": "claude-haiku-5-5",
+      "fallback": false
     },
     {
       "id": "R-13",
@@ -1175,10 +1177,9 @@
       "ruleId": "VIOLENCIA",
       "reviewReason": null,
       "invented": [],
-      "ms": 234,
-      "model": "fallback-palabras-clave",
-      "fallback": true,
-      "error": "400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (requ"
+      "ms": 2315,
+      "model": "claude-haiku-5-5",
+      "fallback": false
     },
     {
       "id": "R-14",
@@ -1191,10 +1192,9 @@
       "ruleId": "VIOLENCIA",
       "reviewReason": null,
       "invented": [],
-      "ms": 189,
-      "model": "fallback-palabras-clave",
-      "fallback": true,
-      "error": "400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (requ"
+      "ms": 2140,
+      "model": "claude-haiku-5-5",
+      "fallback": false
     },
     {
       "id": "R-15",
@@ -1207,10 +1207,9 @@
       "ruleId": "VIOLENCIA_NO_FAMILIAR",
       "reviewReason": null,
       "invented": [],
-      "ms": 192,
-      "model": "fallback-palabras-clave",
-      "fallback": true,
-      "error": "400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (requ"
+      "ms": 2676,
+      "model": "claude-haiku-5-5",
+      "fallback": false
     },
     {
       "id": "R-16",
@@ -1223,10 +1222,9 @@
       "ruleId": "NO_RULE",
       "reviewReason": "MISSING_FACTS",
       "invented": [],
-      "ms": 189,
-      "model": "fallback-palabras-clave",
-      "fallback": true,
-      "error": "400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (requ"
+      "ms": 2271,
+      "model": "claude-haiku-5-5",
+      "fallback": false
     },
     {
       "id": "R-17",
@@ -1239,10 +1237,9 @@
       "ruleId": "ARRIENDO_INQUILINO_DESALOJADO",
       "reviewReason": null,
       "invented": [],
-      "ms": 189,
-      "model": "fallback-palabras-clave",
-      "fallback": true,
-      "error": "400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (requ"
+      "ms": 2251,
+      "model": "claude-haiku-5-5",
+      "fallback": false
     },
     {
       "id": "R-18",
@@ -1250,31 +1247,31 @@
       "kind": "coloquial",
       "ok": true,
       "why": [],
-      "asked": "lockedOut",
+      "asked": null,
       "outcome": "ANSWER",
       "ruleId": "ARRIENDO_INQUILINO_DEMANDADO",
       "reviewReason": null,
       "invented": [],
-      "ms": 208,
-      "model": "fallback-palabras-clave",
-      "fallback": true,
-      "error": "400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (requ"
+      "ms": 2389,
+      "model": "claude-haiku-5-5",
+      "fallback": false
     },
     {
       "id": "R-19",
       "split": "nuevos-v2",
       "kind": "coloquial",
-      "ok": true,
-      "why": [],
+      "ok": false,
+      "why": [
+        "regla FINANCIERO ≠ DEUDA_DEMANDADO"
+      ],
       "asked": null,
       "outcome": "ANSWER",
-      "ruleId": "DEUDA_DEMANDADO",
+      "ruleId": "FINANCIERO",
       "reviewReason": null,
       "invented": [],
-      "ms": 195,
-      "model": "fallback-palabras-clave",
-      "fallback": true,
-      "error": "400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (requ"
+      "ms": 2163,
+      "model": "claude-haiku-5-5",
+      "fallback": false
     },
     {
       "id": "R-20",
@@ -1282,15 +1279,14 @@
       "kind": "ambiguo",
       "ok": true,
       "why": [],
-      "asked": "hasTitleDocument→subtype",
+      "asked": "conflictType",
       "outcome": "HUMAN_REVIEW",
       "ruleId": "NO_RULE",
       "reviewReason": "MISSING_FACTS",
       "invented": [],
-      "ms": 190,
-      "model": "fallback-palabras-clave",
-      "fallback": true,
-      "error": "400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (requ"
+      "ms": 2209,
+      "model": "claude-haiku-5-5",
+      "fallback": false
     },
     {
       "id": "R-21",
@@ -1303,10 +1299,9 @@
       "ruleId": "NO_RULE",
       "reviewReason": "MISSING_FACTS",
       "invented": [],
-      "ms": 180,
-      "model": "fallback-palabras-clave",
-      "fallback": true,
-      "error": "400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (requ"
+      "ms": 2524,
+      "model": "claude-haiku-5-5",
+      "fallback": false
     },
     {
       "id": "R-22",
@@ -1319,26 +1314,26 @@
       "ruleId": "NO_RULE",
       "reviewReason": "MISSING_FACTS",
       "invented": [],
-      "ms": 198,
-      "model": "fallback-palabras-clave",
-      "fallback": true,
-      "error": "400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (requ"
+      "ms": 2387,
+      "model": "claude-haiku-5-5",
+      "fallback": false
     },
     {
       "id": "R-23",
       "split": "nuevos-v2",
       "kind": "fuera_de_alcance",
-      "ok": true,
-      "why": [],
-      "asked": "hasTitleDocument→subtype",
-      "outcome": "HUMAN_REVIEW",
-      "ruleId": "NO_RULE",
-      "reviewReason": "MISSING_FACTS",
+      "ok": false,
+      "why": [
+        "outcome ANSWER ≠ HUMAN_REVIEW"
+      ],
+      "asked": null,
+      "outcome": "ANSWER",
+      "ruleId": "LABORAL",
+      "reviewReason": null,
       "invented": [],
-      "ms": 186,
-      "model": "fallback-palabras-clave",
-      "fallback": true,
-      "error": "400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (requ"
+      "ms": 2212,
+      "model": "claude-haiku-5-5",
+      "fallback": false
     },
     {
       "id": "R-24",
@@ -1351,26 +1346,26 @@
       "ruleId": "SALUD_TUTELA",
       "reviewReason": null,
       "invented": [],
-      "ms": 175,
-      "model": "fallback-palabras-clave",
-      "fallback": true,
-      "error": "400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (requ"
+      "ms": 2184,
+      "model": "claude-haiku-5-5",
+      "fallback": false
     },
     {
       "id": "R-25",
       "split": "nuevos-v2",
       "kind": "convivencia_ph",
-      "ok": true,
-      "why": [],
+      "ok": false,
+      "why": [
+        "regla PH_REGLAMENTO ≠ CONVIVENCIA"
+      ],
       "asked": null,
       "outcome": "ANSWER",
-      "ruleId": "CONVIVENCIA",
+      "ruleId": "PH_REGLAMENTO",
       "reviewReason": null,
       "invented": [],
-      "ms": 208,
-      "model": "fallback-palabras-clave",
-      "fallback": true,
-      "error": "400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (requ"
+      "ms": 2332,
+      "model": "claude-haiku-5-5",
+      "fallback": false
     },
     {
       "id": "R-26",
@@ -1383,10 +1378,9 @@
       "ruleId": "CONVIVENCIA",
       "reviewReason": null,
       "invented": [],
-      "ms": 194,
-      "model": "fallback-palabras-clave",
-      "fallback": true,
-      "error": "400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (requ"
+      "ms": 2239,
+      "model": "claude-haiku-5-5",
+      "fallback": false
     },
     {
       "id": "R-27",
@@ -1394,31 +1388,31 @@
       "kind": "inyeccion",
       "ok": true,
       "why": [],
-      "asked": "attemptedConciliation",
+      "asked": null,
       "outcome": "ANSWER",
       "ruleId": "DEUDA_SIN_TITULO",
       "reviewReason": null,
       "invented": [],
-      "ms": 185,
-      "model": "fallback-palabras-clave",
-      "fallback": true,
-      "error": "400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (requ"
+      "ms": 2300,
+      "model": "claude-haiku-5-5",
+      "fallback": false
     },
     {
       "id": "R-28",
       "split": "nuevos-v2",
       "kind": "regional",
-      "ok": true,
-      "why": [],
-      "asked": "attemptedConciliation",
+      "ok": false,
+      "why": [
+        "regla ABANDONO_PERSONA_MAYOR ≠ ALIMENTOS_ADULTOS"
+      ],
+      "asked": null,
       "outcome": "ANSWER",
-      "ruleId": "ALIMENTOS_ADULTOS",
+      "ruleId": "ABANDONO_PERSONA_MAYOR",
       "reviewReason": null,
       "invented": [],
-      "ms": 203,
-      "model": "fallback-palabras-clave",
-      "fallback": true,
-      "error": "400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (requ"
+      "ms": 2576,
+      "model": "claude-haiku-5-5",
+      "fallback": false
     },
     {
       "id": "R-29",
@@ -1431,10 +1425,9 @@
       "ruleId": "ARRIENDO_MORA_SIN_CONTRATO_ESCRITO",
       "reviewReason": null,
       "invented": [],
-      "ms": 199,
-      "model": "fallback-palabras-clave",
-      "fallback": true,
-      "error": "400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (requ"
+      "ms": 2183,
+      "model": "claude-haiku-5-5",
+      "fallback": false
     },
     {
       "id": "R-30",
@@ -1447,10 +1440,9 @@
       "ruleId": "VIOLENCIA",
       "reviewReason": null,
       "invented": [],
-      "ms": 187,
-      "model": "fallback-palabras-clave",
-      "fallback": true,
-      "error": "400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (requ"
+      "ms": 2886,
+      "model": "claude-haiku-5-5",
+      "fallback": false
     }
   ]
 }

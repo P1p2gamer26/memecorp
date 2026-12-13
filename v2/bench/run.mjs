@@ -21,7 +21,7 @@ const rs = L.ruleset;
 const knownAuthorities = new Set([...rs.rules.flatMap((r) => [r.authority?.name, r.ifConciliated?.authority?.name]), ...Object.values(rs.amountTiers).flat().map((t) => t.name), 'Juez civil: cuál depende del monto'].filter(Boolean));
 
 const cases = readdirSync(DIR).filter((f) => /^cases-.*\.jsonl$/.test(f)).flatMap((f) => readFileSync(join(DIR, f), 'utf8').trim().split('\n').map((l) => JSON.parse(l)))
-  .filter((c) => (mode === 'facts' ? c.facts : c.relato && !c.relato.startsWith('El mismo caso') && !c.relato.startsWith('Ya se hicieron')))
+  .filter((c) => (mode === 'facts' ? c.facts : c.relato && c.e2e !== false && !c.relato.startsWith('El mismo caso') && !c.relato.startsWith('Ya se hicieron')))
   .filter((c) => !onlySplit || c.split === onlySplit);
 
 function invented(out) {

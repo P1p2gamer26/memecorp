@@ -5,8 +5,9 @@ const VISTAS = {
   caso: () => import('./vistas/caso.js'),
   revision: () => import('./vistas/revisor.js'),
   transparencia: () => import('./vistas/transparencia.js'),
+  panel: () => import('./vistas/panel.js'),
 };
-const MENU = [['', '¿A qué puerta toco?'], ['caso', 'Consultar mi caso'], ['transparencia', 'Cómo funciona'], ['revision', 'Panel de revisión']];
+const MENU = [['', '¿A qué puerta toco?'], ['caso', 'Consultar mi caso'], ['transparencia', 'Cómo funciona'], ['panel', 'Panel de confianza'], ['revision', 'Panel de revisión']];
 
 const ajustes = (() => { try { return JSON.parse(localStorage.getItem('ajustes')) || {}; } catch { return {}; } })();
 const TAM = [100, 112.5, 125, 150];

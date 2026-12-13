@@ -10,7 +10,8 @@ import { getSource, sourceIndex } from './rules/sources.mjs';
 import { decideWith } from './engine/index.mjs';
 import { extract } from './engine/extract.mjs';
 import { cleanRelato, looksLikeInjection } from './engine/sanitize.mjs';
-import { append, getEntry, verifyChain } from './audit/log.mjs';
+import { append, getEntry, verifyChain, recent } from './audit/log.mjs';
+import { computeKpis } from './audit/kpis.mjs';
 import { engineRecord } from './audit/record.mjs';
 import { replay } from './audit/replay.mjs';
 import * as review from './review/service.mjs';
@@ -115,6 +116,12 @@ async function verificar(id) {
   };
 }
 
+// Para que el panel deje verificar una decisión reciente: solo id, tipo y fecha (sin relato ni datos personales).
+async function recentForPanel() {
+  const rows = await recent(8).catch(() => []);
+  return rows.filter((r) => r.type === 'ENGINE_DECISION').map((r) => ({ id: r.id, createdAt: r.createdAt, hash: `${r.hash.slice(0, 16)}…` }));
+}
+
 async function transparency() {
   const rs = L.ruleset;
   const resultsDir = join(ROOT, 'bench', 'results');
@@ -165,6 +172,8 @@ async function api(req, res, path, ip) {
   if (m === 'POST' && path === '/api/casos') return send(res, 201, await review.createCase(await readJson(req)));
   if (m === 'GET' && (p = path.match(/^\/api\/casos\/([^/]+)$/))) return send(res, 200, await review.publicCase(p[1]));
   if (m === 'GET' && path === '/api/transparencia') return send(res, 200, await transparency());
+  if (m === 'GET' && path === '/api/panel') return send(res, 200, await computeKpis(L));
+  if (m === 'GET' && path === '/api/panel/recientes') return send(res, 200, await recentForPanel());
   if (m === 'GET' && path === '/api/revision/perfiles') return send(res, 200, await review.reviewers());
   if (m === 'GET' && path === '/api/revision/cola') return send(res, 200, await review.queue(await rev()));
   if (m === 'GET' && path === '/api/revision/fuentes') { await rev(); return send(res, 200, review.sourcesForPicker()); }
