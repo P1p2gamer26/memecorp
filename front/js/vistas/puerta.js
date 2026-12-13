@@ -30,10 +30,29 @@ function burbuja(html, quien = 'sistema') {
 }
 
 function nuevo(relato) {
-  caso = { relato, respuestas: {} };
+  // Si ya hubo respuesta del chat, lo que escribe la persona se suma al mismo caso: no se empieza de cero.
+  if (caso?.seguir) caso.relato += `\n${relato}`;
+  else caso = { relato, respuestas: {} };
   inicio = performance.now();
   $('#zona-cuadro').hidden = true;
   burbuja(e(relato), 'persona');
+  avanzar();
+}
+
+/** Deja la caja abajo para seguir la conversación sobre el mismo caso. */
+function seguirConversando() {
+  caso.seguir = true;
+  const z = $('#zona-cuadro');
+  z.hidden = false;
+  const t = $('textarea', z);
+  if (t) t.placeholder = 'Agrega un dato, corrige algo o pregunta lo que quieras sobre tu caso';
+}
+
+/** La persona eligió otra opción (otro trámite): se pide su detalle sin perder lo ya contado. */
+function elegir(tramite, titulo) {
+  caso.respuestas.tramite = tramite;
+  inicio = performance.now();
+  burbuja(e(`Quiero ver: ${titulo}`), 'persona');
   avanzar();
 }
 
@@ -64,7 +83,12 @@ async function avanzar() {
     preguntar(o);
   } else if (o.origen === 'chat') {
     const nodo = responderChat(o, hilo, Math.max(1, Math.round((performance.now() - inicio) / 1000)));
-    nodo.addEventListener('click', (ev) => { if (ev.target.closest('[data-a="otro"]')) { caso = null; hilo.innerHTML = ''; $('#zona-cuadro').hidden = false; $('#relato')?.focus(); } });
+    nodo.addEventListener('click', (ev) => {
+      if (ev.target.closest('[data-a="otro"]')) { caso = null; hilo.innerHTML = ''; $('#zona-cuadro').hidden = false; $('#relato')?.focus(); }
+      const op = ev.target.closest('[data-tramite]');
+      if (op) elegir(op.dataset.tramite, op.dataset.titulo);
+    });
+    seguirConversando();
     nodo.scrollIntoView({ block: 'start', behavior: quieto() ? 'auto' : 'smooth' });
     $('#res-titulo', nodo)?.focus({ preventScroll: true });
   } else responder(o);

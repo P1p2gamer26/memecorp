@@ -203,3 +203,11 @@ dialog > * + * { margin-top: 1rem; } dialog h2 { font-size: 1.5rem; font-weight:
 .llevar input { width: 1.4rem; height: 1.4rem; }
 .resultado .normas a, .resultado__pie .enlace { display: inline-flex; align-items: center; min-height: 44px; }
 .sede-muni { display: flex; flex-wrap: wrap; gap: .5rem; align-items: end; margin-top: .5rem; }
+/* Opciones del chat: tarjetas que se pueden tocar */
+.opciones-chat { list-style: none; padding: 0; display: grid; gap: .6rem; }
+.opcion { border: 2px solid var(--linea); border-radius: .75rem; }
+.opcion--principal { border-color: var(--azul); padding: .8rem 1rem; display: grid; gap: .2rem; }
+.opcion__btn { width: 100%; text-align: left; background: none; border: 0; padding: .8rem 1rem; display: grid; gap: .2rem; min-height: 44px; cursor: pointer; color: inherit; font: inherit; }
+.opcion__btn:hover { background: var(--niebla); }
+.opcion span { color: var(--gris); }
+.opcion__det { padding: 0 1rem 1rem; }

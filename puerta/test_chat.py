@@ -152,3 +152,21 @@ def test_desempate():
     assert chat.desempatar("el arrendador me quiere sacar sin orden", fam) == "arriendo_inquilino_derechos"
     assert chat.desempatar("me reportaron en datacrédito y ya pagué", chat.FAMILIA["queja_banco_entidad_financiera"]) == "reporte_centrales_riesgo"
     assert chat.desempatar("el banco me cobró de más", chat.FAMILIA["queja_banco_entidad_financiera"]) is None
+
+
+def test_te_refieres_a(monkeypatch):
+    cat = {**CAT, "divorcio_contencioso": {**FICHA, "id": "divorcio_contencioso", "titulo": "Divorcio sin acuerdo"}}
+    def falso(sistema, usuario, esquema, max_tokens=500):
+        if "tramite" in esquema["properties"]:
+            return {"tramite": "divorcio_mutuo_acuerdo", "certeza": "media", "es_menor": "no", "municipio": "", "resumen": "x"}
+        if "siguiente_paso" in esquema["properties"]:
+            return {"siguiente_paso": "Pide cita en la notaría.", "por_que": "Lo hace la notaría.", "llevar": []}
+        return {"acuerdo": "si", "hijos": "no"}
+    monkeypatch.setattr(chat, "qwen", falso)
+    monkeypatch.setattr(chat, "candidatos", lambda r, c, k=5: list(c))
+    monkeypatch.setattr(chat, "parecidos", lambda r, c, k=4: [])
+    monkeypatch.setattr(chat, "confianza", lambda r, f: 0.3)
+    r = chat.responder({"mensajes": [{"rol": "persona", "texto": "problema con mi esposo"}]}, cat, [])
+    assert r["tipo"] == "pregunta" and r["pregunta"]["id"] == "tramite" and r["pregunta"]["opciones"][-1][0] == "otro"
+    r = chat.responder({"mensajes": [{"rol": "persona", "texto": "problema con mi esposo"}], "respuestas": {"tramite": "divorcio_contencioso"}}, cat, [])
+    assert r["tipo"] == "respuesta" and r["tramite"] == "divorcio_contencioso" and r["opciones"][0]["tipo"] == "principal"
