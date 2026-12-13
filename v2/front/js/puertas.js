@@ -13,20 +13,18 @@ export const PUERTAS = {
   juez: { nombre: 'Juez', atiende: 'Devolución de un inmueble arrendado y cobro de deudas con documento firmado.', color: '#0943B5' },
 };
 export const PUERTAS_DEL_RETO = ['comisaria', 'inspeccion', 'conciliacion', 'equidad', 'juez'];
-const AYUDA = 'Toca una puerta para saber qué atiende.';
+export const AYUDA = 'Toca una puerta para saber qué atiende.';
 
 const dibujo = (id) => `<span class="puerta" data-color="${id}" aria-hidden="true"><span class="puerta__luz"></span><span class="puerta__hoja"><span class="puerta__placa">${icono(ICONO_PUERTA[id])}</span><i></i><i></i><b></b></span></span>`;
 
-export const calle = () => `<section class="calle-v2" aria-labelledby="calle-titulo">
-  <h2 id="calle-titulo" class="sr">Las puertas más comunes</h2>
-  <ul class="puertas">${PUERTAS_DEL_RETO.map((id) => `<li><button type="button" class="puerta-btn" data-puerta="${id}" aria-expanded="false" aria-controls="que-atiende">${dibujo(id)}<span class="puerta-btn__nombre">${e(PUERTAS[id].nombre)}</span></button></li>`).join('')}</ul>
-  <div class="anden" id="que-atiende" aria-live="polite"><p>${AYUDA}</p></div>
-</section>`;
+// La fila de puertas, igual que en la V1 (ul.puertas dentro de .calle).
+export const filaPuertas = () => `<ul class="puertas">${PUERTAS_DEL_RETO.map((id) => `<li><button type="button" class="puerta-btn" data-puerta="${id}" aria-expanded="false" aria-controls="que-atiende">${dibujo(id)}<span class="puerta-btn__nombre">${e(PUERTAS[id].nombre)}</span></button></li>`).join('')}</ul>`;
 
 let normas = null;
 const pedirNormas = () => (normas ??= api('GET', '/api/puertas').then((r) => (r.error ? {} : r.puertas ?? {})).catch(() => ({})));
 
-export function conectarCalle(raiz) {
+// Abre una puerta a la vez y escribe en el andén (#que-atiende) qué atiende y la norma que la respalda.
+export function conectarPuertas(raiz) {
   $$('[data-color]', raiz).forEach((p) => p.style.setProperty('--c', PUERTAS[p.dataset.color].color));
   const anden = $('#que-atiende', raiz);
   pedirNormas();
@@ -36,7 +34,7 @@ export function conectarCalle(raiz) {
     b.setAttribute('aria-expanded', String(!abierta));
     if (abierta) { anden.innerHTML = `<p>${AYUDA}</p>`; return; }
     const id = b.dataset.puerta, p = PUERTAS[id];
-    anden.innerHTML = `<p><strong>${e(p.nombre)}:</strong> ${e(p.atiende.charAt(0).toLowerCase() + p.atiende.slice(1))}</p>`;
+    anden.innerHTML = `<p>${e(p.nombre)}: ${e(p.atiende.charAt(0).toLowerCase() + p.atiende.slice(1))}</p>`;
     const citas = (await pedirNormas())[id] ?? [];
     if (citas.length && b.getAttribute('aria-expanded') === 'true') anden.insertAdjacentHTML('beforeend', `<div class="anden__norma"><span>La respalda:</span> ${sello(citas, { claro: true })}</div>`);
   }));

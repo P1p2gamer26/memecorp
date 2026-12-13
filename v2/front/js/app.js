@@ -1,7 +1,8 @@
 import { $, e, icono, anunciar } from './util.js';
 
 const VISTAS = {
-  '': () => import('./vistas/puerta.js'),
+  '': () => import('./vistas/inicio.js'),
+  puerta: () => import('./vistas/puerta.js'),
   caso: () => import('./vistas/caso.js'),
   revision: () => import('./vistas/revisor.js'),
   transparencia: () => import('./vistas/transparencia.js'),
@@ -9,7 +10,7 @@ const VISTAS = {
   estadisticas: () => import('./vistas/estadisticas.js'),
 };
 // La persona ve primero lo suyo; lo del jurado y el equipo va aparte, a un clic.
-const MENU = [['', 'Orientarme'], ['caso', 'Consultar mi caso'], ['estadisticas', 'Estadísticas']];
+const MENU = [['puerta', 'Orientarme'], ['caso', 'Consultar mi caso'], ['estadisticas', 'Estadísticas']];
 const EQUIPO = [['transparencia', 'Cómo funciona'], ['panel', 'Panel de confianza'], ['revision', 'Panel de revisión']];
 const enlace = ([r, t], actual) => `<li><a href="#/${r}" ${r === actual ? 'aria-current="page"' : ''}>${e(t)}</a></li>`;
 
@@ -76,7 +77,7 @@ async function pintar() {
   const main = $('#contenido');
   const modulo = await cargar();
   if (mio !== turno) return;
-  main.className = `vista-${vista || 'puerta'}`;
+  main.className = `vista-${VISTAS[vista] ? vista || 'inicio' : 'inicio'}`;
   await modulo.montar(main, decodeURIComponent(sub));
   if (mio !== turno) return;
   document.title = `${modulo.titulo} | ¿A qué puerta toco? (prototipo V2)`;

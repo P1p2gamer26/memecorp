@@ -23,7 +23,7 @@ export function montar(main, codigo) {
       <button class="btn btn--azul" type="submit">Consultar</button>
     </form>
     <div id="estado" aria-live="polite"></div>
-    <p class="menor sin-codigo">¿No tienes código? Se entrega cuando una persona necesita revisar tu caso. Puedes <a href="#/">contar tu caso</a> para empezar.</p>
+    <p class="menor sin-codigo">¿No tienes código? Se entrega cuando una persona necesita revisar tu caso. Puedes <a href="#/puerta">contar tu caso</a> para empezar.</p>
   </div>`;
   const f = $('#buscar'), campo = f.elements.codigo;
   campo.addEventListener('input', () => { const n = normalizar(campo.value); if (n !== campo.value && campo.value.length > 3) campo.value = n; });
