@@ -42,7 +42,7 @@ function cabecera(actual) {
 }
 // Enlace a la presentación del proyecto. Se toma de config.js.
 const pres = $('#presentacion');
-if (pres && /^https:\/\//.test(window.CONFIG?.presentacion || '')) { pres.href = window.CONFIG.presentacion; pres.hidden = false; }
+if (pres && /^(https:\/\/|\/[^/])/.test(window.CONFIG?.presentacion || '')) { pres.href = window.CONFIG.presentacion; pres.hidden = false; }
 $('#pie').innerHTML = `<div class="ancho pie__fila">
   <div><p class="pie__marca">Mi Justicia</p><p>Centro de dudas, contacto y procesos.</p><p>Prototipo para el GovTech Hackathon 2026, reto de MinJusticia y Rama Judicial. Orienta, no presta asesoría jurídica.</p></div>
   <div><h2>Si es urgente</h2><ul><li><a href="tel:123">123, emergencias</a></li><li><a href="tel:155">155, violencia contra la mujer</a></li><li><a href="tel:141">141, niñas, niños y adolescentes</a></li><li><a href="tel:106">106, salud mental</a></li></ul></div>

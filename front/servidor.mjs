@@ -8,7 +8,7 @@ const raiz = process.env.SITIO || path.dirname(fileURLToPath(import.meta.url)); 
 const puerto = Number(process.argv[2] || process.env.PORT || 4173);
 const TIPOS = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
-  '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8',
+  '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.pdf': 'application/pdf',
 };
 
 // /v1/* va al chat (puerta/chat.py): una sola dirección para el front y el chat, también detrás de un túnel.
