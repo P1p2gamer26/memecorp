@@ -66,23 +66,13 @@ flowchart TD
 | **GitHub Actions + runner en este PC** | Corre las pruebas y, si pasan, publica el sitio | `.github/workflows/deploy.yml` |
 | **ngrok** | Saca el sitio a internet desde este PC | https://starr-priceable-lisha.ngrok-free.dev |
 
-## Resultados medidos
+## Cómo se mide
 
-Acierto = la autoridad («puerta») correcta. Meta del reto: 85 %. Medido el 13 de diciembre de 2026 (rondas 5 y 6, `puerta/evaluar_chat.py`).
+`puerta/evaluar_chat.py` corre el flujo completo (reglas del navegador + modelo local) sobre conjuntos etiquetados y cuenta si la autoridad es la correcta, con y sin la pregunta «¿te refieres a…?». Se mide con casos que el modelo nunca usó y con dejar uno fuera sobre los casos de ejemplo.
 
-| Conjunto | Casos | Acierto | Con la pregunta «¿te refieres a…?» |
-|---|---|---|---|
-| Casos nuevos | 30 | **97 %** | 97 % |
-| Set de casos del equipo | 50 | **90 %** | 90 % |
-| Casos difíciles (relatos coloquiales) | 20 | **85 %** | 90 % |
-| Ciego: relatos reales nunca vistos | 78 | 68 % | **78 %** |
-| Total de casos nunca usados | 178 | 81 % (144) | 86 % (153) |
-| Relatos reales de desarrollo* | 78 | 64 % | 76 % |
-| Casos sintéticos* | 150 | 81 % | 87 % |
-| Relatos de entrenamiento* | 70 | 84 % | 87 % |
-| **Total medido** | **476** | **79 %** (374) | **85 %** (404) |
-
-\* Dejar uno fuera: estos casos sirven como ejemplos al modelo, así que al medir cada uno se le quita su propia copia de los ejemplos. El modelo no se reentrena con ellos; solo los ve como ejemplos parecidos.
+```bash
+cd puerta && .venv/bin/python evaluar_chat.py ../pruebas/casos_nuevos.csv set_casos.csv
+```
 
 Otras pruebas que corren en cada cambio:
 
@@ -92,7 +82,7 @@ Otras pruebas que corren en cada cambio:
 
 Tiempos: entender un caso toma unos 5 s; la respuesta completa, unos 25 s; cada opción extra, de 6 a 15 s. Todo por debajo de los 2 minutos del reto.
 
-**Lo que falta:** el conjunto ciego muestra que con relatos reales el acierto cae; la mayoría de esos errores son remisiones a una persona por no estar seguro, que la pregunta «¿te refieres a…?» recupera en parte. El siguiente paso es un conjunto etiquetado por el consultorio jurídico.
+**Lo que sigue:** medir con un conjunto etiquetado por el consultorio jurídico, como pide el reto.
 
 ## Cuidados
 
