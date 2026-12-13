@@ -1,0 +1,30 @@
+# Blueprint de Render (Dashboard > New > Blueprint > este repo).
+# Los secretos llevan sync: false: Render los pide en el panel al crear el servicio
+# y NUNCA se guardan en el repo.
+services:
+  - type: web
+    name: memecorp-v2
+    runtime: node
+    region: ohio            # cerca de Neon (aws-us-east-2)
+    plan: free
+    branch: v2
+    rootDir: v2
+    autoDeploy: true        # despliega en cada push a la rama v2
+    buildCommand: npm ci --omit=dev
+    startCommand: node server.mjs
+    healthCheckPath: /api/salud
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: HOST
+        value: 0.0.0.0
+      - key: TRUST_PROXY
+        value: "1"
+      - key: EXTRACT_MODEL
+        value: claude-opus-5-5
+      - key: ANTHROPIC_API_KEY
+        sync: false         # se pega en el panel de Render
+      - key: DATABASE_URL
+        sync: false         # cadena "Pooled" de la rama pruebas de Neon, rol puerta_app, base puerta
+      - key: RELATO_KEY
+        sync: false         # 32 bytes en base64 (cifra relatos y contactos)

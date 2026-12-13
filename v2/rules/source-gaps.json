@@ -1,0 +1,9 @@
+{
+  "gaps": [
+    { "gap": "Línea de emergencias 123", "where": "Ruta de protección (VIOLENCIA, VIOLENCIA_NO_FAMILIAR)", "behavior": "No se muestra el número; la pantalla dice «Canal de emergencia pendiente de fuente verificada» y da la Comisaría y la línea 122 de la Fiscalía (SRC-021)" },
+    { "gap": "Línea 155 (orientación a mujeres víctimas de violencia)", "where": "Ruta de protección", "behavior": "No se muestra" },
+    { "gap": "Casa de Justicia como alternativa presencial", "where": "Revisión humana y remisión", "behavior": "La alternativa presencial es la Personería o el consultorio jurídico (SRC-017, SRC-011)" },
+    { "gap": "Directorio de comisarías de familia e inspecciones de policía (direcciones y horarios)", "where": "Autoridades fijas", "behavior": "Se nombra la autoridad sin dirección; la V1 consulta datos.gov.co, que no está en la lista verificada" },
+    { "gap": "Ley 675 de 2001 (propiedad horizontal)", "where": "Conflictos en conjuntos y edificios", "behavior": "HUMAN_REVIEW con motivo SOURCE_GAP" }
+  ]
+}

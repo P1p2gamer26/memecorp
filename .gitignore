@@ -9,6 +9,7 @@ __pycache__/
 # secretos locales: nunca subir
 .env
 .env.*
+!.env.example
 
 # texto público sin anonimizar: no se sube
 puerta/casos_reales/crudos.jsonl

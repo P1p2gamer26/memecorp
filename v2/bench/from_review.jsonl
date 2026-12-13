@@ -1,0 +1,2 @@
+{"id":"REV-3FUQ-QH","split":"from-review","origin":"revision-humana","cause":"COVERAGE_GAP","facts":{"conflictType":{"value":"otro","confidence":1}},"questionsAsked":1,"expected":{"outcome":"HUMAN_REVIEW"}}
+{"id":"REV-APDN-5T","split":"from-review","origin":"revision-humana","cause":"COVERAGE_GAP","facts":{"conflictType":{"value":"otro","confidence":1}},"questionsAsked":1,"expected":{"outcome":"HUMAN_REVIEW"}}

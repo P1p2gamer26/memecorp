@@ -1,0 +1,23 @@
+{
+  "current": "1.0.1",
+  "entries": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-13",
+      "hash": "9330069379069b39827a302ff11c21ba1aca712b0de5c68fd0ffdd3eaae62e16",
+      "proposedBy": "equipo-memecorp",
+      "approvedBy": "revision-equipo (pendiente abogado)",
+      "summary": "Primera versión V2: 17 reglas migradas de motor-reglas con sourceId y cita literal, regla explícita CONCILIACION_PREVIA con excepciones, CONVIVENCIA_PH como SOURCE_GAP y NO_RULE hacia revisión humana.",
+      "released": false
+    },
+    {
+      "version": "1.0.1",
+      "date": "2026-12-13",
+      "hash": "6e962708a2d37285d5c6b52c58ab3d6de5dd115072a767013af1aeccaf66c209",
+      "proposedBy": "equipo-memecorp",
+      "approvedBy": "revision-equipo (pendiente abogado)",
+      "summary": "La pregunta de conciliación ya no nombra la Casa de Justicia (SOURCE_GAP); solo lugares citados en la Ley 2220, art. 10. Reglas sin cambios.",
+      "released": false
+    }
+  ]
+}

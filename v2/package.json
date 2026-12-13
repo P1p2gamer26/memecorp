@@ -1,0 +1,19 @@
+{
+  "name": "puerta-v2",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node --import ./tools/load-env.mjs server.mjs",
+    "validate": "node rules/validate.mjs --report",
+    "bench": "node bench/run.mjs --facts && node bench/run.mjs --e2e --fallback",
+    "db:setup": "node --import ./tools/load-env.mjs db/setup.mjs",
+    "bench:claude": "node --import ./tools/load-env.mjs bench/run.mjs --e2e"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.20.0",
+    "pg": "8.23.1"
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "generatedFrom": "motor-reglas (lista de fuentes verificadas del equipo, 2026-12-12)",
+  "sources": [
+    {
+      "sourceId": "SRC-001",
+      "key": "cgp",
+      "type": "norma",
+      "title": "Ley 1564 de 2012 (Código General del Proceso)",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425",
+      "consultedAt": "2026-12-12",
+      "origin": "Gestor Normativo de Función Pública, vía Croma",
+      "file": "SRC-001.md"
+    },
+    {
+      "sourceId": "SRC-002",
+      "key": "conciliacion",
+      "type": "norma",
+      "title": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766",
+      "consultedAt": "2026-12-12",
+      "origin": "Gestor Normativo de Función Pública, vía Croma",
+      "file": "SRC-002.md"
+    },
+    {
+      "sourceId": "SRC-003",
+      "key": "policia",
+      "type": "norma",
+      "title": "Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia Ciudadana)",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80538",
+      "consultedAt": "2026-12-12",
+      "origin": "Gestor Normativo de Función Pública, vía Croma",
+      "file": "SRC-003.md"
+    },
+    {
+      "sourceId": "SRC-004",
+      "key": "comisarias",
+      "type": "norma",
+      "title": "Ley 2126 de 2021 (Comisarías de Familia)",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168066",
+      "consultedAt": "2026-12-12",
+      "origin": "Gestor Normativo de Función Pública, vía Croma",
+      "file": "SRC-004.md"
+    },
+    {
+      "sourceId": "SRC-005",
+      "key": "infancia",
+      "type": "norma",
+      "title": "Ley 1098 de 2006 (Código de la Infancia y la Adolescencia)",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=22106",
+      "consultedAt": "2026-12-12",
+      "origin": "Gestor Normativo de Función Pública, vía Croma",
+      "file": "SRC-005.md"
+    },
+    {
+      "sourceId": "SRC-006",
+      "key": "violencia_intrafamiliar",
+      "type": "norma",
+      "title": "Ley 294 de 1996 (violencia intrafamiliar)",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5387",
+      "consultedAt": "2026-12-12",
+      "origin": "Gestor Normativo de Función Pública, vía Croma",
+      "file": "SRC-006.md"
+    },
+    {
+      "sourceId": "SRC-007",
+      "key": "arrendamiento",
+      "type": "norma",
+      "title": "Ley 820 de 2003 (arrendamiento de vivienda urbana)",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8738",
+      "consultedAt": "2026-12-12",
+      "origin": "Gestor Normativo de Función Pública, vía Croma",
+      "file": "SRC-007.md"
+    },
+    {
+      "sourceId": "SRC-008",
+      "key": "consumidor",
+      "type": "norma",
+      "title": "Ley 1480 de 2011 (Estatuto del Consumidor)",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=44306",
+      "consultedAt": "2026-12-12",
+      "origin": "Gestor Normativo de Función Pública, vía Croma",
+      "file": "SRC-008.md"
+    },
+    {
+      "sourceId": "SRC-009",
+      "key": "cptss",
+      "type": "norma",
+      "title": "Decreto 2158 de 1948 (Código Procesal del Trabajo y de la Seguridad Social)",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5259",
+      "consultedAt": "2026-12-12",
+      "origin": "Gestor Normativo de Función Pública, vía Croma",
+      "file": "SRC-009.md"
+    },
+    {
+      "sourceId": "SRC-010",
+      "key": "tutela",
+      "type": "norma",
+      "title": "Constitución Política art. 86 y Decreto 2591 de 1991",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5304",
+      "consultedAt": "2026-12-12",
+      "origin": "Gestor Normativo de Función Pública, vía Croma",
+      "file": "SRC-010.md"
+    },
+    {
+      "sourceId": "SRC-011",
+      "key": "consultorios",
+      "type": "norma",
+      "title": "Ley 2113 de 2021 (consultorios jurídicos)",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026",
+      "consultedAt": "2026-12-12",
+      "origin": "Gestor Normativo de Función Pública, vía Croma",
+      "file": "SRC-011.md"
+    },
+    {
+      "sourceId": "SRC-012",
+      "key": "jueces_paz",
+      "type": "norma",
+      "title": "Ley 497 de 1999 (jueces de paz)",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4553",
+      "consultedAt": "2026-12-12",
+      "origin": "Gestor Normativo de Función Pública, vía Croma",
+      "file": "SRC-012.md"
+    },
+    {
+      "sourceId": "SRC-013",
+      "key": "descongestion",
+      "type": "norma",
+      "title": "Ley 1395 de 2010 (modifica el art. 12 del Código Procesal del Trabajo)",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=39994",
+      "consultedAt": "2026-12-12",
+      "origin": "Gestor Normativo de Función Pública, vía Croma",
+      "file": "SRC-013.md"
+    },
+    {
+      "sourceId": "SRC-014",
+      "key": "cpp",
+      "type": "norma",
+      "title": "Ley 906 de 2004 (Código de Procedimiento Penal)",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787",
+      "consultedAt": "2026-12-12",
+      "origin": "Gestor Normativo de Función Pública, vía Croma",
+      "file": "SRC-014.md"
+    },
+    {
+      "sourceId": "SRC-015",
+      "key": "codigo_penal",
+      "type": "norma",
+      "title": "Ley 599 de 2000 (Código Penal)",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=6388",
+      "consultedAt": "2026-12-12",
+      "origin": "Gestor Normativo de Función Pública, vía Croma",
+      "file": "SRC-015.md"
+    },
+    {
+      "sourceId": "SRC-016",
+      "key": "inspeccion_trabajo",
+      "type": "norma",
+      "title": "Ley 1610 de 2013 (inspecciones del trabajo)",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=51147",
+      "consultedAt": "2026-12-12",
+      "origin": "Gestor Normativo de Función Pública, vía Croma",
+      "file": "SRC-016.md"
+    },
+    {
+      "sourceId": "SRC-017",
+      "key": "municipios",
+      "type": "norma",
+      "title": "Ley 136 de 1994 (régimen municipal)",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=329",
+      "consultedAt": "2026-12-12",
+      "origin": "Gestor Normativo de Función Pública, vía Croma",
+      "file": "SRC-017.md"
+    },
+    {
+      "sourceId": "SRC-018",
+      "key": "codigo_civil",
+      "type": "norma",
+      "title": "Código Civil (Ley 84 de 1873)",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_civil.html",
+      "consultedAt": "2026-12-12",
+      "origin": "Secretaría del Senado (secretariasenado.gov.co)",
+      "file": "SRC-018.md"
+    },
+    {
+      "sourceId": "SRC-019",
+      "key": "registro_civil",
+      "type": "norma",
+      "title": "Decreto 1260 de 1970 (Estatuto del Registro del Estado Civil)",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8256",
+      "consultedAt": "2026-12-12",
+      "origin": "Gestor Normativo de Función Pública, vía Croma",
+      "file": "SRC-019.md"
+    },
+    {
+      "sourceId": "SRC-020",
+      "key": "cst",
+      "type": "norma",
+      "title": "Código Sustantivo del Trabajo",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo_pr008.html#239",
+      "consultedAt": "2026-12-12",
+      "origin": "Secretaría del Senado (secretariasenado.gov.co)",
+      "file": "SRC-020.md"
+    },
+    {
+      "sourceId": "SRC-021",
+      "key": "fiscalia_denuncia",
+      "type": "pagina",
+      "title": "Fiscalía General de la Nación: /servicios-de-informacion-al-ciudadano/donde-y-como-denunciar/",
+      "url": "https://www.fiscalia.gov.co/servicios-de-informacion-al-ciudadano/donde-y-como-denunciar/",
+      "consultedAt": "2026-12-12",
+      "origin": "Fiscalía General de la Nación",
+      "file": "SRC-021.md",
+      "channels": {
+        "denuncia_facil": {
+          "texto": "Denuncia Fácil (en línea)",
+          "url": "https://sicecon.fiscalia.gov.co/denuncia/ingresoPrincipal"
+        },
+        "linea_122": {
+          "texto": "Línea 122 desde celular (gratis, 24 horas)",
+          "telefono": "122",
+          "evidencia": "desde celular al 122"
+        },
+        "sedes": {
+          "texto": "Sedes para denunciar en persona (página oficial de la Fiscalía)",
+          "url": "https://www.fiscalia.gov.co/servicios-de-informacion-al-ciudadano/donde-y-como-denunciar/",
+          "evidencia": "Centros de Atención de la Fiscalía – CAF"
+        }
+      }
+    },
+    {
+      "sourceId": "SRC-022",
+      "key": "sic_demandas",
+      "type": "pagina",
+      "title": "Superintendencia de Industria y Comercio: /temas/asuntos-jurisdiccionales/demandas-y-gestion-de-expedientes",
+      "url": "https://sedeelectronica.sic.gov.co/temas/asuntos-jurisdiccionales/demandas-y-gestion-de-expedientes",
+      "consultedAt": "2026-12-12",
+      "origin": "Superintendencia de Industria y Comercio",
+      "file": "SRC-022.md",
+      "channels": {
+        "demandas": {
+          "texto": "Demandar ante la SIC (canales en línea)",
+          "url": "https://sedeelectronica.sic.gov.co/temas/asuntos-jurisdiccionales/demandas-y-gestion-de-expedientes",
+          "evidencia": "Radicar demandas en materia de Protección al Consumidor"
+        },
+        "modelo_reclamo": {
+          "texto": "Modelo de reclamo directo de la SIC",
+          "url": "https://sedeelectronica.sic.gov.co/sites/default/files/2026-03/reclamo_directo.docx"
+        }
+      }
+    },
+    {
+      "sourceId": "SRC-023",
+      "key": "sic_facilita",
+      "type": "pagina",
+      "title": "Superintendencia de Industria y Comercio: /temas/proteccion-al-consumidor",
+      "url": "https://sedeelectronica.sic.gov.co/temas/proteccion-al-consumidor",
+      "consultedAt": "2026-12-12",
+      "origin": "Superintendencia de Industria y Comercio",
+      "file": "SRC-023.md",
+      "channels": {
+        "sic_facilita": {
+          "texto": "SIC Facilita (arreglo amigable con el vendedor, en línea)",
+          "url": "https://sicfacilita.sic.gov.co/SICFacilita/index.xhtml"
+        }
+      }
+    }
+  ]
+}

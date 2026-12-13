@@ -1,0 +1,2925 @@
+{
+  "version": "1.0.1",
+  "status": "approved",
+  "createdAt": "2026-12-13",
+  "approvedBy": "equipo-memecorp (pendiente revisión de abogado)",
+  "config": {
+    "smmlvCop": 1750905,
+    "smmlvYear": 2026,
+    "smmlvSource": "Banco de la República, serie 15416, vía Croma (consultado 2026-12-12)",
+    "confidenceThreshold": 0.6,
+    "violenceThreshold": 0.3,
+    "maxQuestions": 1,
+    "reviewEtaHours": 24,
+    "unknownMeansFalse": [
+      "violenceRisk",
+      "lockedOut"
+    ],
+    "unknownFailsRule": [
+      "subtype"
+    ],
+    "protection": {
+      "fromRules": [
+        "VIOLENCIA",
+        "VIOLENCIA_NO_FAMILIAR"
+      ],
+      "emergencyGapNotice": "Si estás en peligro ahora, busca ayuda inmediata. El número de emergencias está pendiente de una fuente verificada en esta herramienta."
+    },
+    "disclaimer": "Esto es orientación, no asesoría jurídica. Si tu caso es urgente o complejo, busca a una persona: la Personería de tu municipio o el consultorio jurídico de una universidad, que es gratuito.",
+    "referral": {
+      "text": "Te remito a la Personería de tu municipio, que ejerce las funciones del Ministerio Público y defiende los intereses de la sociedad. También puedes ir al consultorio jurídico de una universidad, que es gratuito.",
+      "legalBasis": [
+        {
+          "sourceId": "SRC-017",
+          "norm": "Ley 136 de 1994 (régimen municipal)",
+          "article": "168",
+          "articleLabel": "art. 168",
+          "quote": "Las personerías municipales y distritales son las entidades encargadas de ejercer el control administrativo en el municipio"
+        },
+        {
+          "sourceId": "SRC-017",
+          "norm": "Ley 136 de 1994 (régimen municipal)",
+          "article": "168",
+          "articleLabel": "art. 168",
+          "quote": "ejercerán las funciones del Ministerio Público"
+        },
+        {
+          "sourceId": "SRC-017",
+          "norm": "Ley 136 de 1994 (régimen municipal)",
+          "article": "178",
+          "articleLabel": "art. 178 nums. 2 y 6",
+          "quote": "2. Defender los intereses de la sociedad."
+        },
+        {
+          "sourceId": "SRC-017",
+          "norm": "Ley 136 de 1994 (régimen municipal)",
+          "article": "178",
+          "articleLabel": "art. 178 nums. 2 y 6",
+          "quote": "6. Intervenir en los procesos civiles y penales en la forma prevista por las respectivas disposiciones procedimentales."
+        },
+        {
+          "sourceId": "SRC-011",
+          "norm": "Ley 2113 de 2021 (consultorios jurídicos)",
+          "article": "2",
+          "articleLabel": "art. 2",
+          "quote": "prestando el servicio obligatorio y gratuito de asistencia jurídica"
+        },
+        {
+          "sourceId": "SRC-011",
+          "norm": "Ley 2113 de 2021 (consultorios jurídicos)",
+          "article": "5",
+          "articleLabel": "art. 5",
+          "quote": "Las Instituciones de Educación Superior con Programa de Pregrado en Derecho tendrán un Consultorio Jurídico"
+        }
+      ]
+    },
+    "inPerson": {
+      "text": "Atención presencial: la Personería de tu municipio o el consultorio jurídico gratuito de una universidad.",
+      "legalBasis": [
+        {
+          "sourceId": "SRC-017",
+          "norm": "Ley 136 de 1994 (régimen municipal)",
+          "article": "168",
+          "articleLabel": "art. 168",
+          "quote": "Las personerías municipales y distritales son las entidades encargadas de ejercer el control administrativo en el municipio"
+        },
+        {
+          "sourceId": "SRC-017",
+          "norm": "Ley 136 de 1994 (régimen municipal)",
+          "article": "168",
+          "articleLabel": "art. 168",
+          "quote": "ejercerán las funciones del Ministerio Público"
+        },
+        {
+          "sourceId": "SRC-011",
+          "norm": "Ley 2113 de 2021 (consultorios jurídicos)",
+          "article": "2",
+          "articleLabel": "art. 2",
+          "quote": "prestando el servicio obligatorio y gratuito de asistencia jurídica"
+        },
+        {
+          "sourceId": "SRC-011",
+          "norm": "Ley 2113 de 2021 (consultorios jurídicos)",
+          "article": "5",
+          "articleLabel": "art. 5",
+          "quote": "Las Instituciones de Educación Superior con Programa de Pregrado en Derecho tendrán un Consultorio Jurídico"
+        }
+      ]
+    },
+    "lawyerStep": {
+      "text": "Para demandar, en general necesitas un abogado (salvo los casos en que la ley te deja actuar directamente). Si no puedes pagarlo, el consultorio jurídico de una universidad da asesoría y representación judicial gratis.",
+      "legalBasis": [
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "73",
+          "articleLabel": "art. 73",
+          "quote": "Las personas que hayan de comparecer al proceso deberán hacerlo por conducto de abogado legalmente autorizado, excepto en los casos en que la ley permita su intervención directa."
+        },
+        {
+          "sourceId": "SRC-011",
+          "norm": "Ley 2113 de 2021 (consultorios jurídicos)",
+          "article": "6",
+          "articleLabel": "art. 6",
+          "quote": "Los Consultorios Jurídicos prestarán servicios de asesoría jurídica, conciliación extrajudicial en derecho, representación judicial y extrajudicial"
+        },
+        {
+          "sourceId": "SRC-011",
+          "norm": "Ley 2113 de 2021 (consultorios jurídicos)",
+          "article": "2",
+          "articleLabel": "art. 2",
+          "quote": "prestando el servicio obligatorio y gratuito de asistencia jurídica"
+        }
+      ]
+    },
+    "amountNote": {
+      "claim": "El monto es el valor de lo que pides al presentar la demanda, sin contar intereses que se causen después.",
+      "tenancy": "Para pedir que te devuelvan el inmueble, el monto no es lo que te deben: es el canon actual multiplicado por los meses del plazo que pactaron al inicio del contrato. Si el contrato no tiene plazo, se cuentan 12 meses de canon.",
+      "legalBasis": [
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "25",
+          "articleLabel": "art. 25",
+          "quote": "Son de mínima cuantía cuando versen sobre pretensiones patrimoniales que no excedan el equivalente a cuarenta salarios mínimos legales mensuales vigentes (40 smlmv)."
+        },
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "25",
+          "articleLabel": "art. 25",
+          "quote": "Son de menor cuantía cuando versen sobre pretensiones patrimoniales que excedan el equivalente a cuarenta salarios mínimos legales mensuales vigentes (40 smlmv) sin exceder el equivalente a ciento cincuenta salarios mínimos legales mensuales vigentes (150 smlmv)"
+        },
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "26",
+          "articleLabel": "art. 26 num. 1",
+          "quote": "1. Por el valor de todas las pretensiones al tiempo de la demanda, sin tomar en cuenta los frutos, intereses, multas o perjuicios reclamados como accesorios que se causen con posterioridad a su presentación."
+        }
+      ],
+      "tenancyLegalBasis": [
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "25",
+          "articleLabel": "art. 25",
+          "quote": "Son de mínima cuantía cuando versen sobre pretensiones patrimoniales que no excedan el equivalente a cuarenta salarios mínimos legales mensuales vigentes (40 smlmv)."
+        },
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "25",
+          "articleLabel": "art. 25",
+          "quote": "Son de menor cuantía cuando versen sobre pretensiones patrimoniales que excedan el equivalente a cuarenta salarios mínimos legales mensuales vigentes (40 smlmv) sin exceder el equivalente a ciento cincuenta salarios mínimos legales mensuales vigentes (150 smlmv)"
+        },
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "26",
+          "articleLabel": "art. 26 num. 6",
+          "quote": "6. En los procesos de tenencia por arrendamiento, por el valor actual de la renta durante el término pactado inicialmente en el contrato, y si fuere a plazo indefinido por el valor de la renta de los doce (12) meses anteriores a la presentación de la demanda."
+        }
+      ]
+    }
+  },
+  "amountTiers": {
+    "civil": [
+      {
+        "upToSmmlv": 40,
+        "name": "Juez de Pequeñas Causas y Competencia Múltiple (o Juez Civil Municipal donde no haya)",
+        "instance": "única instancia, mínima cuantía",
+        "legalBasis": [
+          {
+            "sourceId": "SRC-001",
+            "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+            "article": "17",
+            "articleLabel": "art. 17 num. 1 y parágrafo",
+            "quote": "conocen en única instancia: 1. De los procesos contenciosos de mínima cuantía"
+          },
+          {
+            "sourceId": "SRC-001",
+            "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+            "article": "17",
+            "articleLabel": "art. 17 num. 1 y parágrafo",
+            "quote": "Parágrafo. Cuando en el lugar exista juez municipal de pequeñas causas y competencia múltiple, corresponderán a este los asuntos consagrados en los numerales 1, 2 y 3."
+          }
+        ]
+      },
+      {
+        "upToSmmlv": 150,
+        "name": "Juez Civil Municipal",
+        "instance": "primera instancia, menor cuantía",
+        "legalBasis": [
+          {
+            "sourceId": "SRC-001",
+            "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+            "article": "18",
+            "articleLabel": "art. 18",
+            "quote": "De los procesos contenciosos de menor cuantía"
+          }
+        ]
+      },
+      {
+        "upToSmmlv": null,
+        "name": "Juez Civil del Circuito",
+        "instance": "primera instancia, mayor cuantía",
+        "legalBasis": [
+          {
+            "sourceId": "SRC-001",
+            "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+            "article": "20",
+            "articleLabel": "art. 20",
+            "quote": "De los contenciosos de mayor cuantía"
+          }
+        ]
+      }
+    ]
+  },
+  "conciliation": {
+    "id": "CONCILIACION_PREVIA",
+    "status": "approved",
+    "rule": "Antes de demandar ante el juez civil en un proceso declarativo, o por alimentos, hay que intentar conciliar (requisito de procedibilidad).",
+    "legalBasis": [
+      {
+        "sourceId": "SRC-002",
+        "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+        "article": "67",
+        "articleLabel": "arts. 67 a 69",
+        "quote": "En los asuntos susceptibles de conciliación, se tendrá como regla general que la conciliación extrajudicial en derecho es requisito de procedibilidad"
+      },
+      {
+        "sourceId": "SRC-002",
+        "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+        "article": "68",
+        "articleLabel": "art. 68",
+        "quote": "la conciliación extrajudicial en derecho como requisito de procedibilidad deberá intentarse antes de acudir a la especialidad jurisdiccional civil en los procesos declarativos"
+      },
+      {
+        "sourceId": "SRC-002",
+        "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+        "article": "69",
+        "articleLabel": "art. 69 num. 2",
+        "quote": "será requisito de procedibilidad en los siguientes asuntos"
+      },
+      {
+        "sourceId": "SRC-002",
+        "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+        "article": "69",
+        "articleLabel": "art. 69 num. 2",
+        "quote": "2. Asuntos relacionados con las Obligaciones alimentarias."
+      }
+    ],
+    "requiredFor": [
+      "DEUDA_SIN_TITULO",
+      "DANOS_VECINOS",
+      "ALIMENTOS_MENORES",
+      "ALIMENTOS_ADULTOS"
+    ],
+    "fulfilled": {
+      "when": {
+        "attemptedConciliation": true
+      },
+      "text": "Si ya fuiste a la audiencia y no hubo acuerdo, o la otra parte no fue, el requisito está cumplido.",
+      "legalBasis": [
+        {
+          "sourceId": "SRC-002",
+          "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+          "article": "70",
+          "articleLabel": "art. 70",
+          "quote": "El requisito de procedibilidad se entenderá cumplido en los siguientes eventos: 1. Cuando se efectúe la audiencia de conciliación sin que se logre acuerdo. 2. Cuando las partes o una de ellas no comparezca a la audiencia."
+        }
+      ]
+    },
+    "exceptions": [
+      {
+        "id": "RESTITUCION_INMUEBLE",
+        "appliesTo": [
+          "ARRIENDO_MORA_RESTITUCION",
+          "ARRIENDO_MORA_SIN_CONTRATO_ESCRITO",
+          "ARRIENDO_RESTITUCION"
+        ],
+        "text": "Para pedir que te devuelvan el inmueble arrendado no es obligatorio conciliar.",
+        "legalBasis": [
+          {
+            "sourceId": "SRC-002",
+            "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+            "article": "68",
+            "articleLabel": "art. 68 inciso 2",
+            "quote": "Igualmente en la restitución de bien arrendado de que trata el articulo 384"
+          },
+          {
+            "sourceId": "SRC-002",
+            "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+            "article": "68",
+            "articleLabel": "art. 68 inciso 2",
+            "quote": "el demandante no estará obligado a solicitar y tramitar la audiencia de conciliación extrajudicial como requisito de procedibilidad"
+          }
+        ]
+      },
+      {
+        "id": "PROCESO_EJECUTIVO",
+        "appliesTo": [
+          "DEUDA_TITULO_VALOR",
+          "ARRIENDO_COBRO_CANONES"
+        ],
+        "text": "El requisito es para los procesos declarativos; con un documento que presta mérito ejecutivo se cobra directamente.",
+        "legalBasis": [
+          {
+            "sourceId": "SRC-002",
+            "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+            "article": "68",
+            "articleLabel": "art. 68",
+            "quote": "la conciliación extrajudicial en derecho como requisito de procedibilidad deberá intentarse antes de acudir a la especialidad jurisdiccional civil en los procesos declarativos"
+          },
+          {
+            "sourceId": "SRC-001",
+            "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+            "article": "422",
+            "articleLabel": "art. 422",
+            "quote": "Pueden demandarse ejecutivamente las obligaciones expresas, claras y exigibles que consten en documentos que provengan del deudor"
+          }
+        ]
+      },
+      {
+        "id": "MEDIDAS_CAUTELARES",
+        "appliesTo": "*",
+        "text": "Si pides medidas cautelares, puedes acudir directamente al juez.",
+        "legalBasis": [
+          {
+            "sourceId": "SRC-002",
+            "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+            "article": "67",
+            "articleLabel": "art. 67 parágrafo 3",
+            "quote": "cuando se solicite la práctica de medidas cautelares se podrá acudir directamente al juez, sin necesidad de agotar la conciliación prejudicial como requisito de procedibilidad"
+          }
+        ]
+      },
+      {
+        "id": "PARADERO_DESCONOCIDO",
+        "appliesTo": "*",
+        "text": "Si declaras bajo juramento que no conoces dónde vive o trabaja la otra persona, puedes demandar sin conciliar.",
+        "legalBasis": [
+          {
+            "sourceId": "SRC-002",
+            "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+            "article": "67",
+            "articleLabel": "art. 67 parágrafo 2",
+            "quote": "el demandante bajo juramento declare que no conoce el domicilio, el lugar de habitación o el lugar de trabajo del demandado"
+          }
+        ]
+      }
+    ],
+    "sourceGaps": [
+      "Excepción a la conciliación por violencia intrafamiliar: no aparece en el texto guardado de la Ley 2220 de 2022; no se afirma."
+    ]
+  },
+  "questions": {
+    "conflictType": {
+      "text": "¿Sobre qué es tu problema: arriendo, una deuda, tu familia o tus hijos, tu trabajo, salud, una compra, un delito u otra cosa?",
+      "options": [
+        [
+          "arriendo",
+          "Arriendo"
+        ],
+        [
+          "deuda",
+          "Una deuda o plata prestada"
+        ],
+        [
+          "alimentos",
+          "Cuota de alimentos"
+        ],
+        [
+          "convivencia",
+          "Vecinos o convivencia"
+        ],
+        [
+          "violencia",
+          "Me agreden o amenazan"
+        ],
+        [
+          "otro",
+          "Otra cosa"
+        ]
+      ]
+    },
+    "aggressorIsFamily": {
+      "text": "¿La persona que te agrede o amenaza es de tu familia, tu pareja o expareja?",
+      "options": [
+        [
+          true,
+          "Sí"
+        ],
+        [
+          false,
+          "No"
+        ]
+      ]
+    },
+    "hasMinors": {
+      "text": "¿La cuota de alimentos es para un niño, niña o adolescente?",
+      "options": [
+        [
+          true,
+          "Sí, es para un menor de 18"
+        ],
+        [
+          false,
+          "No, es para un adulto"
+        ]
+      ]
+    },
+    "role": {
+      "text": "¿Tú eres quien reclama, o te están reclamando a ti?",
+      "options": [
+        [
+          "demandante",
+          "Yo reclamo"
+        ],
+        [
+          "demandado",
+          "Me reclaman a mí"
+        ]
+      ]
+    },
+    "claim": {
+      "text": "¿Qué quieres lograr: que te pague lo que debe, que te devuelva el inmueble, o las dos cosas?",
+      "options": [
+        [
+          "cobrar",
+          "Que me pague"
+        ],
+        [
+          "restituir",
+          "Que me devuelva el inmueble"
+        ],
+        [
+          "ambas",
+          "Las dos cosas"
+        ]
+      ]
+    },
+    "writtenLease": {
+      "text": "¿Tienes el contrato de arriendo por escrito y firmado por el arrendatario?",
+      "options": [
+        [
+          true,
+          "Sí"
+        ],
+        [
+          false,
+          "No"
+        ]
+      ]
+    },
+    "hasTitleDocument": {
+      "text": "¿La deuda está en una letra, pagaré, cheque o factura firmada?",
+      "options": [
+        [
+          true,
+          "Sí"
+        ],
+        [
+          false,
+          "No, fue de palabra o por transferencia"
+        ]
+      ]
+    },
+    "alreadySued": {
+      "text": "¿Ya te notificaron una demanda de un juzgado?",
+      "options": [
+        [
+          true,
+          "Sí"
+        ],
+        [
+          false,
+          "No"
+        ]
+      ]
+    },
+    "lockedOut": {
+      "text": "¿Ya te sacaron, te cambiaron la chapa o no te dejan entrar a la vivienda?",
+      "options": [
+        [
+          true,
+          "Sí"
+        ],
+        [
+          false,
+          "No"
+        ]
+      ]
+    },
+    "attemptedConciliation": {
+      "text": "¿Ya fuiste a una audiencia de conciliación (en un centro de conciliación, con un conciliador en equidad o en un consultorio jurídico) por este problema?",
+      "options": [
+        [
+          true,
+          "Sí"
+        ],
+        [
+          false,
+          "No"
+        ]
+      ]
+    },
+    "amountCop": {
+      "text": "¿Más o menos cuánta plata está en juego? (un valor aproximado sirve)",
+      "options": [
+        [
+          1000000,
+          "Menos de 2 millones"
+        ],
+        [
+          10000000,
+          "Entre 2 y 70 millones"
+        ],
+        [
+          150000000,
+          "Entre 70 y 260 millones"
+        ],
+        [
+          300000000,
+          "Más de 260 millones"
+        ]
+      ]
+    },
+    "subtype": {
+      "text": "Cuéntame un poco más: ¿qué quieres lograr?",
+      "options": [
+        [
+          "no_pago_canon",
+          "No me pagan el arriendo"
+        ],
+        [
+          "restitucion",
+          "Quiero que me devuelvan el inmueble"
+        ],
+        [
+          "desalojo_sin_orden",
+          "Me quieren sacar sin orden de un juez"
+        ],
+        [
+          "danos_materiales",
+          "Me causaron un daño"
+        ],
+        [
+          "ruido",
+          "Ruido u otra molestia"
+        ]
+      ]
+    },
+    "monthlyRentCop": {
+      "text": "¿Cuánto es el canon (el arriendo mensual) que se paga hoy?",
+      "options": [
+        [
+          800000,
+          "Menos de 1 millón"
+        ],
+        [
+          1500000,
+          "Entre 1 y 2 millones"
+        ],
+        [
+          3000000,
+          "Más de 2 millones"
+        ]
+      ]
+    },
+    "agreedTermMonths": {
+      "text": "¿Por cuánto tiempo acordaron el contrato al inicio (por ejemplo, 12 meses)? Si no acordaron un plazo, dime «sin plazo».",
+      "options": [
+        [
+          12,
+          "12 meses"
+        ],
+        [
+          6,
+          "6 meses"
+        ],
+        [
+          "indefinido",
+          "Sin plazo"
+        ]
+      ]
+    }
+  },
+  "rules": [
+    {
+      "id": "VIOLENCIA",
+      "status": "approved",
+      "priority": 100,
+      "when": {
+        "violenceRisk": true,
+        "aggressorIsFamily": true
+      },
+      "refines": [],
+      "authority": {
+        "type": "fixed",
+        "name": "Comisaría de Familia (medida de protección) y Fiscalía (denuncia)"
+      },
+      "amountBasis": "claim",
+      "explanation": "Si alguien de tu familia te agrede, la Comisaría de Familia puede ordenar que pare; y maltratar a un miembro del núcleo familiar es un delito que investiga la Fiscalía.",
+      "legalBasis": [
+        {
+          "sourceId": "SRC-006",
+          "norm": "Ley 294 de 1996 (violencia intrafamiliar)",
+          "article": "4",
+          "articleLabel": "art. 4",
+          "quote": "Toda persona que dentro de su contexto familiar sea víctima de daño físico o síquico, amenaza, agravio, ofensa o cualquier otra forma de agresión por parte de otro miembro del grupo familiar"
+        },
+        {
+          "sourceId": "SRC-006",
+          "norm": "Ley 294 de 1996 (violencia intrafamiliar)",
+          "article": "4",
+          "articleLabel": "art. 4",
+          "quote": "sin perjuicio de las denuncias penales a que hubiere lugar, al Comisario de familia del lugar donde ocurrieren los hechos y a falta de éste al Juez Civil Municipal o promiscuo municipal, una medida de protección inmediata que ponga fin a la violencia"
+        },
+        {
+          "sourceId": "SRC-015",
+          "norm": "Ley 599 de 2000 (Código Penal)",
+          "article": "229",
+          "articleLabel": "art. 229",
+          "quote": "El que maltrate fisica, siquica o sexualmente a cualquier miembro de su nucleo familiar"
+        },
+        {
+          "sourceId": "SRC-014",
+          "norm": "Ley 906 de 2004 (Código de Procedimiento Penal)",
+          "article": "66",
+          "articleLabel": "art. 66",
+          "quote": "El Estado, por intermedio de la Fiscalía General de la Nación, está obligado a ejercer la acción penal y a realizar la investigación de los hechos que revistan las características de una conducta punible"
+        }
+      ],
+      "previousStep": {
+        "text": "Ninguno: puedes pedir de inmediato una medida de protección y, al mismo tiempo, denunciar.",
+        "legalBasis": [
+          {
+            "sourceId": "SRC-006",
+            "norm": "Ley 294 de 1996 (violencia intrafamiliar)",
+            "article": "4",
+            "articleLabel": "art. 4",
+            "quote": "Toda persona que dentro de su contexto familiar sea víctima de daño físico o síquico, amenaza, agravio, ofensa o cualquier otra forma de agresión por parte de otro miembro del grupo familiar"
+          },
+          {
+            "sourceId": "SRC-006",
+            "norm": "Ley 294 de 1996 (violencia intrafamiliar)",
+            "article": "4",
+            "articleLabel": "art. 4",
+            "quote": "sin perjuicio de las denuncias penales a que hubiere lugar, al Comisario de familia del lugar donde ocurrieren los hechos y a falta de éste al Juez Civil Municipal o promiscuo municipal, una medida de protección inmediata que ponga fin a la violencia"
+          },
+          {
+            "sourceId": "SRC-004",
+            "norm": "Ley 2126 de 2021 (Comisarías de Familia)",
+            "article": "5",
+            "articleLabel": "art. 5",
+            "quote": "Si la autoridad competente determina que el solicitante o un miembro del núcleo familiar ha sido víctima de violencia, emitirá mediante providencia motivada una medida definitiva de protección"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "text": "Ve a la Comisaría de Familia (si no hay, al Juez Civil o Promiscuo Municipal) y pide una medida de protección inmediata que ponga fin a la violencia.",
+          "legalBasis": [
+            {
+              "sourceId": "SRC-006",
+              "norm": "Ley 294 de 1996 (violencia intrafamiliar)",
+              "article": "4",
+              "articleLabel": "art. 4",
+              "quote": "Toda persona que dentro de su contexto familiar sea víctima de daño físico o síquico, amenaza, agravio, ofensa o cualquier otra forma de agresión por parte de otro miembro del grupo familiar"
+            },
+            {
+              "sourceId": "SRC-006",
+              "norm": "Ley 294 de 1996 (violencia intrafamiliar)",
+              "article": "4",
+              "articleLabel": "art. 4",
+              "quote": "sin perjuicio de las denuncias penales a que hubiere lugar, al Comisario de familia del lugar donde ocurrieren los hechos y a falta de éste al Juez Civil Municipal o promiscuo municipal, una medida de protección inmediata que ponga fin a la violencia"
+            },
+            {
+              "sourceId": "SRC-004",
+              "norm": "Ley 2126 de 2021 (Comisarías de Familia)",
+              "article": "5",
+              "articleLabel": "art. 5",
+              "quote": "Si la autoridad competente determina que el solicitante o un miembro del núcleo familiar ha sido víctima de violencia, emitirá mediante providencia motivada una medida definitiva de protección"
+            }
+          ],
+          "channels": []
+        },
+        {
+          "text": "Además puedes denunciar en la Fiscalía: maltratar física, psicológica o sexualmente a alguien del núcleo familiar es el delito de violencia intrafamiliar. Puedes denunciar por escrito o de forma verbal: en línea con Denuncia Fácil, llamando gratis al 122 desde un celular, o en persona en una sede de la Fiscalía.",
+          "legalBasis": [
+            {
+              "sourceId": "SRC-015",
+              "norm": "Ley 599 de 2000 (Código Penal)",
+              "article": "229",
+              "articleLabel": "art. 229",
+              "quote": "El que maltrate fisica, siquica o sexualmente a cualquier miembro de su nucleo familiar"
+            },
+            {
+              "sourceId": "SRC-014",
+              "norm": "Ley 906 de 2004 (Código de Procedimiento Penal)",
+              "article": "66",
+              "articleLabel": "art. 66",
+              "quote": "El Estado, por intermedio de la Fiscalía General de la Nación, está obligado a ejercer la acción penal y a realizar la investigación de los hechos que revistan las características de una conducta punible"
+            },
+            {
+              "sourceId": "SRC-014",
+              "norm": "Ley 906 de 2004 (Código de Procedimiento Penal)",
+              "article": "69",
+              "articleLabel": "art. 69",
+              "quote": "La denuncia, querella o petición se hará verbalmente, o por escrito"
+            }
+          ],
+          "channels": [
+            {
+              "sourceId": "SRC-021",
+              "text": "Denuncia Fácil (en línea)",
+              "url": "https://sicecon.fiscalia.gov.co/denuncia/ingresoPrincipal",
+              "quote": "sicecon.fiscalia.gov.co/denuncia/ingresoPrincipal"
+            },
+            {
+              "sourceId": "SRC-021",
+              "text": "Línea 122 desde celular (gratis, 24 horas)",
+              "phone": "122",
+              "quote": "desde celular al 122"
+            },
+            {
+              "sourceId": "SRC-021",
+              "text": "Sedes para denunciar en persona (página oficial de la Fiscalía)",
+              "url": "https://www.fiscalia.gov.co/servicios-de-informacion-al-ciudadano/donde-y-como-denunciar/",
+              "quote": "Centros de Atención de la Fiscalía – CAF"
+            }
+          ]
+        },
+        {
+          "text": "Si hay hijos: en estas situaciones de violencia, el comisario de familia puede definir provisionalmente la cuota de alimentos, la custodia y las visitas. Pídelo junto con la medida de protección.",
+          "if": "hay hijos",
+          "legalBasis": [
+            {
+              "sourceId": "SRC-004",
+              "norm": "Ley 2126 de 2021 (Comisarías de Familia)",
+              "article": "13",
+              "articleLabel": "art. 13 num. 10",
+              "quote": "10. Definir provisionalmente sobre la custodia y cuidado personal, la cuota de alimentos y la reglamentación de visitas"
+            }
+          ],
+          "channels": []
+        }
+      ],
+      "urgent": true,
+      "parallelReview": true,
+      "withLawyer": false
+    },
+    {
+      "id": "ARRIENDO_VIAS_DE_HECHO",
+      "status": "approved",
+      "priority": 99,
+      "when": {
+        "conflictType": "arriendo",
+        "violenceRisk": true,
+        "aggressorIsFamily": false
+      },
+      "refines": [],
+      "authority": {
+        "type": "fixed",
+        "name": "Inspección de Policía (querella para proteger tu tenencia de la vivienda)"
+      },
+      "amountBasis": "claim",
+      "explanation": "Impedirte usar la vivienda o perturbar tu tenencia es un comportamiento contrario a la convivencia que conoce el Inspector de Policía.",
+      "legalBasis": [
+        {
+          "sourceId": "SRC-003",
+          "norm": "Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia Ciudadana)",
+          "article": "77",
+          "articleLabel": "art. 77 nums. 1 y 5",
+          "quote": "1. Perturbar, alterar o interrumpir la posesión o mera tenencia de un bien inmueble"
+        },
+        {
+          "sourceId": "SRC-003",
+          "norm": "Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia Ciudadana)",
+          "article": "77",
+          "articleLabel": "art. 77 nums. 1 y 5",
+          "quote": "5. Impedir el ingreso, uso y disfrute de la posesión o tenencia de inmueble al titular de este derecho."
+        },
+        {
+          "sourceId": "SRC-003",
+          "norm": "Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia Ciudadana)",
+          "article": "79",
+          "articleLabel": "art. 79",
+          "quote": "podrán instaurar querella ante el inspector de Policía"
+        },
+        {
+          "sourceId": "SRC-003",
+          "norm": "Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia Ciudadana)",
+          "article": "79",
+          "articleLabel": "art. 79",
+          "quote": "1. El titular de la posesión o la mera tenencia de los inmuebles particulares"
+        }
+      ],
+      "previousStep": {
+        "text": "Ninguno: como quien vive en el inmueble puedes poner una querella ante el Inspector de Policía. La protección que da es de efecto inmediato.",
+        "legalBasis": [
+          {
+            "sourceId": "SRC-003",
+            "norm": "Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia Ciudadana)",
+            "article": "79",
+            "articleLabel": "art. 79",
+            "quote": "podrán instaurar querella ante el inspector de Policía"
+          },
+          {
+            "sourceId": "SRC-003",
+            "norm": "Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia Ciudadana)",
+            "article": "79",
+            "articleLabel": "art. 79",
+            "quote": "1. El titular de la posesión o la mera tenencia de los inmuebles particulares"
+          },
+          {
+            "sourceId": "SRC-003",
+            "norm": "Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia Ciudadana)",
+            "article": "80",
+            "articleLabel": "art. 80",
+            "quote": "El amparo de la posesión, la mera tenencia y las servidumbres, es una medida de carácter precario y provisional, de efecto inmediato"
+          }
+        ]
+      },
+      "steps": [],
+      "urgent": true,
+      "parallelReview": false,
+      "withLawyer": false
+    },
+    {
+      "id": "VIOLENCIA_NO_FAMILIAR",
+      "status": "approved",
+      "priority": 98,
+      "when": {
+        "violenceRisk": true,
+        "aggressorIsFamily": false
+      },
+      "refines": [],
+      "authority": {
+        "type": "fixed",
+        "name": "Fiscalía General de la Nación (denuncia)"
+      },
+      "amountBasis": "claim",
+      "explanation": "Una agresión o amenaza puede ser un delito, y la Fiscalía es quien investiga los delitos que le denuncian.",
+      "legalBasis": [
+        {
+          "sourceId": "SRC-014",
+          "norm": "Ley 906 de 2004 (Código de Procedimiento Penal)",
+          "article": "66",
+          "articleLabel": "art. 66",
+          "quote": "El Estado, por intermedio de la Fiscalía General de la Nación, está obligado a ejercer la acción penal y a realizar la investigación de los hechos que revistan las características de una conducta punible"
+        }
+      ],
+      "previousStep": {
+        "text": "Ninguno: puedes denunciar de forma verbal o por escrito.",
+        "legalBasis": [
+          {
+            "sourceId": "SRC-014",
+            "norm": "Ley 906 de 2004 (Código de Procedimiento Penal)",
+            "article": "69",
+            "articleLabel": "art. 69",
+            "quote": "La denuncia, querella o petición se hará verbalmente, o por escrito"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "text": "Denuncia ante la Fiscalía. Puedes denunciar por escrito o de forma verbal: en línea con Denuncia Fácil, llamando gratis al 122 desde un celular, o en persona en una sede de la Fiscalía.",
+          "legalBasis": [
+            {
+              "sourceId": "SRC-014",
+              "norm": "Ley 906 de 2004 (Código de Procedimiento Penal)",
+              "article": "66",
+              "articleLabel": "art. 66",
+              "quote": "El Estado, por intermedio de la Fiscalía General de la Nación, está obligado a ejercer la acción penal y a realizar la investigación de los hechos que revistan las características de una conducta punible"
+            },
+            {
+              "sourceId": "SRC-014",
+              "norm": "Ley 906 de 2004 (Código de Procedimiento Penal)",
+              "article": "69",
+              "articleLabel": "art. 69",
+              "quote": "La denuncia, querella o petición se hará verbalmente, o por escrito"
+            }
+          ],
+          "channels": [
+            {
+              "sourceId": "SRC-021",
+              "text": "Denuncia Fácil (en línea)",
+              "url": "https://sicecon.fiscalia.gov.co/denuncia/ingresoPrincipal",
+              "quote": "sicecon.fiscalia.gov.co/denuncia/ingresoPrincipal"
+            },
+            {
+              "sourceId": "SRC-021",
+              "text": "Línea 122 desde celular (gratis, 24 horas)",
+              "phone": "122",
+              "quote": "desde celular al 122"
+            },
+            {
+              "sourceId": "SRC-021",
+              "text": "Sedes para denunciar en persona (página oficial de la Fiscalía)",
+              "url": "https://www.fiscalia.gov.co/servicios-de-informacion-al-ciudadano/donde-y-como-denunciar/",
+              "quote": "Centros de Atención de la Fiscalía – CAF"
+            }
+          ]
+        },
+        {
+          "text": "Si te causaron daño en el cuerpo o en la salud, eso es el delito de lesiones personales: inclúyelo en la denuncia.",
+          "if": "te hicieron daño físico",
+          "legalBasis": [
+            {
+              "sourceId": "SRC-015",
+              "norm": "Ley 599 de 2000 (Código Penal)",
+              "article": "111",
+              "articleLabel": "art. 111",
+              "quote": "El que cause a otro daño en el cuerpo o en la salud"
+            }
+          ],
+          "channels": []
+        }
+      ],
+      "urgent": true,
+      "parallelReview": false,
+      "withLawyer": false
+    },
+    {
+      "id": "ALIMENTOS_MENORES",
+      "status": "approved",
+      "priority": 70,
+      "when": {
+        "conflictType": "alimentos",
+        "hasMinors": true
+      },
+      "refines": [
+        "attemptedConciliation"
+      ],
+      "authority": {
+        "type": "fixed",
+        "name": "Defensoría de Familia (ICBF) o Comisaría de Familia, para conciliar la cuota; si no hay acuerdo, Juez de Familia"
+      },
+      "amountBasis": "claim",
+      "explanation": "El defensor o el comisario de familia cita al otro padre a conciliar la cuota; si no se puede, el caso pasa al Juez de Familia.",
+      "legalBasis": [
+        {
+          "sourceId": "SRC-005",
+          "norm": "Ley 1098 de 2006 (Código de la Infancia y la Adolescencia)",
+          "article": "111",
+          "articleLabel": "art. 111",
+          "quote": "el defensor o comisario de familia lo citará a audiencia de conciliación"
+        },
+        {
+          "sourceId": "SRC-005",
+          "norm": "Ley 1098 de 2006 (Código de la Infancia y la Adolescencia)",
+          "article": "111",
+          "articleLabel": "art. 111",
+          "quote": "lo remitirá al Juez de Familia"
+        },
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "21",
+          "articleLabel": "art. 21 num. 7",
+          "quote": "7. De la fijación, aumento, disminución y exoneración de alimentos"
+        }
+      ],
+      "previousStep": {
+        "text": "Conciliar la cuota es requisito antes de demandar. Ante el defensor o el comisario de familia es gratis, y si hay acuerdo el acta sirve para cobrar.",
+        "legalBasis": [
+          {
+            "sourceId": "SRC-002",
+            "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+            "article": "69",
+            "articleLabel": "art. 69 num. 2",
+            "quote": "será requisito de procedibilidad en los siguientes asuntos"
+          },
+          {
+            "sourceId": "SRC-002",
+            "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+            "article": "69",
+            "articleLabel": "art. 69 num. 2",
+            "quote": "2. Asuntos relacionados con las Obligaciones alimentarias."
+          },
+          {
+            "sourceId": "SRC-002",
+            "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+            "article": "8",
+            "articleLabel": "art. 8",
+            "quote": "ante los conciliadores en equidad, servidores públicos facultados para conciliar, centros de conciliación de entidades públicas y de consultorios jurídicos universitarios, será gratuita"
+          },
+          {
+            "sourceId": "SRC-002",
+            "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+            "article": "64",
+            "articleLabel": "art. 64",
+            "quote": "El acta de conciliación contentiva del acuerdo prestará mérito ejecutivo"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "text": "Ve a la Defensoría de Familia (ICBF) o a la Comisaría de Familia. Citarán al otro padre a una audiencia de conciliación. Es gratis.",
+          "legalBasis": [
+            {
+              "sourceId": "SRC-005",
+              "norm": "Ley 1098 de 2006 (Código de la Infancia y la Adolescencia)",
+              "article": "111",
+              "articleLabel": "art. 111",
+              "quote": "el defensor o comisario de familia lo citará a audiencia de conciliación"
+            },
+            {
+              "sourceId": "SRC-005",
+              "norm": "Ley 1098 de 2006 (Código de la Infancia y la Adolescencia)",
+              "article": "111",
+              "articleLabel": "art. 111",
+              "quote": "lo remitirá al Juez de Familia"
+            },
+            {
+              "sourceId": "SRC-002",
+              "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+              "article": "8",
+              "articleLabel": "art. 8",
+              "quote": "ante los conciliadores en equidad, servidores públicos facultados para conciliar, centros de conciliación de entidades públicas y de consultorios jurídicos universitarios, será gratuita"
+            }
+          ],
+          "channels": []
+        },
+        {
+          "text": "Si llegan a un acuerdo, queda un acta con el monto de la cuota, cómo se reajusta y cómo y dónde se paga. Esa acta sirve para cobrar.",
+          "if": "hay acuerdo",
+          "legalBasis": [
+            {
+              "sourceId": "SRC-005",
+              "norm": "Ley 1098 de 2006 (Código de la Infancia y la Adolescencia)",
+              "article": "111",
+              "articleLabel": "art. 111 num. 3",
+              "quote": "3. Cuando se logre conciliación se levantará acta en la que se indicará: el monto de la cuota alimentaria y la fórmula para su reajuste periódico; el lugar y la forma de su cumplimento"
+            },
+            {
+              "sourceId": "SRC-002",
+              "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+              "article": "64",
+              "articleLabel": "art. 64",
+              "quote": "El acta de conciliación contentiva del acuerdo prestará mérito ejecutivo"
+            }
+          ],
+          "channels": []
+        },
+        {
+          "text": "Si el otro padre no va o no hay acuerdo, el defensor o comisario fija una cuota provisional. Si tú o el otro lo piden dentro de los 5 días hábiles siguientes, el caso pasa al Juez de Familia.",
+          "if": "no va o no hay acuerdo",
+          "legalBasis": [
+            {
+              "sourceId": "SRC-005",
+              "norm": "Ley 1098 de 2006 (Código de la Infancia y la Adolescencia)",
+              "article": "111",
+              "articleLabel": "art. 111 num. 2",
+              "quote": "Cuando habiendo sido debidamente citado a la audiencia el obligado no haya concurrido, o habiendo concurrido no se haya logrado la conciliación, fijará cuota provisional de alimentos, pero sólo se remitirá el informe al juez si alguna de las partes lo solicita dentro de los cinco días hábiles siguientes."
+            },
+            {
+              "sourceId": "SRC-001",
+              "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+              "article": "21",
+              "articleLabel": "art. 21 num. 7",
+              "quote": "7. De la fijación, aumento, disminución y exoneración de alimentos"
+            }
+          ],
+          "channels": []
+        },
+        {
+          "text": "Si no sabes la dirección del otro padre, el defensor o comisario hace un informe que reemplaza la demanda y lo envía al Juez de Familia.",
+          "if": "no sabes su dirección",
+          "legalBasis": [
+            {
+              "sourceId": "SRC-005",
+              "norm": "Ley 1098 de 2006 (Código de la Infancia y la Adolescencia)",
+              "article": "111",
+              "articleLabel": "art. 111 num. 2",
+              "quote": "En caso contrario, elaborará informe que suplirá la demanda y lo remitirá al Juez de Familia para que inicie el respectivo proceso."
+            }
+          ],
+          "channels": []
+        },
+        {
+          "text": "Si después no paga la cuota, puedes pedirle al Juez de Familia que la haga cumplir. Además, dejar de pagar sin justa causa los alimentos que se deben a un hijo es un delito (inasistencia alimentaria) que puedes denunciar en la Fiscalía. Puedes denunciar por escrito o de forma verbal: en línea con Denuncia Fácil, llamando gratis al 122 desde un celular, o en persona en una sede de la Fiscalía.",
+          "if": "no paga",
+          "legalBasis": [
+            {
+              "sourceId": "SRC-001",
+              "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+              "article": "21",
+              "articleLabel": "art. 21 num. 7",
+              "quote": "7. De la fijación, aumento, disminución y exoneración de alimentos, de la oferta y ejecución de los mismos"
+            },
+            {
+              "sourceId": "SRC-015",
+              "norm": "Ley 599 de 2000 (Código Penal)",
+              "article": "233",
+              "articleLabel": "art. 233",
+              "quote": "El que se sustraiga sin justa causa a la prestación de alimentos legalmente debidos a sus ascendientes, descendientes, adoptante o adoptivo o conyuge"
+            },
+            {
+              "sourceId": "SRC-014",
+              "norm": "Ley 906 de 2004 (Código de Procedimiento Penal)",
+              "article": "69",
+              "articleLabel": "art. 69",
+              "quote": "La denuncia, querella o petición se hará verbalmente, o por escrito"
+            }
+          ],
+          "channels": [
+            {
+              "sourceId": "SRC-021",
+              "text": "Denuncia Fácil (en línea)",
+              "url": "https://sicecon.fiscalia.gov.co/denuncia/ingresoPrincipal",
+              "quote": "sicecon.fiscalia.gov.co/denuncia/ingresoPrincipal"
+            },
+            {
+              "sourceId": "SRC-021",
+              "text": "Línea 122 desde celular (gratis, 24 horas)",
+              "phone": "122",
+              "quote": "desde celular al 122"
+            },
+            {
+              "sourceId": "SRC-021",
+              "text": "Sedes para denunciar en persona (página oficial de la Fiscalía)",
+              "url": "https://www.fiscalia.gov.co/servicios-de-informacion-al-ciudadano/donde-y-como-denunciar/",
+              "quote": "Centros de Atención de la Fiscalía – CAF"
+            }
+          ]
+        }
+      ],
+      "urgent": false,
+      "parallelReview": false,
+      "withLawyer": true,
+      "ifConciliated": {
+        "authority": {
+          "type": "fixed",
+          "name": "Juez de Familia"
+        },
+        "legalBasis": [
+          {
+            "sourceId": "SRC-001",
+            "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+            "article": "21",
+            "articleLabel": "art. 21 num. 7",
+            "quote": "7. De la fijación, aumento, disminución y exoneración de alimentos"
+          }
+        ],
+        "previousStep": {
+          "text": "Ya cumpliste el requisito de conciliar: la audiencia se hizo sin acuerdo o la otra parte no fue. Si hubo acuerdo y no lo cumple, el acta sirve para cobrar.",
+          "legalBasis": [
+            {
+              "sourceId": "SRC-002",
+              "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+              "article": "70",
+              "articleLabel": "art. 70",
+              "quote": "El requisito de procedibilidad se entenderá cumplido en los siguientes eventos: 1. Cuando se efectúe la audiencia de conciliación sin que se logre acuerdo. 2. Cuando las partes o una de ellas no comparezca a la audiencia."
+            },
+            {
+              "sourceId": "SRC-002",
+              "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+              "article": "64",
+              "articleLabel": "art. 64",
+              "quote": "El acta de conciliación contentiva del acuerdo prestará mérito ejecutivo"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "text": "Si hubo acuerdo y no lo cumple: con el acta, pídele al Juez de Familia que haga cumplir la cuota.",
+            "if": "hubo acuerdo",
+            "legalBasis": [
+              {
+                "sourceId": "SRC-002",
+                "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+                "article": "64",
+                "articleLabel": "art. 64",
+                "quote": "El acta de conciliación contentiva del acuerdo prestará mérito ejecutivo"
+              },
+              {
+                "sourceId": "SRC-001",
+                "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+                "article": "21",
+                "articleLabel": "art. 21 num. 7",
+                "quote": "7. De la fijación, aumento, disminución y exoneración de alimentos, de la oferta y ejecución de los mismos"
+              }
+            ],
+            "channels": []
+          },
+          {
+            "text": "Si no hubo acuerdo: el Juez de Familia fija la cuota.",
+            "if": "no hubo acuerdo",
+            "legalBasis": [
+              {
+                "sourceId": "SRC-002",
+                "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+                "article": "70",
+                "articleLabel": "art. 70",
+                "quote": "El requisito de procedibilidad se entenderá cumplido en los siguientes eventos: 1. Cuando se efectúe la audiencia de conciliación sin que se logre acuerdo. 2. Cuando las partes o una de ellas no comparezca a la audiencia."
+              },
+              {
+                "sourceId": "SRC-001",
+                "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+                "article": "21",
+                "articleLabel": "art. 21 num. 7",
+                "quote": "7. De la fijación, aumento, disminución y exoneración de alimentos"
+              }
+            ],
+            "channels": []
+          },
+          {
+            "text": "Dejar de pagar sin justa causa los alimentos de un hijo es un delito (inasistencia alimentaria) que puedes denunciar en la Fiscalía. Puedes denunciar por escrito o de forma verbal: en línea con Denuncia Fácil, llamando gratis al 122 desde un celular, o en persona en una sede de la Fiscalía.",
+            "if": "no paga",
+            "legalBasis": [
+              {
+                "sourceId": "SRC-015",
+                "norm": "Ley 599 de 2000 (Código Penal)",
+                "article": "233",
+                "articleLabel": "art. 233",
+                "quote": "El que se sustraiga sin justa causa a la prestación de alimentos legalmente debidos a sus ascendientes, descendientes, adoptante o adoptivo o conyuge"
+              },
+              {
+                "sourceId": "SRC-014",
+                "norm": "Ley 906 de 2004 (Código de Procedimiento Penal)",
+                "article": "69",
+                "articleLabel": "art. 69",
+                "quote": "La denuncia, querella o petición se hará verbalmente, o por escrito"
+              }
+            ],
+            "channels": [
+              {
+                "sourceId": "SRC-021",
+                "text": "Denuncia Fácil (en línea)",
+                "url": "https://sicecon.fiscalia.gov.co/denuncia/ingresoPrincipal",
+                "quote": "sicecon.fiscalia.gov.co/denuncia/ingresoPrincipal"
+              },
+              {
+                "sourceId": "SRC-021",
+                "text": "Línea 122 desde celular (gratis, 24 horas)",
+                "phone": "122",
+                "quote": "desde celular al 122"
+              },
+              {
+                "sourceId": "SRC-021",
+                "text": "Sedes para denunciar en persona (página oficial de la Fiscalía)",
+                "url": "https://www.fiscalia.gov.co/servicios-de-informacion-al-ciudadano/donde-y-como-denunciar/",
+                "quote": "Centros de Atención de la Fiscalía – CAF"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ALIMENTOS_ADULTOS",
+      "status": "approved",
+      "priority": 69,
+      "when": {
+        "conflictType": "alimentos",
+        "hasMinors": false
+      },
+      "refines": [
+        "attemptedConciliation"
+      ],
+      "authority": {
+        "type": "fixed",
+        "name": "Centro de conciliación, Defensoría o Comisaría de Familia, o notaría, para conciliar; si no hay acuerdo, Juez de Familia"
+      },
+      "amountBasis": "claim",
+      "explanation": "Los alimentos son un asunto de familia: primero se concilia y, si no hay acuerdo, decide el Juez de Familia.",
+      "legalBasis": [
+        {
+          "sourceId": "SRC-002",
+          "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+          "article": "12",
+          "articleLabel": "art. 12",
+          "quote": "La conciliación extrajudicial en derecho en materia de familia podrá ser adelantada ante los conciliadores de los centros de conciliación, ante les defensores y los comisarios de familia"
+        },
+        {
+          "sourceId": "SRC-002",
+          "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+          "article": "12",
+          "articleLabel": "art. 12",
+          "quote": "y ante los notarios"
+        },
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "21",
+          "articleLabel": "art. 21 num. 7",
+          "quote": "7. De la fijación, aumento, disminución y exoneración de alimentos"
+        }
+      ],
+      "previousStep": {
+        "text": "Conciliar es requisito antes de demandar por alimentos.",
+        "legalBasis": [
+          {
+            "sourceId": "SRC-002",
+            "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+            "article": "69",
+            "articleLabel": "art. 69 num. 2",
+            "quote": "será requisito de procedibilidad en los siguientes asuntos"
+          },
+          {
+            "sourceId": "SRC-002",
+            "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+            "article": "69",
+            "articleLabel": "art. 69 num. 2",
+            "quote": "2. Asuntos relacionados con las Obligaciones alimentarias."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "text": "Concilia primero ante un centro de conciliación, la Defensoría o la Comisaría de Familia, o una notaría. Es requisito antes de demandar.",
+          "legalBasis": [
+            {
+              "sourceId": "SRC-002",
+              "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+              "article": "12",
+              "articleLabel": "art. 12",
+              "quote": "La conciliación extrajudicial en derecho en materia de familia podrá ser adelantada ante los conciliadores de los centros de conciliación, ante les defensores y los comisarios de familia"
+            },
+            {
+              "sourceId": "SRC-002",
+              "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+              "article": "12",
+              "articleLabel": "art. 12",
+              "quote": "y ante los notarios"
+            },
+            {
+              "sourceId": "SRC-002",
+              "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+              "article": "69",
+              "articleLabel": "art. 69 num. 2",
+              "quote": "será requisito de procedibilidad en los siguientes asuntos"
+            },
+            {
+              "sourceId": "SRC-002",
+              "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+              "article": "69",
+              "articleLabel": "art. 69 num. 2",
+              "quote": "2. Asuntos relacionados con las Obligaciones alimentarias."
+            }
+          ],
+          "channels": []
+        },
+        {
+          "text": "Si no hay acuerdo, decide el Juez de Familia.",
+          "if": "no hay acuerdo",
+          "legalBasis": [
+            {
+              "sourceId": "SRC-001",
+              "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+              "article": "21",
+              "articleLabel": "art. 21 num. 7",
+              "quote": "7. De la fijación, aumento, disminución y exoneración de alimentos"
+            }
+          ],
+          "channels": []
+        },
+        {
+          "text": "Dejar de pagar sin justa causa los alimentos que se deben a padres, hijos o cónyuge es un delito (inasistencia alimentaria) que puedes denunciar en la Fiscalía. Puedes denunciar por escrito o de forma verbal: en línea con Denuncia Fácil, llamando gratis al 122 desde un celular, o en persona en una sede de la Fiscalía.",
+          "if": "no paga",
+          "legalBasis": [
+            {
+              "sourceId": "SRC-015",
+              "norm": "Ley 599 de 2000 (Código Penal)",
+              "article": "233",
+              "articleLabel": "art. 233",
+              "quote": "El que se sustraiga sin justa causa a la prestación de alimentos legalmente debidos a sus ascendientes, descendientes, adoptante o adoptivo o conyuge"
+            },
+            {
+              "sourceId": "SRC-014",
+              "norm": "Ley 906 de 2004 (Código de Procedimiento Penal)",
+              "article": "69",
+              "articleLabel": "art. 69",
+              "quote": "La denuncia, querella o petición se hará verbalmente, o por escrito"
+            }
+          ],
+          "channels": [
+            {
+              "sourceId": "SRC-021",
+              "text": "Denuncia Fácil (en línea)",
+              "url": "https://sicecon.fiscalia.gov.co/denuncia/ingresoPrincipal",
+              "quote": "sicecon.fiscalia.gov.co/denuncia/ingresoPrincipal"
+            },
+            {
+              "sourceId": "SRC-021",
+              "text": "Línea 122 desde celular (gratis, 24 horas)",
+              "phone": "122",
+              "quote": "desde celular al 122"
+            },
+            {
+              "sourceId": "SRC-021",
+              "text": "Sedes para denunciar en persona (página oficial de la Fiscalía)",
+              "url": "https://www.fiscalia.gov.co/servicios-de-informacion-al-ciudadano/donde-y-como-denunciar/",
+              "quote": "Centros de Atención de la Fiscalía – CAF"
+            }
+          ]
+        },
+        {
+          "text": "Si además una persona de 60 años o más está en abandono y descuido, y eso afecta su higiene, vestido, alimentación o salud, es un delito que puedes denunciar en la Fiscalía. Puedes denunciar por escrito o de forma verbal: en línea con Denuncia Fácil, llamando gratis al 122 desde un celular, o en persona en una sede de la Fiscalía.",
+          "if": "hay abandono de una persona mayor",
+          "legalBasis": [
+            {
+              "sourceId": "SRC-015",
+              "norm": "Ley 599 de 2000 (Código Penal)",
+              "article": "229 A",
+              "articleLabel": "art. 229A",
+              "quote": "El que someta a condición de abandono y descuido a persona mayor, con 60 años de edad o más, genere afectación en sus necesidades de higiene, vestuario, alimentación y salud"
+            },
+            {
+              "sourceId": "SRC-014",
+              "norm": "Ley 906 de 2004 (Código de Procedimiento Penal)",
+              "article": "69",
+              "articleLabel": "art. 69",
+              "quote": "La denuncia, querella o petición se hará verbalmente, o por escrito"
+            }
+          ],
+          "channels": [
+            {
+              "sourceId": "SRC-021",
+              "text": "Denuncia Fácil (en línea)",
+              "url": "https://sicecon.fiscalia.gov.co/denuncia/ingresoPrincipal",
+              "quote": "sicecon.fiscalia.gov.co/denuncia/ingresoPrincipal"
+            },
+            {
+              "sourceId": "SRC-021",
+              "text": "Línea 122 desde celular (gratis, 24 horas)",
+              "phone": "122",
+              "quote": "desde celular al 122"
+            },
+            {
+              "sourceId": "SRC-021",
+              "text": "Sedes para denunciar en persona (página oficial de la Fiscalía)",
+              "url": "https://www.fiscalia.gov.co/servicios-de-informacion-al-ciudadano/donde-y-como-denunciar/",
+              "quote": "Centros de Atención de la Fiscalía – CAF"
+            }
+          ]
+        }
+      ],
+      "urgent": false,
+      "parallelReview": false,
+      "withLawyer": true,
+      "ifConciliated": {
+        "authority": {
+          "type": "fixed",
+          "name": "Juez de Familia"
+        },
+        "legalBasis": [
+          {
+            "sourceId": "SRC-001",
+            "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+            "article": "21",
+            "articleLabel": "art. 21 num. 7",
+            "quote": "7. De la fijación, aumento, disminución y exoneración de alimentos"
+          }
+        ],
+        "previousStep": {
+          "text": "Ya cumpliste el requisito de conciliar: la audiencia se hizo sin acuerdo o la otra parte no fue.",
+          "legalBasis": [
+            {
+              "sourceId": "SRC-002",
+              "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+              "article": "70",
+              "articleLabel": "art. 70",
+              "quote": "El requisito de procedibilidad se entenderá cumplido en los siguientes eventos: 1. Cuando se efectúe la audiencia de conciliación sin que se logre acuerdo. 2. Cuando las partes o una de ellas no comparezca a la audiencia."
+            }
+          ]
+        },
+        "steps": [
+          {
+            "text": "Concilia primero ante un centro de conciliación, la Defensoría o la Comisaría de Familia, o una notaría. Es requisito antes de demandar.",
+            "legalBasis": [
+              {
+                "sourceId": "SRC-002",
+                "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+                "article": "12",
+                "articleLabel": "art. 12",
+                "quote": "La conciliación extrajudicial en derecho en materia de familia podrá ser adelantada ante los conciliadores de los centros de conciliación, ante les defensores y los comisarios de familia"
+              },
+              {
+                "sourceId": "SRC-002",
+                "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+                "article": "12",
+                "articleLabel": "art. 12",
+                "quote": "y ante los notarios"
+              },
+              {
+                "sourceId": "SRC-002",
+                "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+                "article": "69",
+                "articleLabel": "art. 69 num. 2",
+                "quote": "será requisito de procedibilidad en los siguientes asuntos"
+              },
+              {
+                "sourceId": "SRC-002",
+                "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+                "article": "69",
+                "articleLabel": "art. 69 num. 2",
+                "quote": "2. Asuntos relacionados con las Obligaciones alimentarias."
+              }
+            ],
+            "channels": []
+          },
+          {
+            "text": "Si no hay acuerdo, decide el Juez de Familia.",
+            "if": "no hay acuerdo",
+            "legalBasis": [
+              {
+                "sourceId": "SRC-001",
+                "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+                "article": "21",
+                "articleLabel": "art. 21 num. 7",
+                "quote": "7. De la fijación, aumento, disminución y exoneración de alimentos"
+              }
+            ],
+            "channels": []
+          },
+          {
+            "text": "Dejar de pagar sin justa causa los alimentos que se deben a padres, hijos o cónyuge es un delito (inasistencia alimentaria) que puedes denunciar en la Fiscalía. Puedes denunciar por escrito o de forma verbal: en línea con Denuncia Fácil, llamando gratis al 122 desde un celular, o en persona en una sede de la Fiscalía.",
+            "if": "no paga",
+            "legalBasis": [
+              {
+                "sourceId": "SRC-015",
+                "norm": "Ley 599 de 2000 (Código Penal)",
+                "article": "233",
+                "articleLabel": "art. 233",
+                "quote": "El que se sustraiga sin justa causa a la prestación de alimentos legalmente debidos a sus ascendientes, descendientes, adoptante o adoptivo o conyuge"
+              },
+              {
+                "sourceId": "SRC-014",
+                "norm": "Ley 906 de 2004 (Código de Procedimiento Penal)",
+                "article": "69",
+                "articleLabel": "art. 69",
+                "quote": "La denuncia, querella o petición se hará verbalmente, o por escrito"
+              }
+            ],
+            "channels": [
+              {
+                "sourceId": "SRC-021",
+                "text": "Denuncia Fácil (en línea)",
+                "url": "https://sicecon.fiscalia.gov.co/denuncia/ingresoPrincipal",
+                "quote": "sicecon.fiscalia.gov.co/denuncia/ingresoPrincipal"
+              },
+              {
+                "sourceId": "SRC-021",
+                "text": "Línea 122 desde celular (gratis, 24 horas)",
+                "phone": "122",
+                "quote": "desde celular al 122"
+              },
+              {
+                "sourceId": "SRC-021",
+                "text": "Sedes para denunciar en persona (página oficial de la Fiscalía)",
+                "url": "https://www.fiscalia.gov.co/servicios-de-informacion-al-ciudadano/donde-y-como-denunciar/",
+                "quote": "Centros de Atención de la Fiscalía – CAF"
+              }
+            ]
+          },
+          {
+            "text": "Si además una persona de 60 años o más está en abandono y descuido, y eso afecta su higiene, vestido, alimentación o salud, es un delito que puedes denunciar en la Fiscalía. Puedes denunciar por escrito o de forma verbal: en línea con Denuncia Fácil, llamando gratis al 122 desde un celular, o en persona en una sede de la Fiscalía.",
+            "if": "hay abandono de una persona mayor",
+            "legalBasis": [
+              {
+                "sourceId": "SRC-015",
+                "norm": "Ley 599 de 2000 (Código Penal)",
+                "article": "229 A",
+                "articleLabel": "art. 229A",
+                "quote": "El que someta a condición de abandono y descuido a persona mayor, con 60 años de edad o más, genere afectación en sus necesidades de higiene, vestuario, alimentación y salud"
+              },
+              {
+                "sourceId": "SRC-014",
+                "norm": "Ley 906 de 2004 (Código de Procedimiento Penal)",
+                "article": "69",
+                "articleLabel": "art. 69",
+                "quote": "La denuncia, querella o petición se hará verbalmente, o por escrito"
+              }
+            ],
+            "channels": [
+              {
+                "sourceId": "SRC-021",
+                "text": "Denuncia Fácil (en línea)",
+                "url": "https://sicecon.fiscalia.gov.co/denuncia/ingresoPrincipal",
+                "quote": "sicecon.fiscalia.gov.co/denuncia/ingresoPrincipal"
+              },
+              {
+                "sourceId": "SRC-021",
+                "text": "Línea 122 desde celular (gratis, 24 horas)",
+                "phone": "122",
+                "quote": "desde celular al 122"
+              },
+              {
+                "sourceId": "SRC-021",
+                "text": "Sedes para denunciar en persona (página oficial de la Fiscalía)",
+                "url": "https://www.fiscalia.gov.co/servicios-de-informacion-al-ciudadano/donde-y-como-denunciar/",
+                "quote": "Centros de Atención de la Fiscalía – CAF"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "DANOS_VECINOS",
+      "status": "approved",
+      "priority": 61,
+      "when": {
+        "conflictType": "convivencia",
+        "subtype": "danos_materiales"
+      },
+      "refines": [
+        "amountCop",
+        "attemptedConciliation"
+      ],
+      "authority": {
+        "type": "by_amount",
+        "area": "civil"
+      },
+      "amountBasis": "claim",
+      "explanation": "Cobrar un daño es un reclamo de dinero: primero se intenta conciliar y, si no hay acuerdo, decide el juez civil según el monto.",
+      "legalBasis": [
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "25",
+          "articleLabel": "art. 25",
+          "quote": "Son de mínima cuantía cuando versen sobre pretensiones patrimoniales que no excedan el equivalente a cuarenta salarios mínimos legales mensuales vigentes (40 smlmv)."
+        },
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "25",
+          "articleLabel": "art. 25",
+          "quote": "Son de menor cuantía cuando versen sobre pretensiones patrimoniales que excedan el equivalente a cuarenta salarios mínimos legales mensuales vigentes (40 smlmv) sin exceder el equivalente a ciento cincuenta salarios mínimos legales mensuales vigentes (150 smlmv)"
+        }
+      ],
+      "beforeAuthority": {
+        "name": "Centro de conciliación, conciliador en equidad o consultorio jurídico",
+        "legalBasis": [
+          {
+            "sourceId": "SRC-002",
+            "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+            "article": "10",
+            "articleLabel": "art. 10",
+            "quote": "Los conciliadores inscritos en los centros de conciliación debidamente autorizados"
+          },
+          {
+            "sourceId": "SRC-002",
+            "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+            "article": "10",
+            "articleLabel": "art. 10",
+            "quote": "de los consultorios jurídicos de las Instituciones de Educación Superior"
+          },
+          {
+            "sourceId": "SRC-002",
+            "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+            "article": "10",
+            "articleLabel": "art. 10",
+            "quote": "los conciliadores en equidad debidamente nombrados"
+          }
+        ]
+      },
+      "previousStep": {
+        "text": "Conciliar antes de demandar: si la demanda no muestra que lo intentaste, el juez la puede inadmitir. Con un conciliador en equidad, un centro de una entidad pública o un consultorio jurídico es gratis.",
+        "legalBasis": [
+          {
+            "sourceId": "SRC-002",
+            "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+            "article": "68",
+            "articleLabel": "art. 68",
+            "quote": "la conciliación extrajudicial en derecho como requisito de procedibilidad deberá intentarse antes de acudir a la especialidad jurisdiccional civil en los procesos declarativos"
+          },
+          {
+            "sourceId": "SRC-001",
+            "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+            "article": "90",
+            "articleLabel": "art. 90 num. 7",
+            "quote": "7. Cuando no se acredite que se agotó la conciliación prejudicial como requisito de procedibilidad."
+          },
+          {
+            "sourceId": "SRC-002",
+            "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+            "article": "8",
+            "articleLabel": "art. 8",
+            "quote": "ante los conciliadores en equidad, servidores públicos facultados para conciliar, centros de conciliación de entidades públicas y de consultorios jurídicos universitarios, será gratuita"
+          }
+        ]
+      },
+      "steps": [],
+      "urgent": false,
+      "parallelReview": false,
+      "withLawyer": true,
+      "ifConciliated": {
+        "authority": {
+          "type": "by_amount",
+          "area": "civil"
+        },
+        "legalBasis": [
+          {
+            "sourceId": "SRC-001",
+            "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+            "article": "25",
+            "articleLabel": "art. 25",
+            "quote": "Son de mínima cuantía cuando versen sobre pretensiones patrimoniales que no excedan el equivalente a cuarenta salarios mínimos legales mensuales vigentes (40 smlmv)."
+          },
+          {
+            "sourceId": "SRC-001",
+            "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+            "article": "25",
+            "articleLabel": "art. 25",
+            "quote": "Son de menor cuantía cuando versen sobre pretensiones patrimoniales que excedan el equivalente a cuarenta salarios mínimos legales mensuales vigentes (40 smlmv) sin exceder el equivalente a ciento cincuenta salarios mínimos legales mensuales vigentes (150 smlmv)"
+          }
+        ],
+        "previousStep": {
+          "text": "Ya cumpliste el requisito de conciliar: la audiencia se hizo sin acuerdo o la otra parte no fue.",
+          "legalBasis": [
+            {
+              "sourceId": "SRC-002",
+              "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+              "article": "70",
+              "articleLabel": "art. 70",
+              "quote": "El requisito de procedibilidad se entenderá cumplido en los siguientes eventos: 1. Cuando se efectúe la audiencia de conciliación sin que se logre acuerdo. 2. Cuando las partes o una de ellas no comparezca a la audiencia."
+            }
+          ]
+        },
+        "steps": []
+      }
+    },
+    {
+      "id": "CONVIVENCIA",
+      "status": "approved",
+      "priority": 59,
+      "when": {
+        "conflictType": "convivencia"
+      },
+      "refines": [],
+      "authority": {
+        "type": "fixed",
+        "name": "Inspección de Policía de tu localidad o municipio"
+      },
+      "amountBasis": "claim",
+      "explanation": "El ruido y otros problemas entre vecinos son comportamientos contrarios a la convivencia, y los conocen los inspectores de policía.",
+      "legalBasis": [
+        {
+          "sourceId": "SRC-003",
+          "norm": "Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia Ciudadana)",
+          "article": "206",
+          "articleLabel": "art. 206",
+          "quote": "Atribuciones de los inspectores de Policía rurales, urbanos y corregidores"
+        },
+        {
+          "sourceId": "SRC-003",
+          "norm": "Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia Ciudadana)",
+          "article": "206",
+          "articleLabel": "art. 206",
+          "quote": "1. Conciliar para la solución de conflictos de convivencia, cuando sea procedente."
+        },
+        {
+          "sourceId": "SRC-003",
+          "norm": "Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia Ciudadana)",
+          "article": "206",
+          "articleLabel": "art. 206",
+          "quote": "2. Conocer de los comportamientos contrarios a la convivencia en materia de seguridad, tranquilidad, ambiente y recursos naturales"
+        }
+      ],
+      "previousStep": {
+        "text": "Ninguno obligatorio. El inspector puede ayudarles a conciliar; y si los dos están de acuerdo, también pueden ir a un juez de paz, que es gratuito.",
+        "legalBasis": [
+          {
+            "sourceId": "SRC-003",
+            "norm": "Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia Ciudadana)",
+            "article": "206",
+            "articleLabel": "art. 206",
+            "quote": "Atribuciones de los inspectores de Policía rurales, urbanos y corregidores"
+          },
+          {
+            "sourceId": "SRC-003",
+            "norm": "Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia Ciudadana)",
+            "article": "206",
+            "articleLabel": "art. 206",
+            "quote": "1. Conciliar para la solución de conflictos de convivencia, cuando sea procedente."
+          },
+          {
+            "sourceId": "SRC-003",
+            "norm": "Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia Ciudadana)",
+            "article": "206",
+            "articleLabel": "art. 206",
+            "quote": "2. Conocer de los comportamientos contrarios a la convivencia en materia de seguridad, tranquilidad, ambiente y recursos naturales"
+          },
+          {
+            "sourceId": "SRC-012",
+            "norm": "Ley 497 de 1999 (jueces de paz)",
+            "article": "9",
+            "articleLabel": "art. 9",
+            "quote": "Los jueces de paz conocerán de los conflictos que las personas o la comunidad, en forma voluntaria y de común acuerdo, sometan a su conocimiento"
+          },
+          {
+            "sourceId": "SRC-012",
+            "norm": "Ley 497 de 1999 (jueces de paz)",
+            "article": "6",
+            "articleLabel": "art. 6",
+            "quote": "La justicia de paz será gratuita"
+          }
+        ]
+      },
+      "steps": [],
+      "urgent": false,
+      "parallelReview": false,
+      "withLawyer": false
+    },
+    {
+      "id": "ARRIENDO_COBRO_CANONES",
+      "status": "approved",
+      "priority": 53.2,
+      "when": {
+        "conflictType": "arriendo",
+        "role": "demandante",
+        "subtype": "no_pago_canon",
+        "writtenLease": true,
+        "claim": "cobrar"
+      },
+      "refines": [
+        "amountCop"
+      ],
+      "authority": {
+        "type": "by_amount",
+        "area": "civil"
+      },
+      "amountBasis": "claim",
+      "explanation": "Las sumas de dinero que se deben por un arriendo se pueden cobrar con un proceso ejecutivo usando el contrato; la conciliación obligatoria es solo para los procesos declarativos.",
+      "legalBasis": [
+        {
+          "sourceId": "SRC-007",
+          "norm": "Ley 820 de 2003 (arrendamiento de vivienda urbana)",
+          "article": "14",
+          "articleLabel": "art. 14",
+          "quote": "Las obligaciones de pagar sumas en dinero a cargo de cualquiera de las partes serán exigibles ejecutivamente con base en el contrato de arrendamiento"
+        },
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "25",
+          "articleLabel": "art. 25",
+          "quote": "Son de mínima cuantía cuando versen sobre pretensiones patrimoniales que no excedan el equivalente a cuarenta salarios mínimos legales mensuales vigentes (40 smlmv)."
+        },
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "25",
+          "articleLabel": "art. 25",
+          "quote": "Son de menor cuantía cuando versen sobre pretensiones patrimoniales que excedan el equivalente a cuarenta salarios mínimos legales mensuales vigentes (40 smlmv) sin exceder el equivalente a ciento cincuenta salarios mínimos legales mensuales vigentes (150 smlmv)"
+        }
+      ],
+      "previousStep": {
+        "text": "No es obligatorio conciliar: el contrato de arriendo sirve para cobrar ejecutivamente lo que te deben.",
+        "legalBasis": [
+          {
+            "sourceId": "SRC-007",
+            "norm": "Ley 820 de 2003 (arrendamiento de vivienda urbana)",
+            "article": "14",
+            "articleLabel": "art. 14",
+            "quote": "Las obligaciones de pagar sumas en dinero a cargo de cualquiera de las partes serán exigibles ejecutivamente con base en el contrato de arrendamiento"
+          },
+          {
+            "sourceId": "SRC-002",
+            "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+            "article": "68",
+            "articleLabel": "art. 68",
+            "quote": "la conciliación extrajudicial en derecho como requisito de procedibilidad deberá intentarse antes de acudir a la especialidad jurisdiccional civil en los procesos declarativos"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "text": "Para cobrar los cánones: demanda ejecutiva con el contrato de arriendo.",
+          "legalBasis": [
+            {
+              "sourceId": "SRC-007",
+              "norm": "Ley 820 de 2003 (arrendamiento de vivienda urbana)",
+              "article": "14",
+              "articleLabel": "art. 14",
+              "quote": "Las obligaciones de pagar sumas en dinero a cargo de cualquiera de las partes serán exigibles ejecutivamente con base en el contrato de arrendamiento"
+            }
+          ],
+          "channels": []
+        }
+      ],
+      "urgent": false,
+      "parallelReview": false,
+      "withLawyer": true
+    },
+    {
+      "id": "ARRIENDO_MORA_RESTITUCION",
+      "status": "approved",
+      "priority": 53.1,
+      "when": {
+        "conflictType": "arriendo",
+        "role": "demandante",
+        "subtype": "no_pago_canon",
+        "writtenLease": true,
+        "claim": {
+          "in": [
+            "restituir",
+            "ambas"
+          ]
+        }
+      },
+      "refines": [
+        "monthlyRentCop",
+        "agreedTermMonths"
+      ],
+      "authority": {
+        "type": "by_amount",
+        "area": "civil"
+      },
+      "amountBasis": "tenancy",
+      "explanation": "Si el arrendatario no paga, el arrendador puede terminar el contrato y pedir la restitución del inmueble ante el juez civil; cuál juez depende del canon y del plazo pactado.",
+      "legalBasis": [
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "384",
+          "articleLabel": "art. 384 (num. 9: única instancia si la causal es solo la mora)",
+          "quote": "Cuando el arrendador demande para que el arrendatario le restituya el inmueble arrendado"
+        },
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "384",
+          "articleLabel": "art. 384 (num. 9: única instancia si la causal es solo la mora)",
+          "quote": "9. Única instancia. Cuando la causal de restitución sea exclusivamente la mora en el pago del canon de arrendamiento, el proceso se tramitará en única instancia."
+        },
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "25",
+          "articleLabel": "art. 25",
+          "quote": "Son de mínima cuantía cuando versen sobre pretensiones patrimoniales que no excedan el equivalente a cuarenta salarios mínimos legales mensuales vigentes (40 smlmv)."
+        },
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "25",
+          "articleLabel": "art. 25",
+          "quote": "Son de menor cuantía cuando versen sobre pretensiones patrimoniales que excedan el equivalente a cuarenta salarios mínimos legales mensuales vigentes (40 smlmv) sin exceder el equivalente a ciento cincuenta salarios mínimos legales mensuales vigentes (150 smlmv)"
+        },
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "26",
+          "articleLabel": "art. 26 num. 6",
+          "quote": "6. En los procesos de tenencia por arrendamiento, por el valor actual de la renta durante el término pactado inicialmente en el contrato, y si fuere a plazo indefinido por el valor de la renta de los doce (12) meses anteriores a la presentación de la demanda."
+        },
+        {
+          "sourceId": "SRC-007",
+          "norm": "Ley 820 de 2003 (arrendamiento de vivienda urbana)",
+          "article": "22",
+          "articleLabel": "art. 22 num. 1",
+          "quote": "Son causales para que el arrendador pueda pedir unilateralmente la terminación del contrato"
+        },
+        {
+          "sourceId": "SRC-007",
+          "norm": "Ley 820 de 2003 (arrendamiento de vivienda urbana)",
+          "article": "22",
+          "articleLabel": "art. 22 num. 1",
+          "quote": "1. La no cancelación por parte del arrendatario de las rentas y reajustes dentro del término estipulado en el contrato."
+        }
+      ],
+      "previousStep": {
+        "text": "No es obligatorio conciliar para pedir que te devuelvan el inmueble: puedes demandar directamente. Si además quieres cobrar lo que te debe, el contrato sirve para cobrarlo ejecutivamente.",
+        "legalBasis": [
+          {
+            "sourceId": "SRC-002",
+            "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+            "article": "68",
+            "articleLabel": "art. 68 inciso 2",
+            "quote": "Igualmente en la restitución de bien arrendado de que trata el articulo 384"
+          },
+          {
+            "sourceId": "SRC-002",
+            "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+            "article": "68",
+            "articleLabel": "art. 68 inciso 2",
+            "quote": "el demandante no estará obligado a solicitar y tramitar la audiencia de conciliación extrajudicial como requisito de procedibilidad"
+          },
+          {
+            "sourceId": "SRC-007",
+            "norm": "Ley 820 de 2003 (arrendamiento de vivienda urbana)",
+            "article": "14",
+            "articleLabel": "art. 14",
+            "quote": "Las obligaciones de pagar sumas en dinero a cargo de cualquiera de las partes serán exigibles ejecutivamente con base en el contrato de arrendamiento"
+          },
+          {
+            "sourceId": "SRC-002",
+            "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+            "article": "68",
+            "articleLabel": "art. 68",
+            "quote": "la conciliación extrajudicial en derecho como requisito de procedibilidad deberá intentarse antes de acudir a la especialidad jurisdiccional civil en los procesos declarativos"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "text": "Demanda de restitución del inmueble. No tienes que conciliar antes, y el contrato escrito es la prueba que va con la demanda. Si la única causa es que no paga, el proceso es de única instancia.",
+          "legalBasis": [
+            {
+              "sourceId": "SRC-002",
+              "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+              "article": "68",
+              "articleLabel": "art. 68 inciso 2",
+              "quote": "Igualmente en la restitución de bien arrendado de que trata el articulo 384"
+            },
+            {
+              "sourceId": "SRC-002",
+              "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+              "article": "68",
+              "articleLabel": "art. 68 inciso 2",
+              "quote": "el demandante no estará obligado a solicitar y tramitar la audiencia de conciliación extrajudicial como requisito de procedibilidad"
+            },
+            {
+              "sourceId": "SRC-001",
+              "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+              "article": "384",
+              "articleLabel": "art. 384 num. 1",
+              "quote": "1. Demanda. A la demanda deberá acompañarse prueba documental del contrato de arrendamiento suscrito por el arrendatario, o la confesión de este hecha en interrogatorio de parte extraprocesal, o prueba testimonial siquiera sumaria."
+            },
+            {
+              "sourceId": "SRC-001",
+              "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+              "article": "384",
+              "articleLabel": "art. 384 (num. 9: única instancia si la causal es solo la mora)",
+              "quote": "Cuando el arrendador demande para que el arrendatario le restituya el inmueble arrendado"
+            },
+            {
+              "sourceId": "SRC-001",
+              "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+              "article": "384",
+              "articleLabel": "art. 384 (num. 9: única instancia si la causal es solo la mora)",
+              "quote": "9. Única instancia. Cuando la causal de restitución sea exclusivamente la mora en el pago del canon de arrendamiento, el proceso se tramitará en única instancia."
+            }
+          ],
+          "channels": []
+        },
+        {
+          "text": "Para cobrar los cánones que te debe: demanda ejecutiva con el contrato de arriendo.",
+          "if": "también quieres que te pague",
+          "legalBasis": [
+            {
+              "sourceId": "SRC-007",
+              "norm": "Ley 820 de 2003 (arrendamiento de vivienda urbana)",
+              "article": "14",
+              "articleLabel": "art. 14",
+              "quote": "Las obligaciones de pagar sumas en dinero a cargo de cualquiera de las partes serán exigibles ejecutivamente con base en el contrato de arrendamiento"
+            }
+          ],
+          "channels": []
+        }
+      ],
+      "urgent": false,
+      "parallelReview": false,
+      "withLawyer": true
+    },
+    {
+      "id": "ARRIENDO_MORA_SIN_CONTRATO_ESCRITO",
+      "status": "approved",
+      "priority": 53,
+      "when": {
+        "conflictType": "arriendo",
+        "role": "demandante",
+        "subtype": "no_pago_canon",
+        "writtenLease": false,
+        "claim": {
+          "in": [
+            "restituir",
+            "ambas"
+          ]
+        }
+      },
+      "refines": [
+        "monthlyRentCop",
+        "agreedTermMonths"
+      ],
+      "authority": {
+        "type": "by_amount",
+        "area": "civil"
+      },
+      "amountBasis": "tenancy",
+      "explanation": "La restitución del inmueble arrendado no exige conciliar antes; la ley acepta como prueba el contrato escrito, la confesión del arrendatario o testigos.",
+      "legalBasis": [
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "384",
+          "articleLabel": "art. 384 (num. 9: única instancia si la causal es solo la mora)",
+          "quote": "Cuando el arrendador demande para que el arrendatario le restituya el inmueble arrendado"
+        },
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "384",
+          "articleLabel": "art. 384 (num. 9: única instancia si la causal es solo la mora)",
+          "quote": "9. Única instancia. Cuando la causal de restitución sea exclusivamente la mora en el pago del canon de arrendamiento, el proceso se tramitará en única instancia."
+        },
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "25",
+          "articleLabel": "art. 25",
+          "quote": "Son de mínima cuantía cuando versen sobre pretensiones patrimoniales que no excedan el equivalente a cuarenta salarios mínimos legales mensuales vigentes (40 smlmv)."
+        },
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "25",
+          "articleLabel": "art. 25",
+          "quote": "Son de menor cuantía cuando versen sobre pretensiones patrimoniales que excedan el equivalente a cuarenta salarios mínimos legales mensuales vigentes (40 smlmv) sin exceder el equivalente a ciento cincuenta salarios mínimos legales mensuales vigentes (150 smlmv)"
+        },
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "26",
+          "articleLabel": "art. 26 num. 6",
+          "quote": "6. En los procesos de tenencia por arrendamiento, por el valor actual de la renta durante el término pactado inicialmente en el contrato, y si fuere a plazo indefinido por el valor de la renta de los doce (12) meses anteriores a la presentación de la demanda."
+        }
+      ],
+      "previousStep": {
+        "text": "Para pedir que te devuelvan el inmueble no es obligatorio conciliar. Sin contrato escrito, el arriendo se prueba con la confesión del arrendatario o con testigos.",
+        "legalBasis": [
+          {
+            "sourceId": "SRC-002",
+            "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+            "article": "68",
+            "articleLabel": "art. 68 inciso 2",
+            "quote": "Igualmente en la restitución de bien arrendado de que trata el articulo 384"
+          },
+          {
+            "sourceId": "SRC-002",
+            "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+            "article": "68",
+            "articleLabel": "art. 68 inciso 2",
+            "quote": "el demandante no estará obligado a solicitar y tramitar la audiencia de conciliación extrajudicial como requisito de procedibilidad"
+          },
+          {
+            "sourceId": "SRC-001",
+            "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+            "article": "384",
+            "articleLabel": "art. 384 num. 1",
+            "quote": "1. Demanda. A la demanda deberá acompañarse prueba documental del contrato de arrendamiento suscrito por el arrendatario, o la confesión de este hecha en interrogatorio de parte extraprocesal, o prueba testimonial siquiera sumaria."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "text": "Demanda de restitución del inmueble. No tienes que conciliar antes.",
+          "legalBasis": [
+            {
+              "sourceId": "SRC-002",
+              "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+              "article": "68",
+              "articleLabel": "art. 68 inciso 2",
+              "quote": "Igualmente en la restitución de bien arrendado de que trata el articulo 384"
+            },
+            {
+              "sourceId": "SRC-002",
+              "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+              "article": "68",
+              "articleLabel": "art. 68 inciso 2",
+              "quote": "el demandante no estará obligado a solicitar y tramitar la audiencia de conciliación extrajudicial como requisito de procedibilidad"
+            },
+            {
+              "sourceId": "SRC-001",
+              "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+              "article": "384",
+              "articleLabel": "art. 384 (num. 9: única instancia si la causal es solo la mora)",
+              "quote": "Cuando el arrendador demande para que el arrendatario le restituya el inmueble arrendado"
+            },
+            {
+              "sourceId": "SRC-001",
+              "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+              "article": "384",
+              "articleLabel": "art. 384 (num. 9: única instancia si la causal es solo la mora)",
+              "quote": "9. Única instancia. Cuando la causal de restitución sea exclusivamente la mora en el pago del canon de arrendamiento, el proceso se tramitará en única instancia."
+            }
+          ],
+          "channels": []
+        },
+        {
+          "text": "Como no hay contrato escrito, la demanda debe ir con la confesión del arrendatario (en un interrogatorio antes del proceso) o con al menos un testimonio.",
+          "legalBasis": [
+            {
+              "sourceId": "SRC-001",
+              "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+              "article": "384",
+              "articleLabel": "art. 384 num. 1",
+              "quote": "1. Demanda. A la demanda deberá acompañarse prueba documental del contrato de arrendamiento suscrito por el arrendatario, o la confesión de este hecha en interrogatorio de parte extraprocesal, o prueba testimonial siquiera sumaria."
+            }
+          ],
+          "channels": []
+        },
+        {
+          "text": "El cobro ejecutivo de los cánones se basa en el contrato de arriendo: pregúntale al abogado o al consultorio jurídico cómo probar lo que te deben sin un contrato escrito.",
+          "legalBasis": [
+            {
+              "sourceId": "SRC-007",
+              "norm": "Ley 820 de 2003 (arrendamiento de vivienda urbana)",
+              "article": "14",
+              "articleLabel": "art. 14",
+              "quote": "Las obligaciones de pagar sumas en dinero a cargo de cualquiera de las partes serán exigibles ejecutivamente con base en el contrato de arrendamiento"
+            }
+          ],
+          "channels": []
+        }
+      ],
+      "urgent": false,
+      "parallelReview": false,
+      "withLawyer": true
+    },
+    {
+      "id": "ARRIENDO_INQUILINO_DESALOJADO",
+      "status": "approved",
+      "priority": 52.5,
+      "when": {
+        "conflictType": "arriendo",
+        "role": "demandado",
+        "lockedOut": true
+      },
+      "refines": [],
+      "authority": {
+        "type": "fixed",
+        "name": "Inspección de Policía (querella para proteger tu tenencia de la vivienda)"
+      },
+      "amountBasis": "claim",
+      "explanation": "Impedirte entrar o usar la vivienda perturba tu tenencia, y eso lo conoce el Inspector de Policía.",
+      "legalBasis": [
+        {
+          "sourceId": "SRC-003",
+          "norm": "Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia Ciudadana)",
+          "article": "77",
+          "articleLabel": "art. 77 nums. 1 y 5",
+          "quote": "1. Perturbar, alterar o interrumpir la posesión o mera tenencia de un bien inmueble"
+        },
+        {
+          "sourceId": "SRC-003",
+          "norm": "Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia Ciudadana)",
+          "article": "77",
+          "articleLabel": "art. 77 nums. 1 y 5",
+          "quote": "5. Impedir el ingreso, uso y disfrute de la posesión o tenencia de inmueble al titular de este derecho."
+        },
+        {
+          "sourceId": "SRC-003",
+          "norm": "Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia Ciudadana)",
+          "article": "79",
+          "articleLabel": "art. 79",
+          "quote": "podrán instaurar querella ante el inspector de Policía"
+        },
+        {
+          "sourceId": "SRC-003",
+          "norm": "Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia Ciudadana)",
+          "article": "79",
+          "articleLabel": "art. 79",
+          "quote": "1. El titular de la posesión o la mera tenencia de los inmuebles particulares"
+        }
+      ],
+      "previousStep": {
+        "text": "Ninguno: como quien vive en el inmueble puedes poner una querella ante el Inspector de Policía. La protección que da es de efecto inmediato.",
+        "legalBasis": [
+          {
+            "sourceId": "SRC-003",
+            "norm": "Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia Ciudadana)",
+            "article": "79",
+            "articleLabel": "art. 79",
+            "quote": "podrán instaurar querella ante el inspector de Policía"
+          },
+          {
+            "sourceId": "SRC-003",
+            "norm": "Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia Ciudadana)",
+            "article": "79",
+            "articleLabel": "art. 79",
+            "quote": "1. El titular de la posesión o la mera tenencia de los inmuebles particulares"
+          },
+          {
+            "sourceId": "SRC-003",
+            "norm": "Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia Ciudadana)",
+            "article": "80",
+            "articleLabel": "art. 80",
+            "quote": "El amparo de la posesión, la mera tenencia y las servidumbres, es una medida de carácter precario y provisional, de efecto inmediato"
+          }
+        ]
+      },
+      "steps": [],
+      "urgent": false,
+      "parallelReview": false,
+      "withLawyer": false
+    },
+    {
+      "id": "ARRIENDO_INQUILINO_DEMANDADO",
+      "status": "approved",
+      "priority": 52.4,
+      "when": {
+        "conflictType": "arriendo",
+        "role": "demandado",
+        "alreadySued": true
+      },
+      "refines": [],
+      "authority": {
+        "type": "fixed",
+        "name": "El mismo juzgado que te notificó la demanda de restitución (allí te defiendes)"
+      },
+      "amountBasis": "claim",
+      "explanation": "Si el arrendador ya te demandó para que le devuelvas el inmueble, tu defensa se hace dentro de ese mismo proceso de restitución.",
+      "legalBasis": [
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "384",
+          "articleLabel": "art. 384 (num. 9: única instancia si la causal es solo la mora)",
+          "quote": "Cuando el arrendador demande para que el arrendatario le restituya el inmueble arrendado"
+        },
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "384",
+          "articleLabel": "art. 384 (num. 9: única instancia si la causal es solo la mora)",
+          "quote": "9. Única instancia. Cuando la causal de restitución sea exclusivamente la mora en el pago del canon de arrendamiento, el proceso se tramitará en única instancia."
+        }
+      ],
+      "previousStep": {
+        "text": "Si la demanda es porque no has pagado el arriendo, el juez no te oirá en el proceso hasta que demuestres que consignaste en el juzgado lo que la demanda dice que debes, o que presentes los recibos de pago.",
+        "legalBasis": [
+          {
+            "sourceId": "SRC-001",
+            "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+            "article": "384",
+            "articleLabel": "art. 384 num. 4",
+            "quote": "Si la demanda se fundamenta en falta de pago de la renta"
+          },
+          {
+            "sourceId": "SRC-001",
+            "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+            "article": "384",
+            "articleLabel": "art. 384 num. 4",
+            "quote": "este no será oído en el proceso sino hasta tanto demuestre que ha consignado a órdenes del juzgado el valor total"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "text": "Si la demanda es por no pagar: consigna a órdenes del juzgado lo que la demanda dice que debes, o lleva los recibos de pago. Sin eso no te oyen en el proceso.",
+          "if": "la demanda es por no pagar el arriendo",
+          "legalBasis": [
+            {
+              "sourceId": "SRC-001",
+              "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+              "article": "384",
+              "articleLabel": "art. 384 num. 4",
+              "quote": "Si la demanda se fundamenta en falta de pago de la renta"
+            },
+            {
+              "sourceId": "SRC-001",
+              "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+              "article": "384",
+              "articleLabel": "art. 384 num. 4",
+              "quote": "este no será oído en el proceso sino hasta tanto demuestre que ha consignado a órdenes del juzgado el valor total"
+            }
+          ],
+          "channels": []
+        },
+        {
+          "text": "Lleva hoy mismo la demanda al consultorio jurídico de una universidad, que asesora y representa gratis.",
+          "legalBasis": [
+            {
+              "sourceId": "SRC-011",
+              "norm": "Ley 2113 de 2021 (consultorios jurídicos)",
+              "article": "6",
+              "articleLabel": "art. 6",
+              "quote": "Los Consultorios Jurídicos prestarán servicios de asesoría jurídica, conciliación extrajudicial en derecho, representación judicial y extrajudicial"
+            }
+          ],
+          "channels": []
+        }
+      ],
+      "urgent": false,
+      "parallelReview": false,
+      "withLawyer": true
+    },
+    {
+      "id": "ARRIENDO_DESALOJO_DE_HECHO",
+      "status": "approved",
+      "priority": 52,
+      "when": {
+        "conflictType": "arriendo",
+        "subtype": "desalojo_sin_orden"
+      },
+      "refines": [],
+      "authority": {
+        "type": "fixed",
+        "name": "Inspección de Policía (querella para proteger tu tenencia de la vivienda)"
+      },
+      "amountBasis": "claim",
+      "explanation": "Impedirte entrar o usar la vivienda perturba tu tenencia, y eso lo conoce el Inspector de Policía.",
+      "legalBasis": [
+        {
+          "sourceId": "SRC-003",
+          "norm": "Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia Ciudadana)",
+          "article": "77",
+          "articleLabel": "art. 77 nums. 1 y 5",
+          "quote": "1. Perturbar, alterar o interrumpir la posesión o mera tenencia de un bien inmueble"
+        },
+        {
+          "sourceId": "SRC-003",
+          "norm": "Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia Ciudadana)",
+          "article": "77",
+          "articleLabel": "art. 77 nums. 1 y 5",
+          "quote": "5. Impedir el ingreso, uso y disfrute de la posesión o tenencia de inmueble al titular de este derecho."
+        },
+        {
+          "sourceId": "SRC-003",
+          "norm": "Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia Ciudadana)",
+          "article": "79",
+          "articleLabel": "art. 79",
+          "quote": "podrán instaurar querella ante el inspector de Policía"
+        },
+        {
+          "sourceId": "SRC-003",
+          "norm": "Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia Ciudadana)",
+          "article": "79",
+          "articleLabel": "art. 79",
+          "quote": "1. El titular de la posesión o la mera tenencia de los inmuebles particulares"
+        }
+      ],
+      "previousStep": {
+        "text": "Ninguno: como quien vive en el inmueble puedes poner una querella ante el Inspector de Policía. La protección que da es de efecto inmediato.",
+        "legalBasis": [
+          {
+            "sourceId": "SRC-003",
+            "norm": "Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia Ciudadana)",
+            "article": "79",
+            "articleLabel": "art. 79",
+            "quote": "podrán instaurar querella ante el inspector de Policía"
+          },
+          {
+            "sourceId": "SRC-003",
+            "norm": "Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia Ciudadana)",
+            "article": "79",
+            "articleLabel": "art. 79",
+            "quote": "1. El titular de la posesión o la mera tenencia de los inmuebles particulares"
+          },
+          {
+            "sourceId": "SRC-003",
+            "norm": "Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia Ciudadana)",
+            "article": "80",
+            "articleLabel": "art. 80",
+            "quote": "El amparo de la posesión, la mera tenencia y las servidumbres, es una medida de carácter precario y provisional, de efecto inmediato"
+          }
+        ]
+      },
+      "steps": [],
+      "urgent": false,
+      "parallelReview": false,
+      "withLawyer": false
+    },
+    {
+      "id": "ARRIENDO_RESTITUCION",
+      "status": "approved",
+      "priority": 51,
+      "when": {
+        "conflictType": "arriendo",
+        "role": "demandante",
+        "subtype": "restitucion"
+      },
+      "refines": [
+        "monthlyRentCop",
+        "agreedTermMonths"
+      ],
+      "authority": {
+        "type": "by_amount",
+        "area": "civil"
+      },
+      "amountBasis": "tenancy",
+      "explanation": "Para recuperar un inmueble arrendado se hace un proceso de restitución ante el juez civil; cuál juez depende del monto.",
+      "legalBasis": [
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "384",
+          "articleLabel": "art. 384 (num. 9: única instancia si la causal es solo la mora)",
+          "quote": "Cuando el arrendador demande para que el arrendatario le restituya el inmueble arrendado"
+        },
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "384",
+          "articleLabel": "art. 384 (num. 9: única instancia si la causal es solo la mora)",
+          "quote": "9. Única instancia. Cuando la causal de restitución sea exclusivamente la mora en el pago del canon de arrendamiento, el proceso se tramitará en única instancia."
+        },
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "25",
+          "articleLabel": "art. 25",
+          "quote": "Son de mínima cuantía cuando versen sobre pretensiones patrimoniales que no excedan el equivalente a cuarenta salarios mínimos legales mensuales vigentes (40 smlmv)."
+        },
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "25",
+          "articleLabel": "art. 25",
+          "quote": "Son de menor cuantía cuando versen sobre pretensiones patrimoniales que excedan el equivalente a cuarenta salarios mínimos legales mensuales vigentes (40 smlmv) sin exceder el equivalente a ciento cincuenta salarios mínimos legales mensuales vigentes (150 smlmv)"
+        },
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "26",
+          "articleLabel": "art. 26 num. 6",
+          "quote": "6. En los procesos de tenencia por arrendamiento, por el valor actual de la renta durante el término pactado inicialmente en el contrato, y si fuere a plazo indefinido por el valor de la renta de los doce (12) meses anteriores a la presentación de la demanda."
+        },
+        {
+          "sourceId": "SRC-007",
+          "norm": "Ley 820 de 2003 (arrendamiento de vivienda urbana)",
+          "article": "22",
+          "articleLabel": "art. 22 num. 1",
+          "quote": "Son causales para que el arrendador pueda pedir unilateralmente la terminación del contrato"
+        },
+        {
+          "sourceId": "SRC-007",
+          "norm": "Ley 820 de 2003 (arrendamiento de vivienda urbana)",
+          "article": "22",
+          "articleLabel": "art. 22 num. 1",
+          "quote": "1. La no cancelación por parte del arrendatario de las rentas y reajustes dentro del término estipulado en el contrato."
+        }
+      ],
+      "previousStep": {
+        "text": "No es obligatorio conciliar para pedir que te devuelvan el inmueble: puedes demandar directamente. Si la única causa es que no paga el arriendo, el proceso es de única instancia.",
+        "legalBasis": [
+          {
+            "sourceId": "SRC-002",
+            "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+            "article": "68",
+            "articleLabel": "art. 68 inciso 2",
+            "quote": "Igualmente en la restitución de bien arrendado de que trata el articulo 384"
+          },
+          {
+            "sourceId": "SRC-002",
+            "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+            "article": "68",
+            "articleLabel": "art. 68 inciso 2",
+            "quote": "el demandante no estará obligado a solicitar y tramitar la audiencia de conciliación extrajudicial como requisito de procedibilidad"
+          },
+          {
+            "sourceId": "SRC-001",
+            "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+            "article": "384",
+            "articleLabel": "art. 384 (num. 9: única instancia si la causal es solo la mora)",
+            "quote": "Cuando el arrendador demande para que el arrendatario le restituya el inmueble arrendado"
+          },
+          {
+            "sourceId": "SRC-001",
+            "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+            "article": "384",
+            "articleLabel": "art. 384 (num. 9: única instancia si la causal es solo la mora)",
+            "quote": "9. Única instancia. Cuando la causal de restitución sea exclusivamente la mora en el pago del canon de arrendamiento, el proceso se tramitará en única instancia."
+          }
+        ]
+      },
+      "steps": [],
+      "urgent": false,
+      "parallelReview": false,
+      "withLawyer": true
+    },
+    {
+      "id": "DEUDA_TITULO_VALOR",
+      "status": "approved",
+      "priority": 41,
+      "when": {
+        "conflictType": "deuda",
+        "role": "demandante",
+        "hasTitleDocument": true
+      },
+      "refines": [
+        "amountCop"
+      ],
+      "authority": {
+        "type": "by_amount",
+        "area": "civil"
+      },
+      "amountBasis": "claim",
+      "explanation": "Una deuda clara, expresa y exigible que consta en un documento del deudor se cobra con un proceso ejecutivo; la conciliación obligatoria es solo para los procesos declarativos.",
+      "legalBasis": [
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "422",
+          "articleLabel": "art. 422",
+          "quote": "Pueden demandarse ejecutivamente las obligaciones expresas, claras y exigibles que consten en documentos que provengan del deudor"
+        },
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "25",
+          "articleLabel": "art. 25",
+          "quote": "Son de mínima cuantía cuando versen sobre pretensiones patrimoniales que no excedan el equivalente a cuarenta salarios mínimos legales mensuales vigentes (40 smlmv)."
+        },
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "25",
+          "articleLabel": "art. 25",
+          "quote": "Son de menor cuantía cuando versen sobre pretensiones patrimoniales que excedan el equivalente a cuarenta salarios mínimos legales mensuales vigentes (40 smlmv) sin exceder el equivalente a ciento cincuenta salarios mínimos legales mensuales vigentes (150 smlmv)"
+        }
+      ],
+      "previousStep": {
+        "text": "No es obligatorio conciliar: con un documento firmado por el deudor que muestre una deuda clara y ya vencida (como una letra o un pagaré) puedes iniciar directamente un proceso ejecutivo.",
+        "legalBasis": [
+          {
+            "sourceId": "SRC-001",
+            "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+            "article": "422",
+            "articleLabel": "art. 422",
+            "quote": "Pueden demandarse ejecutivamente las obligaciones expresas, claras y exigibles que consten en documentos que provengan del deudor"
+          },
+          {
+            "sourceId": "SRC-002",
+            "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+            "article": "68",
+            "articleLabel": "art. 68",
+            "quote": "la conciliación extrajudicial en derecho como requisito de procedibilidad deberá intentarse antes de acudir a la especialidad jurisdiccional civil en los procesos declarativos"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "text": "Presenta una demanda ejecutiva con el documento (por ejemplo, la letra) ante el juez que corresponda al valor que reclamas.",
+          "legalBasis": [
+            {
+              "sourceId": "SRC-001",
+              "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+              "article": "422",
+              "articleLabel": "art. 422",
+              "quote": "Pueden demandarse ejecutivamente las obligaciones expresas, claras y exigibles que consten en documentos que provengan del deudor"
+            },
+            {
+              "sourceId": "SRC-001",
+              "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+              "article": "25",
+              "articleLabel": "art. 25",
+              "quote": "Son de mínima cuantía cuando versen sobre pretensiones patrimoniales que no excedan el equivalente a cuarenta salarios mínimos legales mensuales vigentes (40 smlmv)."
+            },
+            {
+              "sourceId": "SRC-001",
+              "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+              "article": "25",
+              "articleLabel": "art. 25",
+              "quote": "Son de menor cuantía cuando versen sobre pretensiones patrimoniales que excedan el equivalente a cuarenta salarios mínimos legales mensuales vigentes (40 smlmv) sin exceder el equivalente a ciento cincuenta salarios mínimos legales mensuales vigentes (150 smlmv)"
+            }
+          ],
+          "channels": []
+        }
+      ],
+      "urgent": false,
+      "parallelReview": false,
+      "withLawyer": true
+    },
+    {
+      "id": "DEUDA_SIN_TITULO",
+      "status": "approved",
+      "priority": 40,
+      "when": {
+        "conflictType": "deuda",
+        "role": "demandante",
+        "hasTitleDocument": false
+      },
+      "refines": [
+        "amountCop",
+        "attemptedConciliation"
+      ],
+      "authority": {
+        "type": "by_amount",
+        "area": "civil"
+      },
+      "amountBasis": "claim",
+      "explanation": "Para reclamar una deuda sin documento se hace un proceso declarativo, y en esos procesos hay que intentar conciliar antes de demandar. Si no hay acuerdo, decide el juez civil según el monto.",
+      "legalBasis": [
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "25",
+          "articleLabel": "art. 25",
+          "quote": "Son de mínima cuantía cuando versen sobre pretensiones patrimoniales que no excedan el equivalente a cuarenta salarios mínimos legales mensuales vigentes (40 smlmv)."
+        },
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "25",
+          "articleLabel": "art. 25",
+          "quote": "Son de menor cuantía cuando versen sobre pretensiones patrimoniales que excedan el equivalente a cuarenta salarios mínimos legales mensuales vigentes (40 smlmv) sin exceder el equivalente a ciento cincuenta salarios mínimos legales mensuales vigentes (150 smlmv)"
+        }
+      ],
+      "beforeAuthority": {
+        "name": "Centro de conciliación, conciliador en equidad o consultorio jurídico",
+        "legalBasis": [
+          {
+            "sourceId": "SRC-002",
+            "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+            "article": "10",
+            "articleLabel": "art. 10",
+            "quote": "Los conciliadores inscritos en los centros de conciliación debidamente autorizados"
+          },
+          {
+            "sourceId": "SRC-002",
+            "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+            "article": "10",
+            "articleLabel": "art. 10",
+            "quote": "de los consultorios jurídicos de las Instituciones de Educación Superior"
+          },
+          {
+            "sourceId": "SRC-002",
+            "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+            "article": "10",
+            "articleLabel": "art. 10",
+            "quote": "los conciliadores en equidad debidamente nombrados"
+          }
+        ]
+      },
+      "previousStep": {
+        "text": "Conciliar antes de demandar: si la demanda no muestra que lo intentaste, el juez la puede inadmitir. Con un conciliador en equidad, un centro de una entidad pública o un consultorio jurídico es gratis.",
+        "legalBasis": [
+          {
+            "sourceId": "SRC-002",
+            "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+            "article": "68",
+            "articleLabel": "art. 68",
+            "quote": "la conciliación extrajudicial en derecho como requisito de procedibilidad deberá intentarse antes de acudir a la especialidad jurisdiccional civil en los procesos declarativos"
+          },
+          {
+            "sourceId": "SRC-001",
+            "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+            "article": "90",
+            "articleLabel": "art. 90 num. 7",
+            "quote": "7. Cuando no se acredite que se agotó la conciliación prejudicial como requisito de procedibilidad."
+          },
+          {
+            "sourceId": "SRC-002",
+            "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+            "article": "8",
+            "articleLabel": "art. 8",
+            "quote": "ante los conciliadores en equidad, servidores públicos facultados para conciliar, centros de conciliación de entidades públicas y de consultorios jurídicos universitarios, será gratuita"
+          }
+        ]
+      },
+      "steps": [],
+      "urgent": false,
+      "parallelReview": false,
+      "withLawyer": true,
+      "ifConciliated": {
+        "authority": {
+          "type": "by_amount",
+          "area": "civil"
+        },
+        "legalBasis": [
+          {
+            "sourceId": "SRC-001",
+            "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+            "article": "25",
+            "articleLabel": "art. 25",
+            "quote": "Son de mínima cuantía cuando versen sobre pretensiones patrimoniales que no excedan el equivalente a cuarenta salarios mínimos legales mensuales vigentes (40 smlmv)."
+          },
+          {
+            "sourceId": "SRC-001",
+            "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+            "article": "25",
+            "articleLabel": "art. 25",
+            "quote": "Son de menor cuantía cuando versen sobre pretensiones patrimoniales que excedan el equivalente a cuarenta salarios mínimos legales mensuales vigentes (40 smlmv) sin exceder el equivalente a ciento cincuenta salarios mínimos legales mensuales vigentes (150 smlmv)"
+          }
+        ],
+        "previousStep": {
+          "text": "Ya cumpliste el requisito de conciliar: la audiencia se hizo sin acuerdo o la otra parte no fue.",
+          "legalBasis": [
+            {
+              "sourceId": "SRC-002",
+              "norm": "Ley 2220 de 2022 (Estatuto de Conciliación)",
+              "article": "70",
+              "articleLabel": "art. 70",
+              "quote": "El requisito de procedibilidad se entenderá cumplido en los siguientes eventos: 1. Cuando se efectúe la audiencia de conciliación sin que se logre acuerdo. 2. Cuando las partes o una de ellas no comparezca a la audiencia."
+            }
+          ]
+        },
+        "steps": []
+      }
+    },
+    {
+      "id": "DEUDA_DEMANDADO",
+      "status": "approved",
+      "priority": 39.5,
+      "when": {
+        "conflictType": "deuda",
+        "role": "demandado",
+        "alreadySued": true
+      },
+      "refines": [],
+      "authority": {
+        "type": "fixed",
+        "name": "El mismo juzgado que te notificó la demanda (allí te defiendes)"
+      },
+      "amountBasis": "claim",
+      "explanation": "Si ya te demandaron, tu defensa se hace dentro de ese mismo proceso: en un cobro ejecutivo puedes proponer excepciones, y si dicen que firmaste un documento que no firmaste, puedes tacharlo de falso.",
+      "legalBasis": [
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "442",
+          "articleLabel": "art. 442 num. 1",
+          "quote": "1. Dentro de los diez (10) días siguientes a la notificación del mandamiento ejecutivo el demandado podrá proponer excepciones de mérito."
+        },
+        {
+          "sourceId": "SRC-001",
+          "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+          "article": "269",
+          "articleLabel": "art. 269",
+          "quote": "La parte a quien se atribuya un documento, afirmándose que está suscrito o manuscrito por ella, podrá tacharlo de falso en la contestación de la demanda"
+        }
+      ],
+      "previousStep": {
+        "text": "No dejes pasar el plazo. Si te cobran con un título (pagaré, letra, cheque), tienes 10 días desde la notificación para proponer excepciones.",
+        "legalBasis": [
+          {
+            "sourceId": "SRC-001",
+            "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+            "article": "442",
+            "articleLabel": "art. 442 num. 1",
+            "quote": "1. Dentro de los diez (10) días siguientes a la notificación del mandamiento ejecutivo el demandado podrá proponer excepciones de mérito."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "text": "Si te cobran con un título (pagaré, letra, cheque): dentro de los 10 días siguientes a la notificación del mandamiento ejecutivo puedes proponer excepciones, explicando los hechos y con tus pruebas.",
+          "if": "te cobran con un título",
+          "legalBasis": [
+            {
+              "sourceId": "SRC-001",
+              "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+              "article": "442",
+              "articleLabel": "art. 442 num. 1",
+              "quote": "1. Dentro de los diez (10) días siguientes a la notificación del mandamiento ejecutivo el demandado podrá proponer excepciones de mérito."
+            }
+          ],
+          "channels": []
+        },
+        {
+          "text": "Si dicen que firmaste un documento que no firmaste, puedes tacharlo de falso al contestar la demanda.",
+          "if": "no firmaste el documento",
+          "legalBasis": [
+            {
+              "sourceId": "SRC-001",
+              "norm": "Ley 1564 de 2012 (Código General del Proceso)",
+              "article": "269",
+              "articleLabel": "art. 269",
+              "quote": "La parte a quien se atribuya un documento, afirmándose que está suscrito o manuscrito por ella, podrá tacharlo de falso en la contestación de la demanda"
+            }
+          ],
+          "channels": []
+        },
+        {
+          "text": "Si no es un cobro con título, las normas verificadas aquí no fijan tu plazo: lleva hoy mismo la demanda al consultorio jurídico de una universidad, que asesora y representa gratis.",
+          "if": "no es un cobro con título",
+          "legalBasis": [
+            {
+              "sourceId": "SRC-011",
+              "norm": "Ley 2113 de 2021 (consultorios jurídicos)",
+              "article": "6",
+              "articleLabel": "art. 6",
+              "quote": "Los Consultorios Jurídicos prestarán servicios de asesoría jurídica, conciliación extrajudicial en derecho, representación judicial y extrajudicial"
+            }
+          ],
+          "channels": []
+        }
+      ],
+      "urgent": false,
+      "parallelReview": false,
+      "withLawyer": true
+    },
+    {
+      "id": "CONVIVENCIA_PH",
+      "status": "source_gap",
+      "priority": 60,
+      "when": {
+        "conflictType": "convivencia",
+        "subtype": "propiedad_horizontal"
+      },
+      "gap": "Ley 675 de 2001 (propiedad horizontal) no está en la lista de fuentes verificadas: no se puede citar el comité de convivencia ni el reglamento.",
+      "explanation": "En conjuntos y edificios, el reglamento prevé un comité de convivencia para resolver primero estos conflictos. Si no funciona, la Inspección de Policía conoce los comportamientos contrarios a la convivencia."
+    },
+    {
+      "id": "NO_RULE",
+      "status": "approved",
+      "priority": 0,
+      "when": {},
+      "authority": {
+        "type": "human_review"
+      },
+      "explanation": "No hay una regla aprobada para este caso, así que no te indicamos una autoridad: una persona revisa tu caso.",
+      "legalBasis": []
+    }
+  ]
+}
