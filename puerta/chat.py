@@ -630,18 +630,20 @@ def registrar(fila):
 
 
 MINIMO = 5  # todo grupo con menos casos sale como null («menos de 5»): con pocos casos se puede señalar a alguien
-_N = f"if(count() < {MINIMO}, NULL, count())"
+# Además se redondea todo a múltiplos de 5: sin eso, restar el total menos los grupos visibles revela el oculto.
+_R = lambda x: f"toUInt64(round({x} / 5) * 5)"
+_N = f"if(count() < {MINIMO}, NULL, {_R('count()')})"
 _VIOL = "riesgo != '' OR tramite IN ('violencia_intrafamiliar', 'derechos_menor_icbf')"
 CONSULTAS = {
-    "resumen": "SELECT count() total, countIf(remitido = 1) remitidos, countIf(riesgo != '') con_riesgo, "
-               "countIf(origen = 'prueba') prueba, uniqIf(municipio, municipio != 'sin dato') municipios, "
+    "resumen": f"SELECT {_R('count()')} total, {_R('countIf(remitido = 1)')} remitidos, {_R("countIf(riesgo != '')")} con_riesgo, "
+               f"{_R("countIf(origen = 'prueba')")} prueba, uniqIf(municipio, municipio != 'sin dato') municipios, "
                "toString(min(hora)) desde, toString(max(hora)) hasta FROM casos",
     "municipios": f"SELECT municipio, {_N} n, if(count() < {MINIMO}, '', topK(1)(tramite)[1]) tramite FROM casos "
                   "WHERE municipio != 'sin dato' GROUP BY municipio ORDER BY count() DESC",
     "tramites": f"SELECT tramite, {_N} n, if(count() < {MINIMO}, NULL, round(avg(remitido) * 100)) pct_remitido "
                 "FROM casos GROUP BY tramite ORDER BY count() DESC",
     "horas": f"SELECT toDayOfWeek(hora) dia, toHour(hora) h, {_N} n, "
-             f"if(countIf({_VIOL}) < {MINIMO}, NULL, countIf({_VIOL})) violencia "
+             f"if(countIf({_VIOL}) < {MINIMO}, NULL, {_R(f'countIf({_VIOL})')}) violencia "
              "FROM casos GROUP BY dia, h",
     "riesgo": f"SELECT riesgo, {_N} n FROM casos WHERE riesgo != '' GROUP BY riesgo ORDER BY count() DESC",
     "sedes_pedidas": f"SELECT municipio, tipo_sede, {_N} n FROM casos WHERE municipio != 'sin dato' AND tipo_sede != '' "

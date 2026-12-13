@@ -93,7 +93,7 @@ function pintar(main, d) {
       <p>Municipios donde el sistema recomendó una oficina que no aparece en los datos abiertos de ese municipio. Puede faltar la oficina o puede faltar el dato.</p>
       <ul class="faltan">${d.sin_sede.map((x) => `<li><b>${nombre(x.municipio)}</b> ${num(x.n)} casos necesitaban ${e(SEDE[x.tipo_sede] || x.tipo_sede)}</li>`).join('')}</ul>` : ''}
     <h2>Cómo cuidamos estos datos</h2>
-    <p>No guardamos el relato, la dirección, la ubicación exacta, la IP ni nada que identifique a la persona. La hora se redondea. Todo grupo con menos de ${d.minimo} casos se muestra como «menos de ${d.minimo}», porque con pocos casos se podría reconocer a alguien. Datos del ${e(r.desde.slice(0, 10))} al ${e(r.hasta.slice(0, 10))}.</p>
+    <p>No guardamos el relato, la dirección, la ubicación exacta, la IP ni nada que identifique a la persona. La hora se redondea. Todo grupo con menos de ${d.minimo} casos se muestra como «menos de ${d.minimo}», porque con pocos casos se podría reconocer a alguien, y los números se redondean de 5 en 5 para que no se puedan deducir restando. Datos del ${e(r.desde.slice(0, 10))} al ${e(r.hasta.slice(0, 10))}.</p>
   </div>`;
   main.querySelectorAll('[data-campo]').forEach((b) => { b.onclick = () => {
     main.querySelectorAll('[data-campo]').forEach((o) => o.setAttribute('aria-pressed', o === b));
