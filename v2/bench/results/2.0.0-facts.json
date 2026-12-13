@@ -18,7 +18,9 @@
     "byKind": {
       "motor-reglas": "65/65"
     },
-    "fallbackUsed": 0
+    "fallbackUsed": 0,
+    "wrongAnswer": 0,
+    "wrongAnswerIds": []
   },
   "rows": [
     {
@@ -32,7 +34,7 @@
       "ruleId": "DEUDA_SIN_TITULO",
       "reviewReason": null,
       "invented": [],
-      "ms": 20
+      "ms": 16
     },
     {
       "id": "MR-02",
@@ -45,7 +47,7 @@
       "ruleId": "DEUDA_TITULO_VALOR",
       "reviewReason": null,
       "invented": [],
-      "ms": 1
+      "ms": 0
     },
     {
       "id": "MR-03",
@@ -266,7 +268,7 @@
       "ruleId": null,
       "reviewReason": null,
       "invented": [],
-      "ms": 1
+      "ms": 0
     },
     {
       "id": "MR-20",

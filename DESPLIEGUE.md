@@ -47,6 +47,8 @@ Cada push a `main` ejecuta el workflow [deploy.yml](.github/workflows/deploy.yml
 
 ## Notas
 
+- La V2 se publica con `noindex` a propósito, porque es un prototipo y no un sitio oficial. Lleva Open Graph y canonical (`https://memecorp-v2.onrender.com/`) solo para que el enlace se vea bien al compartirlo.
+
 - El runner solo recibe jobs de `push` a `main` y de ejecución manual. Los PR de forks no corren en este PC.
 - El sitio lleva `noindex` mientras sea prototipo.
 - El motor de IA (Hugging Face) va por separado. Ver [MODELOS.md](MODELOS.md) y [PLAN_PUERTA.md](PLAN_PUERTA.md).

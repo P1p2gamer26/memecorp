@@ -1,0 +1,199 @@
+{
+  "metrics": {
+    "rulesetVersion": "2.0.0",
+    "rulesetHash": "92d01e789ca4dd7015ce8d2e87d56d103d9d01df7f687e371dd33cc2e2f27059",
+    "mapa": "bench/mapa-puertas-v1.json",
+    "fecha": "2026-12-13",
+    "conjunto": "desarrollo",
+    "extractor": "claude-haiku-5-5",
+    "casos": 78,
+    "fallbackUsed": 0,
+    "erroresExtractor": 0,
+    "categorias": {
+      "correcta": 38,
+      "discutible": 7,
+      "equivocada": 9,
+      "remitida": 22,
+      "sin_mapa": 2
+    },
+    "aciertoSobreTotal": 48.7,
+    "aciertoSobreRespondidas": 67.9,
+    "aciertoConDiscutibles": 57.7,
+    "puertaEquivocada": 11.5,
+    "remitidas": 28.2,
+    "motivosRemision": {
+      "MISSING_FACTS": 17,
+      "LOW_CONFIDENCE": 4,
+      "NO_RULE": 1
+    },
+    "remitidasSoloPorMonto": 5,
+    "conPreguntas": 30.8,
+    "normasInventadas": 0,
+    "avgMs": 2397,
+    "p95Ms": 2999,
+    "porPuertaV1": {
+      "centro_conciliacion": {
+        "n": 6,
+        "equivocada": 1,
+        "remitida": 5
+      },
+      "comisaria_familia": {
+        "n": 6,
+        "correcta": 1,
+        "discutible": 3,
+        "remitida": 2
+      },
+      "conciliador_equidad_juez_paz": {
+        "n": 1,
+        "sin_mapa": 1
+      },
+      "consultorio_juridico": {
+        "n": 1,
+        "sin_mapa": 1
+      },
+      "entidad_publica": {
+        "n": 1,
+        "remitida": 1
+      },
+      "fiscalia": {
+        "n": 10,
+        "correcta": 8,
+        "remitida": 2
+      },
+      "icbf_defensoria_familia": {
+        "n": 3,
+        "discutible": 1,
+        "equivocada": 1,
+        "remitida": 1
+      },
+      "inspeccion_policia": {
+        "n": 9,
+        "correcta": 8,
+        "equivocada": 1
+      },
+      "inspeccion_trabajo": {
+        "n": 15,
+        "correcta": 12,
+        "equivocada": 2,
+        "remitida": 1
+      },
+      "juez": {
+        "n": 11,
+        "correcta": 3,
+        "discutible": 1,
+        "equivocada": 3,
+        "remitida": 4
+      },
+      "notaria": {
+        "n": 5,
+        "correcta": 2,
+        "discutible": 1,
+        "equivocada": 1,
+        "remitida": 1
+      },
+      "policia": {
+        "n": 1,
+        "discutible": 1
+      },
+      "superintendencia": {
+        "n": 9,
+        "correcta": 4,
+        "remitida": 5
+      }
+    },
+    "porCerteza": {
+      "alta": {
+        "n": 28,
+        "correcta": 18,
+        "discutible": 2,
+        "equivocada": 2,
+        "remitida": 6
+      },
+      "baja": {
+        "n": 11,
+        "correcta": 4,
+        "discutible": 1,
+        "remitida": 5,
+        "sin_mapa": 1
+      },
+      "media": {
+        "n": 39,
+        "correcta": 16,
+        "discutible": 4,
+        "equivocada": 7,
+        "remitida": 11,
+        "sin_mapa": 1
+      }
+    },
+    "limitaciones": "Las preguntas del motor se contestan «no sé» (los casos no traen respuestas). Etiquetas de la V1 (taxonomía más gruesa) y mapa pendientes de visto bueno jurídico."
+  },
+  "matriz": {
+    "centro_conciliacion": {
+      "ARRIENDO_OTROS": 1,
+      "DEUDA_SIN_TITULO": 1,
+      "DEUDA_DEUDOR": 1,
+      "ARRIENDO_INQUILINO_AVISO": 1,
+      "NO_RULE": 2
+    },
+    "superintendencia": {
+      "FINANCIERO": 3,
+      "NO_RULE": 4,
+      "CONSUMO": 1,
+      "DEUDA_DEUDOR": 1
+    },
+    "policia": {
+      "VIOLENCIA_NO_FAMILIAR": 1
+    },
+    "comisaria_familia": {
+      "CUSTODIA_VISITAS": 3,
+      "NO_RULE": 2,
+      "VIOLENCIA": 1
+    },
+    "inspeccion_trabajo": {
+      "LABORAL": 12,
+      "VIOLENCIA_NO_FAMILIAR": 2,
+      "DEUDA_SIN_TITULO": 1
+    },
+    "consultorio_juridico": {
+      "VIOLENCIA": 1
+    },
+    "inspeccion_policia": {
+      "CONVIVENCIA": 8,
+      "VIOLENCIA_NO_FAMILIAR": 1
+    },
+    "juez": {
+      "DIVORCIO_CONTENCIOSO": 1,
+      "SALUD_TUTELA": 1,
+      "ARRIENDO_OTROS": 2,
+      "DEUDA_DEUDOR": 2,
+      "ALIMENTOS_ADULTOS": 1,
+      "PATERNIDAD": 1,
+      "ENTIDAD_PUBLICA": 1,
+      "ARRIENDO_VIAS_DE_HECHO": 1,
+      "ARRIENDO_RESTITUCION": 1
+    },
+    "fiscalia": {
+      "DELITO": 5,
+      "NO_RULE": 2,
+      "VIOLENCIA_NO_FAMILIAR": 3
+    },
+    "notaria": {
+      "DIVORCIO_MUTUO_ACUERDO": 1,
+      "CAMBIO_NOMBRE": 1,
+      "UNION_MARITAL": 1,
+      "PATERNIDAD": 1,
+      "SUCESION": 1
+    },
+    "icbf_defensoria_familia": {
+      "NO_RULE": 1,
+      "PATERNIDAD": 1,
+      "VIOLENCIA": 1
+    },
+    "entidad_publica": {
+      "NO_RULE": 1
+    },
+    "conciliador_equidad_juez_paz": {
+      "DEUDA_SIN_TITULO": 1
+    }
+  }
+}

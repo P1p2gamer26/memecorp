@@ -1,0 +1,174 @@
+{
+  "metrics": {
+    "rulesetVersion": "2.0.0",
+    "rulesetHash": "92d01e789ca4dd7015ce8d2e87d56d103d9d01df7f687e371dd33cc2e2f27059",
+    "mapa": "bench/mapa-puertas-v1.json",
+    "fecha": "2026-12-13",
+    "extractor": "palabras clave",
+    "casos": 78,
+    "fallbackUsed": 78,
+    "erroresExtractor": 0,
+    "categorias": {
+      "correcta": 23,
+      "discutible": 6,
+      "equivocada": 10,
+      "remitida": 39
+    },
+    "aciertoSobreTotal": 29.5,
+    "aciertoSobreRespondidas": 59,
+    "aciertoConDiscutibles": 37.2,
+    "puertaEquivocada": 12.8,
+    "remitidas": 50,
+    "motivosRemision": {
+      "MISSING_FACTS": 39
+    },
+    "conPreguntas": 55.1,
+    "normasInventadas": 0,
+    "avgMs": 3,
+    "p95Ms": 5,
+    "porPuertaV1": {
+      "centro_conciliacion": {
+        "n": 11,
+        "equivocada": 4,
+        "remitida": 7
+      },
+      "comisaria_familia": {
+        "n": 5,
+        "correcta": 1,
+        "discutible": 2,
+        "equivocada": 1,
+        "remitida": 1
+      },
+      "entidad_publica": {
+        "n": 1,
+        "remitida": 1
+      },
+      "fiscalia": {
+        "n": 11,
+        "correcta": 6,
+        "equivocada": 2,
+        "remitida": 3
+      },
+      "icbf_defensoria_familia": {
+        "n": 1,
+        "remitida": 1
+      },
+      "inspeccion_policia": {
+        "n": 5,
+        "correcta": 3,
+        "remitida": 2
+      },
+      "inspeccion_trabajo": {
+        "n": 9,
+        "correcta": 5,
+        "equivocada": 1,
+        "remitida": 3
+      },
+      "juez": {
+        "n": 8,
+        "correcta": 3,
+        "discutible": 1,
+        "remitida": 4
+      },
+      "notaria": {
+        "n": 7,
+        "correcta": 1,
+        "discutible": 1,
+        "remitida": 5
+      },
+      "policia": {
+        "n": 3,
+        "discutible": 2,
+        "remitida": 1
+      },
+      "superintendencia": {
+        "n": 17,
+        "correcta": 4,
+        "equivocada": 2,
+        "remitida": 11
+      }
+    },
+    "porCerteza": {
+      "alta": {
+        "n": 36,
+        "correcta": 17,
+        "discutible": 2,
+        "equivocada": 2,
+        "remitida": 15
+      },
+      "baja": {
+        "n": 5,
+        "correcta": 1,
+        "discutible": 1,
+        "equivocada": 1,
+        "remitida": 2
+      },
+      "media": {
+        "n": 37,
+        "correcta": 5,
+        "discutible": 3,
+        "equivocada": 7,
+        "remitida": 22
+      }
+    },
+    "limitaciones": "Las preguntas del motor se contestan «no sé» (los casos no traen respuestas). Etiquetas de la V1 (taxonomía más gruesa) y mapa pendientes de visto bueno jurídico."
+  },
+  "matriz": {
+    "notaria": {
+      "UNION_MARITAL": 1,
+      "DIVORCIO_MUTUO_ACUERDO": 1,
+      "SUCESION": 2,
+      "NO_RULE": 3
+    },
+    "icbf_defensoria_familia": {
+      "NO_RULE": 1
+    },
+    "juez": {
+      "NO_RULE": 3,
+      "SALUD_TUTELA": 3,
+      "ALIMENTOS_MENORES": 1,
+      "SUCESION": 1
+    },
+    "inspeccion_trabajo": {
+      "NO_RULE": 3,
+      "LABORAL": 5,
+      "ENTIDAD_PUBLICA": 1
+    },
+    "superintendencia": {
+      "NO_RULE": 11,
+      "FINANCIERO": 3,
+      "DELITO": 2,
+      "CONSUMO": 1
+    },
+    "centro_conciliacion": {
+      "NO_RULE": 7,
+      "FINANCIERO": 1,
+      "LABORAL": 1,
+      "VIOLENCIA": 1,
+      "ARRIENDO_VIAS_DE_HECHO": 1
+    },
+    "fiscalia": {
+      "NO_RULE": 3,
+      "DELITO": 5,
+      "CONSUMO": 2,
+      "VIOLENCIA": 1
+    },
+    "entidad_publica": {
+      "COMPRA_ENTRE_PARTICULARES": 1
+    },
+    "comisaria_familia": {
+      "CUSTODIA_VISITAS": 2,
+      "NO_RULE": 1,
+      "VIOLENCIA_NO_FAMILIAR": 1,
+      "VIOLENCIA": 1
+    },
+    "inspeccion_policia": {
+      "CONVIVENCIA": 3,
+      "NO_RULE": 2
+    },
+    "policia": {
+      "NO_RULE": 1,
+      "VIOLENCIA_NO_FAMILIAR": 2
+    }
+  }
+}

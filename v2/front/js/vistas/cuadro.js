@@ -12,7 +12,8 @@ export const cuadro = ({ id }) => `
       <button type="submit" class="redondo redondo--enviar" aria-label="Enviar">${icono('enviar')}</button>
     </div>
     <p class="cuadro__error" id="${id}-error" role="alert"></p>
-    <p class="cuadro__nota" id="${id}-nota">Te responde un sistema automático, no una persona. Orienta, no da asesoría jurídica. No escribas nombres, cédulas ni direcciones: no los necesitamos. Lo que cuentas no se guarda, salvo que abras un caso y lo autorices (cifrado, se borra al resolverlo).</p>
+    <div class="cuadro__nota"><p id="${id}-nota">Orienta, no da asesoría jurídica. No escribas nombres, cédulas ni direcciones.</p>
+      <details class="cuadro__mas"><summary>Qué pasa con lo que escribes</summary><p>Te responde un sistema automático, no una persona. No necesitamos tus datos personales. Lo que cuentas no se guarda, salvo que abras un caso y lo autorices: en ese caso se guarda cifrado y se borra al resolverlo.</p></details></div>
   </form>`;
 
 export function conectarCuadro(raiz, alEnviar) {
@@ -37,7 +38,7 @@ export function conectarCuadro(raiz, alEnviar) {
       oye.onerror = () => { err.textContent = 'No pudimos oírte. Revisa el permiso del micrófono o escribe.'; };
       oye.onend = () => { oye = null; b.setAttribute('aria-pressed', 'false'); c.focus(); };
       oye.start(); b.setAttribute('aria-pressed', 'true');
-      $('.cuadro__nota', f).textContent = 'Te estamos oyendo. Tu navegador puede enviar el audio a su proveedor para convertirlo en texto; nosotros no lo guardamos.';
+      $('.cuadro__nota p', f).textContent = 'Te estamos oyendo. Tu navegador puede enviar el audio a su proveedor para convertirlo en texto; nosotros no lo guardamos.';
       anunciar('Micrófono encendido');
     });
   }

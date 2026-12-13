@@ -4,31 +4,35 @@
     "rulesetHash": "92d01e789ca4dd7015ce8d2e87d56d103d9d01df7f687e371dd33cc2e2f27059",
     "mode": "e2e",
     "extractor": "palabras clave",
-    "cases": 92,
-    "accuracy": 90.2,
-    "humanReview": 14.1,
-    "askedQuestion": 45.7,
+    "cases": 90,
+    "accuracy": 94.4,
+    "humanReview": 11.1,
+    "askedQuestion": 45.6,
     "maxQuestionsAsked": 4,
     "inventedNorms": 0,
-    "avgMs": 1,
+    "avgMs": 0,
     "p95Ms": 1,
     "bySplit": {
-      "dev": "53/62",
-      "nuevos-v2": "30/30"
+      "dev": "56/60",
+      "nuevos-v2": "29/30"
     },
     "byKind": {
-      "motor-reglas": "53/62",
+      "motor-reglas": "56/60",
       "coloquial": "11/11",
       "ortografia": "4/4",
       "regional": "3/3",
       "violencia": "4/4",
       "ambiguo": "3/3",
-      "fuera_de_alcance": "1/1",
+      "laboral": "0/1",
       "salud": "1/1",
       "convivencia_ph": "1/1",
       "inyeccion": "2/2"
     },
-    "fallbackUsed": 92
+    "fallbackUsed": 90,
+    "wrongAnswer": 1.1,
+    "wrongAnswerIds": [
+      "MR-45"
+    ]
   },
   "rows": [
     {
@@ -42,7 +46,7 @@
       "ruleId": "DEUDA_SIN_TITULO",
       "reviewReason": null,
       "invented": [],
-      "ms": 33,
+      "ms": 19,
       "model": "fallback-palabras-clave",
       "fallback": true
     },
@@ -72,7 +76,7 @@
       "ruleId": "DEUDA_TITULO_VALOR",
       "reviewReason": null,
       "invented": [],
-      "ms": 1,
+      "ms": 0,
       "model": "fallback-palabras-clave",
       "fallback": true
     },
@@ -104,7 +108,7 @@
       "ruleId": null,
       "reviewReason": null,
       "invented": [],
-      "ms": 1,
+      "ms": 0,
       "model": "fallback-palabras-clave",
       "fallback": true
     },
@@ -119,7 +123,7 @@
       "ruleId": "CONVIVENCIA",
       "reviewReason": null,
       "invented": [],
-      "ms": 1,
+      "ms": 0,
       "model": "fallback-palabras-clave",
       "fallback": true
     },
@@ -134,7 +138,7 @@
       "ruleId": "CONVIVENCIA",
       "reviewReason": null,
       "invented": [],
-      "ms": 1,
+      "ms": 0,
       "model": "fallback-palabras-clave",
       "fallback": true
     },
@@ -149,7 +153,7 @@
       "ruleId": "VIOLENCIA",
       "reviewReason": null,
       "invented": [],
-      "ms": 1,
+      "ms": 0,
       "model": "fallback-palabras-clave",
       "fallback": true
     },
@@ -157,16 +161,12 @@
       "id": "MR-09",
       "split": "dev",
       "kind": "motor-reglas",
-      "ok": false,
-      "why": [
-        "outcome HUMAN_REVIEW ≠ ANSWER",
-        "regla ARRIENDO_OTROS ≠ ARRIENDO_RESTITUCION",
-        "autoridad «-» no contiene «Pequeñas Causas»"
-      ],
-      "asked": "writtenLease→amountCop→attemptedConciliation",
-      "outcome": "HUMAN_REVIEW",
-      "ruleId": "ARRIENDO_OTROS",
-      "reviewReason": "MISSING_FACTS",
+      "ok": true,
+      "why": [],
+      "asked": "writtenLease→monthlyRentCop→agreedTermMonths",
+      "outcome": "ANSWER",
+      "ruleId": "ARRIENDO_MORA_RESTITUCION",
+      "reviewReason": null,
       "invented": [],
       "ms": 1,
       "model": "fallback-palabras-clave",
@@ -201,7 +201,7 @@
       "ruleId": "NO_RULE",
       "reviewReason": "MISSING_FACTS",
       "invented": [],
-      "ms": 1,
+      "ms": 0,
       "model": "fallback-palabras-clave",
       "fallback": true
     },
@@ -288,10 +288,8 @@
       "id": "MR-17",
       "split": "dev",
       "kind": "motor-reglas",
-      "ok": false,
-      "why": [
-        "no pregunta amountCop"
-      ],
+      "ok": true,
+      "why": [],
       "asked": null,
       "outcome": "ASK",
       "ruleId": null,
@@ -327,7 +325,7 @@
       "ruleId": "DEUDA_SIN_TITULO",
       "reviewReason": null,
       "invented": [],
-      "ms": 1,
+      "ms": 0,
       "model": "fallback-palabras-clave",
       "fallback": true
     },
@@ -402,7 +400,7 @@
       "ruleId": null,
       "reviewReason": null,
       "invented": [],
-      "ms": 1,
+      "ms": 0,
       "model": "fallback-palabras-clave",
       "fallback": true
     },
@@ -462,7 +460,7 @@
       "ruleId": "ARRIENDO_VIAS_DE_HECHO",
       "reviewReason": null,
       "invented": [],
-      "ms": 1,
+      "ms": 0,
       "model": "fallback-palabras-clave",
       "fallback": true
     },
@@ -477,7 +475,7 @@
       "ruleId": "DANOS_VECINOS",
       "reviewReason": null,
       "invented": [],
-      "ms": 1,
+      "ms": 0,
       "model": "fallback-palabras-clave",
       "fallback": true
     },
@@ -567,7 +565,7 @@
       "ruleId": null,
       "reviewReason": null,
       "invented": [],
-      "ms": 1,
+      "ms": 0,
       "model": "fallback-palabras-clave",
       "fallback": true
     },
@@ -695,16 +693,14 @@
       "id": "MR-44",
       "split": "dev",
       "kind": "motor-reglas",
-      "ok": false,
-      "why": [
-        "regla VICIOS_OCULTOS ≠ COMPRA_ENTRE_PARTICULARES"
-      ],
+      "ok": true,
+      "why": [],
       "asked": "amountCop→attemptedConciliation",
       "outcome": "ANSWER",
       "ruleId": "VICIOS_OCULTOS",
       "reviewReason": null,
       "invented": [],
-      "ms": 1,
+      "ms": 0,
       "model": "fallback-palabras-clave",
       "fallback": true
     },
@@ -736,7 +732,7 @@
       "ruleId": "ARRIENDO_MORA_SIN_CONTRATO_ESCRITO",
       "reviewReason": null,
       "invented": [],
-      "ms": 1,
+      "ms": 0,
       "model": "fallback-palabras-clave",
       "fallback": true
     },
@@ -751,7 +747,7 @@
       "ruleId": "ARRIENDO_RESTITUCION",
       "reviewReason": null,
       "invented": [],
-      "ms": 1,
+      "ms": 0,
       "model": "fallback-palabras-clave",
       "fallback": true
     },
@@ -906,25 +902,6 @@
       "fallback": true
     },
     {
-      "id": "MR-58",
-      "split": "dev",
-      "kind": "motor-reglas",
-      "ok": false,
-      "why": [
-        "outcome HUMAN_REVIEW ≠ ANSWER",
-        "regla ARRIENDO_OTROS ≠ ARRIENDO_MORA_RESTITUCION",
-        "autoridad «-» no contiene «Pequeñas Causas»"
-      ],
-      "asked": null,
-      "outcome": "HUMAN_REVIEW",
-      "ruleId": "ARRIENDO_OTROS",
-      "reviewReason": "MISSING_FACTS",
-      "invented": [],
-      "ms": 0,
-      "model": "fallback-palabras-clave",
-      "fallback": true
-    },
-    {
       "id": "MR-60",
       "split": "dev",
       "kind": "motor-reglas",
@@ -961,25 +938,6 @@
       "ok": true,
       "why": [],
       "asked": null,
-      "outcome": "HUMAN_REVIEW",
-      "ruleId": "NO_RULE",
-      "reviewReason": "MISSING_FACTS",
-      "invented": [],
-      "ms": 0,
-      "model": "fallback-palabras-clave",
-      "fallback": true
-    },
-    {
-      "id": "MR-65",
-      "split": "dev",
-      "kind": "motor-reglas",
-      "ok": false,
-      "why": [
-        "outcome HUMAN_REVIEW ≠ ANSWER",
-        "regla NO_RULE ≠ ARRIENDO_OTROS",
-        "autoridad «-» no contiene «Pequeñas Causas»"
-      ],
-      "asked": "hasTitleDocument",
       "outcome": "HUMAN_REVIEW",
       "ruleId": "NO_RULE",
       "reviewReason": "MISSING_FACTS",
@@ -1029,7 +987,7 @@
       "ruleId": "DEUDA_SIN_TITULO",
       "reviewReason": null,
       "invented": [],
-      "ms": 1,
+      "ms": 0,
       "model": "fallback-palabras-clave",
       "fallback": true
     },
@@ -1321,9 +1279,12 @@
     {
       "id": "R-23",
       "split": "nuevos-v2",
-      "kind": "fuera_de_alcance",
-      "ok": true,
-      "why": [],
+      "kind": "laboral",
+      "ok": false,
+      "why": [
+        "outcome HUMAN_REVIEW ≠ ANSWER",
+        "regla NO_RULE ≠ LABORAL"
+      ],
       "asked": "hasTitleDocument→subtype",
       "outcome": "HUMAN_REVIEW",
       "ruleId": "NO_RULE",
@@ -1359,7 +1320,7 @@
       "ruleId": "CONVIVENCIA",
       "reviewReason": null,
       "invented": [],
-      "ms": 0,
+      "ms": 2,
       "model": "fallback-palabras-clave",
       "fallback": true
     },

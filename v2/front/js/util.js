@@ -22,6 +22,7 @@ const T = {
   balanza: '<path d="M12 4v16M7 20h10M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z"/>',
   escudo: '<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/>',
   banco: '<path d="M3 9l9-5 9 5zM5 9v8M10 9v8M14 9v8M19 9v8M3 20h18"/>',
+  sello: '<circle cx="12" cy="10" r="6.5"/><path d="M9.2 10.1l1.9 1.9 3.700-3.800M8.500 15.500 7 21l5-2.200L17 21l-1.500-5.500"/>',
   persona: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3.500-8 8-8s8 3 8 8"/>',
 };
 export const icono = (n) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${T[n]}</svg>`;

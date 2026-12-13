@@ -1,0 +1,56 @@
+{
+  "nota": "Equivalencias entre la etiqueta `puerta` de la V1 (puerta/casos_reales/reales.csv) y las reglas de la V2 cuya autoridad la cumple. Se armó el 2026-12-13 solo con las autoridades del ruleset 2.0.0, antes de correr el set ciego y sin leer sus relatos. `si`: la regla de la V2 manda a esa misma puerta (o la nombra como primera opción). `pendiente_juridico`: la regla nombra esa puerta entre varias, o como paso previo o posterior, o la equivalencia depende de una decisión jurídica no tomada; el caso se cuenta aparte como «discutible». Cualquier otra regla es «equivocada». Pendiente de visto bueno jurídico.",
+  "rulesetVersion": "2.0.0",
+  "puertas": {
+    "superintendencia": {
+      "si": ["CONSUMO", "FINANCIERO"],
+      "pendiente_juridico": [],
+      "comentario": "La V1 agrupa todas las superintendencias; la V2 solo cubre SIC y Superfinanciera."
+    },
+    "centro_conciliacion": {
+      "si": ["DEUDA_SIN_TITULO", "DANOS_VECINOS", "VICIOS_OCULTOS", "COMPRA_ENTRE_PARTICULARES", "ARRIENDO_OTROS", "DEUDA_DEUDOR"],
+      "pendiente_juridico": ["ALIMENTOS_ADULTOS", "CUSTODIA_VISITAS", "UNION_MARITAL", "DEUDA_TITULO_VALOR", "ARRIENDO_COBRO_CANONES", "ARRIENDO_MORA_RESTITUCION", "ARRIENDO_MORA_SIN_CONTRATO_ESCRITO", "ARRIENDO_RESTITUCION"],
+      "comentario": "Las reglas `si` llevan el centro de conciliación como paso previo o como autoridad. Las de familia lo nombran entre varias opciones; las civiles por cuantía sin paso previo dependen de si la conciliación es requisito, lo que es una decisión jurídica."
+    },
+    "fiscalia": {
+      "si": ["DELITO", "VIOLENCIA_NO_FAMILIAR", "ABANDONO_PERSONA_MAYOR", "VIOLENCIA"],
+      "pendiente_juridico": [],
+      "comentario": "VIOLENCIA nombra la Comisaría de Familia y la Fiscalía."
+    },
+    "inspeccion_trabajo": {
+      "si": ["LABORAL", "LABORAL_FUERO_MATERNIDAD"],
+      "pendiente_juridico": []
+    },
+    "juez": {
+      "si": ["SALUD_TUTELA", "DIVORCIO_CONTENCIOSO", "PATERNIDAD", "PH_REGLAMENTO", "DEUDA_TITULO_VALOR", "ARRIENDO_COBRO_CANONES", "ARRIENDO_MORA_RESTITUCION", "ARRIENDO_MORA_SIN_CONTRATO_ESCRITO", "ARRIENDO_RESTITUCION", "ARRIENDO_INQUILINO_DEMANDADO", "DEUDA_DEMANDADO", "SUCESION"],
+      "pendiente_juridico": ["DIVORCIO_MUTUO_ACUERDO", "DEUDA_SIN_TITULO", "DANOS_VECINOS", "VICIOS_OCULTOS", "COMPRA_ENTRE_PARTICULARES", "ARRIENDO_OTROS", "ALIMENTOS_MENORES", "ALIMENTOS_ADULTOS", "CUSTODIA_VISITAS", "UNION_MARITAL", "FINANCIERO"],
+      "comentario": "Las `pendiente_juridico` terminan en un juez después de conciliar, o lo ofrecen como alternativa."
+    },
+    "notaria": {
+      "si": ["CAMBIO_NOMBRE", "DIVORCIO_MUTUO_ACUERDO"],
+      "pendiente_juridico": ["SUCESION", "ALIMENTOS_ADULTOS", "CUSTODIA_VISITAS", "UNION_MARITAL"],
+      "comentario": "La sucesión de la V2 va por cuantía (juez); la notarial requiere acuerdo de herederos."
+    },
+    "comisaria_familia": {
+      "si": ["VIOLENCIA", "ALIMENTOS_MENORES"],
+      "pendiente_juridico": ["ALIMENTOS_ADULTOS", "CUSTODIA_VISITAS", "UNION_MARITAL"]
+    },
+    "inspeccion_policia": {
+      "si": ["CONVIVENCIA", "ARRIENDO_VIAS_DE_HECHO", "ARRIENDO_INQUILINO_DESALOJADO", "ARRIENDO_DESALOJO_DE_HECHO"],
+      "pendiente_juridico": []
+    },
+    "policia": {
+      "si": [],
+      "pendiente_juridico": ["DELITO", "VIOLENCIA_NO_FAMILIAR", "CONVIVENCIA", "ARRIENDO_VIAS_DE_HECHO", "ARRIENDO_DESALOJO_DE_HECHO"],
+      "comentario": "La V2 no tiene a la Policía como autoridad; ninguna equivalencia es exacta."
+    },
+    "icbf_defensoria_familia": {
+      "si": ["ALIMENTOS_MENORES"],
+      "pendiente_juridico": ["VIOLENCIA", "CUSTODIA_VISITAS", "ALIMENTOS_ADULTOS"]
+    },
+    "entidad_publica": {
+      "si": ["ENTIDAD_PUBLICA"],
+      "pendiente_juridico": ["SALUD_TUTELA"]
+    }
+  }
+}

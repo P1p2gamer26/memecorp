@@ -3,6 +3,7 @@ import { api } from '../api.js';
 import { flujo, camino } from './arbol.js';
 
 export const titulo = 'Panel de confianza';
+export const descripcion = 'Cifras de confianza del prototipo: citas verificadas, normas inventadas, casos en revisión y registro encadenado.';
 
 const v = (x, suf = '') => (x == null ? '—' : `${e(x)}${suf}`);
 // Estado de un KPI frente a su meta. «mayor»: sube es mejor; «menor»: baja es mejor.
@@ -61,21 +62,21 @@ export async function montar(main) {
     ${d.available && dec.lowVolume ? '<p class="aviso-panel" role="note">Hay pocas decisiones reales registradas, así que los porcentajes de uso todavía no son representativos. Las cifras del banco de pruebas sí lo son.</p>' : ''}
     ${d.available ? '' : `<p class="aviso-panel" role="alert">${e(d.why)}</p>`}
 
+    <nav class="indice" aria-label="En esta página"><ul>
+      <li><a href="#h-kpi">Indicadores</a></li><li><a href="#h-ver">Verifícalo</a></li><li><a href="#h-ban">Banco de pruebas</a></li><li><a href="#h-tra">Trazabilidad</a></li>
+      ${d.available ? '<li><a href="#h-hon">Honestidad</a></li><li><a href="#h-rev">Revisión humana</a></li><li><a href="#h-pri">Privacidad</a></li>' : ''}<li><a href="#h-lim">Límites</a></li></ul></nav>
+
     <section aria-labelledby="h-kpi"><h2 id="h-kpi">Indicadores clave</h2><div class="kpis">${kpis.map(tarjeta).join('')}</div></section>
 
-    <section aria-labelledby="h-ver"><h2 id="h-ver">Verifícalo tú</h2>
-      <p>El registro de decisiones solo permite agregar: la aplicación no puede editar ni borrar. Elige una decisión reciente y comprueba que su huella encaja en la cadena y que el motor da hoy la misma respuesta.</p>
-      ${rec.error || !rec.length ? '<p class="menor">Aún no hay decisiones recientes para verificar. Haz una consulta en «¿A qué puerta toco?» y vuelve.</p>' : `<div class="verif">
+    <section aria-labelledby="h-ver"><h2 id="h-ver" tabindex="-1">Verifícalo tú</h2>
+      <p>El registro de decisiones solo permite agregar: la aplicación no puede editar ni borrar. Elige una decisión reciente y comprueba que su huella encaja en la cadena y que el motor da hoy la misma respuesta, o mira qué reglas revisó hasta decidir.</p>
+      ${rec.error || !rec.length ? '<p class="menor">Aún no hay decisiones recientes para verificar. Haz una consulta en «Orientarme» y vuelve.</p>' : `<div class="verif">
         <label for="dec">Decisión reciente</label>
         <select id="dec">${rec.map((r) => `<option value="${e(r.id)}">${e(fecha(r.createdAt))}, ${e(hora(r.createdAt))} · ${e(r.hash)}</option>`).join('')}</select>
         <button type="button" class="btn btn--azul" id="verificar">Verificar</button> <button type="button" class="btn btn--linea" id="ver-camino">Ver su camino</button></div>
-        <div id="verif-res" role="status" aria-live="polite" class="menor"></div>`}
-    </section>
-
-    <section aria-labelledby="h-arb"><h2 id="h-arb">Flujo y camino de una decisión</h2>
-      ${tree.error ? '<p class="menor">No se pudo cargar el árbol.</p>' : `<p>Así llega una consulta a una respuesta. Los umbrales salen de las reglas vigentes.</p>
-      <h3>Flujo de una consulta</h3>${flujo(tree.config)}
-      <h3 id="h-camino" tabindex="-1">Camino de una decisión</h3><div id="camino-host" aria-live="polite"><p class="menor">Elige una decisión en «Verifícalo tú» y pulsa «Ver su camino»: verás qué entendió el sistema, qué reglas revisó y cuál decidió.</p></div>`}
+        <div id="verif-res" role="status" aria-live="polite" class="menor"></div>
+        <h3 id="h-camino" tabindex="-1" hidden>Camino de esta decisión</h3><div id="camino-host" aria-live="polite"></div>`}
+      ${tree.error ? '' : `<details class="flujo-plegable" open><summary>Cómo llega cualquier consulta a una respuesta</summary><p class="menor">Los umbrales salen de las reglas vigentes.</p>${flujo(tree.config)}</details>`}
     </section>
 
     <section aria-labelledby="h-ban"><h2 id="h-ban">Confiabilidad: banco de pruebas</h2>
@@ -119,6 +120,7 @@ export async function montar(main) {
   if (bc) bc.addEventListener('click', async () => {
     const host = $('#camino-host', main);
     if (!host) return;
+    $('#h-camino', main).hidden = false;
     host.innerHTML = '<p class="menor">Calculando el camino…</p>';
     const p = await api('GET', `/api/decisiones/${encodeURIComponent($('#dec', main).value)}/camino`);
     host.innerHTML = p.error ? `<p class="aviso-panel" role="alert">${e(p.error)}</p>` : camino(p);

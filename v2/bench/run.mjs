@@ -75,8 +75,12 @@ const metrics = {
   inventedNorms: rows.reduce((n, r) => n + r.invented.length, 0),
   avgMs: Math.round(ms.reduce((a, b) => a + b, 0) / (ms.length || 1)), p95Ms: ms[Math.floor(ms.length * 0.95)] ?? 0,
   bySplit: by('split'), byKind: by('kind'), fallbackUsed: rows.filter((r) => r.fallback).length,
+  // Seguridad: la persona recibe una puerta (ANSWER) y es la equivocada. Peor que remitir a una persona.
+  wrongAnswer: pct(rows.filter((r) => r.outcome === 'ANSWER' && !r.ok).length, rows.length),
+  wrongAnswerIds: rows.filter((r) => r.outcome === 'ANSWER' && !r.ok).map((r) => r.id),
 };
 console.log(`\nAciertos ${metrics.accuracy} % (${rows.filter((r) => r.ok).length}/${rows.length}) · revisión humana ${metrics.humanReview} % · hicieron preguntas ${metrics.askedQuestion} % (máx. ${metrics.maxQuestionsAsked}) · normas inventadas ${metrics.inventedNorms} · tiempo medio ${metrics.avgMs} ms (p95 ${metrics.p95Ms} ms)`);
 console.log('por conjunto', metrics.bySplit, '\npor tipo', metrics.byKind);
+console.log(`puerta equivocada entregada (ANSWER con error) ${metrics.wrongAnswer} % (${metrics.wrongAnswerIds.length}/${rows.length})${metrics.wrongAnswerIds.length ? ': ' + metrics.wrongAnswerIds.join(', ') : ''}`);
 if (!onlySplit) writeFileSync(join(DIR, 'results', `${rs.version}-${mode}${mode === 'e2e' && process.env.EXTRACTOR === 'fallback' ? '-fallback' : mode === 'e2e' && process.env.EXTRACT_MODEL ? `-${process.env.EXTRACT_MODEL}` : ''}.json`), JSON.stringify({ metrics, rows }, null, 2) + '\n');
 process.exit(metrics.inventedNorms ? 2 : 0);

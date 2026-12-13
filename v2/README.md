@@ -30,9 +30,22 @@ npm start                     # http://127.0.0.1:4174
 6. **Revisión humana** (`review/`): código PTA-XXXX-XX, ETA, canal y alternativa presencial. El relato se guarda solo con consentimiento, cifrado (AES-256-GCM), con TTL de 72 h, y se borra al resolver; el contacto va en otra tabla, también cifrado. Cada acceso queda en `access_log`.
 7. **Proponer regla**: solo con causa COVERAGE_GAP. Valida esquema, cita literal, solapamiento y banco completo sin regresiones. Quien propone no aprueba (lo exige el back y un CHECK en la base). Una regla aprobada entra solo al congelar una versión nueva (`tools/freeze.mjs`).
 
+## Pantalla de la persona
+
+`v2/front/` solo muestra lo que responde el motor; no decide nada.
+
+- **Menú:** «Orientarme» y «Consultar mi caso» siempre a la vista. «Cómo funciona», «Panel de confianza» y «Panel de revisión» van en el desplegable «Transparencia y equipo» (también en el pie).
+- **Portada:** una frase, un ejemplo y un cuadro de texto. La explicación de privacidad está plegada en «Qué pasa con lo que escribes».
+- **Preguntas:** cada una dice «Pregunta N de máximo M» (M sale de `questionsLeft`). «No sé» va aparte. El motor no deja responder dos veces el mismo turno, así que corregir significa volver a contar el caso: el relato queda precargado en el cuadro.
+- **Respuesta:** puerta (con «Antes» y «Si no hay acuerdo» cuando aplica) → «Qué hacer», en pasos numerados, cada uno con su **sello de la norma** (pastilla siempre visible: ley · artículo · +N · ✓; al tocarla abre la ficha con la cita literal y el enlace al texto oficial) → conciliación (destacada solo si es obligatoria; cumplida o exenta queda como nota gris) → Imprimir, Copiar la hoja de ruta y Contar otro caso. Bajo la puerta, una línea discreta: «Respaldado por N citas de M normas oficiales, verificadas palabra por palabra». El agente del chat tiene cara: el personaje de la puerta (`front/img/`) va junto a la primera burbuja de cada grupo del sistema (por CSS, sin cambiar la estructura de las burbujas) y en la bienvenida. El sello y la ficha viven en `front/js/citas.js` y se usan igual en «Consultar mi caso», «Cómo funciona» y el revisor. Tipografía: 6 tamaños con nombre en `css/estilos.css` (`--t-meta` 14 px … `--t-display`) y 4 pesos (400 texto, 600 lo que se toca, 800 títulos, 900 marca); lo secundario va en gris y plegado. Al final, plegados: «Por qué te dimos esta respuesta» (hechos entendidos y la norma de la puerta) y «Datos técnicos y verificación» (regla, versión, extractor, tiempo y el botón «Verificar esta decisión»). Si hay riesgo, el bloque «Primero, tu seguridad» va antes y es lo primero que se ve.
+- **Imprimir:** sale solo la hoja de ruta, con las normas desplegadas y sus URL.
+- **Abrir caso:** el campo de contacto cambia según el canal y se valida antes de enviar (teléfono con al menos 7 dígitos o correo). El código se puede copiar.
+- **Consultar mi caso:** acepta el código con o sin guiones y en minúsculas, y muestra el estado como línea de tiempo (recibido → en revisión → resuelto o remitido).
+- Las etiquetas en español de hechos, estados y canales están en `front/js/etiquetas.js`. Las usan la conversación, «Consultar mi caso», el revisor y «Cómo funciona».
+
 ## Panel de confianza
 
-`#/panel` (menú «Panel de confianza»). Lo calcula `audit/kpis.mjs` y lo entrega `GET /api/panel` (y `/api/panel/recientes` para elegir una decisión que verificar). Sale de `decision_log`, `cases`, `access_log`, `rule_drafts`, `bench/results/*.json` y el ruleset cargado; caché de 30 s. Solo agregados: sin relatos, contactos ni códigos de caso, y los conteos menores de 5 salen como «<5». Los indicadores con meta (acierto ≥ 90 %, normas inventadas 0, citas 100 %, replay 100 %, p95 < 120 s) se marcan en verde o ámbar según la última medición; si no cumplen, se muestran así y no se ajusta la meta. No mide satisfacción de la persona (no se guarda).
+`#/panel` (menú «Panel de confianza»). Lo calcula `audit/kpis.mjs` y lo entrega `GET /api/panel` (y `/api/panel/recientes` para elegir una decisión que verificar). Sale de `decision_log`, `cases`, `access_log`, `rule_drafts`, `bench/results/*.json` y el ruleset cargado; caché de 30 s. El panel abre con un índice. «Verifícalo tú» y el camino de una decisión comparten selector, y el flujo de una consulta queda plegado debajo. Solo agregados: sin relatos, contactos ni códigos de caso, y los conteos menores de 5 salen como «<5». Los indicadores con meta (acierto ≥ 90 %, normas inventadas 0, citas 100 %, replay 100 %, p95 < 120 s) se marcan en verde o ámbar según la última medición; si no cumplen, se muestran así y no se ajusta la meta. No mide satisfacción de la persona (no se guarda).
 
 **Flujo y camino.** La misma página trae el flujo de una consulta (`GET /api/panel/flujo`, con los umbrales de las reglas vigentes) y el «camino» de una decisión: `GET /api/decisiones/:id/camino` vuelve a ejecutar el motor 2.x con los hechos registrados y devuelve las reglas revisadas, en orden, hasta la que decidió (`audit/arbol.mjs`, dibujado en `front/js/vistas/arbol.js`). No se guarda nada nuevo. Solo muestra nombres de hechos, si se usaron y valores categóricos (tema, rol, sí/no); montos y municipio salen como «informado». Las decisiones del motor 1.x no guardaron ese recorrido y muestran un aviso. No hay árbol de las reglas: se quitó por exceso de información; las reglas completas están en «Cómo funciona».
 
@@ -44,7 +57,13 @@ node bench/run.mjs --facts            # reglas con hechos dados
 node bench/run.mjs --e2e --fallback   # relatos → extractor de respaldo → reglas
 npm run bench:claude                  # relatos → Claude → reglas (requiere la key)
 # Un caso con `e2e: false` solo se mide con hechos dados; `expectedE2e` y `answers` ajustan la expectativa de la corrida con modelo.
+node bench/ciego.mjs --fallback       # set ciego real (78 casos), solo agregados; sin --fallback usa Claude
+node bench/ciego.mjs --conjunto desarrollo --detalle   # la otra mitad de los relatos reales, caso por caso: la única para diagnosticar
 ```
+
+`run.mjs` reporta además `wrongAnswer`: el % de casos en que la persona recibe una puerta (`ANSWER`) y es la equivocada. Es la métrica de seguridad, peor que remitir a una persona.
+
+**Set ciego** (`bench/ciego.mjs`): relatos reales anonimizados de `puerta/casos_reales/reales.csv` (`conjunto=ciego`), etiquetados con la puerta de la V1. La puerta de la V2 se compara con `bench/mapa-puertas-v1.json`, armado solo con las reglas (`si`: misma puerta; `pendiente_juridico`: cuenta como «discutible»). Las preguntas se contestan «no sé». Imprime y guarda (`bench/results-ciego/`, fuera de lo que lee el panel) solo agregados. **Nadie que ajuste reglas o prompt lee esos relatos**, y ningún fallo del ciego se usa para corregir: para eso está el conjunto `desarrollo`.
 
 ## Seguridad
 

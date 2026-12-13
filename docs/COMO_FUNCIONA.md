@@ -97,3 +97,13 @@ systemctl --user start memecorp-qwen memecorp-chat memecorp-web memecorp-tunel
 ```
 
 Más detalle: [PLAN_MODELO.md](../PLAN_MODELO.md) (decisiones y rondas de mejora), [DESPLIEGUE.md](../DESPLIEGUE.md), [arquitectura](ARQUITECTURA.md).
+
+## Cómo se ve la evidencia (V2)
+
+Cada paso de la respuesta lleva un **sello de la norma**, una pastilla siempre visible:
+- Muestra la ley, el artículo, cuántas citas más respaldan el paso y un ✓.
+- El ✓ significa que la cita se comprobó palabra por palabra contra el texto oficial guardado. El motor no arranca si alguna cita no aparece literal (`v2/rules/sources.mjs`).
+- Al tocar el sello se abre la ficha con la cita exacta. Al pie dice «Copiada tal cual del texto oficial», la fecha de consulta y un enlace al texto oficial.
+- Bajo la autoridad, una línea discreta resume el respaldo: «Respaldado por N citas de M normas oficiales».
+
+**Regla de diseño:** solo se destacan la puerta, los pasos y los sellos, y la alerta de seguridad cuando aplica. Lo demás va en gris y plegado: por qué, hechos entendidos, datos técnicos y aviso legal.
