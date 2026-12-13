@@ -152,3 +152,28 @@ export function orientar(relato, respuestas = {}, { preguntar = true } = {}) {
 
   return fin(r('remitir_persona', { certeza: 'baja', senales: [t.trim().split(' ').length < 6 ? 'Contaste muy poco para orientarte bien' : 'No reconocimos el tema con certeza'] }));
 }
+
+/**
+ * Otros problemas que el mismo mensaje menciona, aparte de la ruta principal.
+ * Un relato puede tener varios temas: aquí no se decide la ruta, solo se avisa de lo que se nombra.
+ * shortcut: palabras clave, no un clasificador; si aparece un tema que no reconoce, se queda sin aviso. Ampliar con más relatos reales.
+ */
+export function otrosTemas(relato, principal) {
+  const t = normalizar(relato);
+  const hay = (re) => re.test(t);
+  const otros = [];
+  const add = (ruta, senal) => { if (ruta !== principal && !otros.some((o) => o.ruta === ruta)) otros.push(r(ruta, { senales: [senal] })); };
+
+  if ((hay(HIJOS) || hay(/\balimentos\b/)) && hay(NO_APORTA) && !hay(ARRIENDO)) add('alimentos_ordinario', 'Hablas de la cuota de alimentos');
+  if (hay(ARRIENDO) || hay(ECHAR)) add('arriendo_restitucion', 'Hablas de un problema de arriendo');
+  if (hay(MOLESTIA) && hay(VECINOS)) add('convivencia_inspector', 'Hablas de ruido o molestias de vecinos');
+  if (hay(CEL) && hay(ROBO)) add('hurto_celular', 'Hablas de un celular que te quitaron');
+  if (hay(DEUDA) && !hay(BANCO)) add(hay(SIN_TITULO) ? 'deuda_declarativa' : 'deuda_ejecutiva', 'Hablas de una deuda que te deben');
+
+  // Temas que la tabla no cubre: se nombran y se remiten a una persona, sin adivinar la autoridad.
+  for (const [tema, re] of FUERA) {
+    if (tema === 'cobro con amenazas' || !hay(re)) continue;
+    if (!otros.some((o) => o.tema === tema)) otros.push(r('remitir_persona', { certeza: 'baja', tema, senales: [`Mencionas: ${tema}. Esto necesita una persona.`] }));
+  }
+  return otros;
+}

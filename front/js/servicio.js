@@ -1,5 +1,5 @@
 // Capa de integración. Las vistas solo hablan con este archivo, nunca con el back ni con una plataforma.
-import { orientar as reglas, anonimizar } from './motor/clasificador.js';
+import { orientar as reglas, anonimizar, otrosTemas } from './motor/clasificador.js';
 import { RUTAS, LINEAS } from './motor/rutas.js';
 
 const cfg = () => window.CONFIG || { api: '' };
@@ -18,7 +18,9 @@ async function pedir(ruta, opciones = {}) {
 /** Orienta un relato. El peligro se revisa aquí, antes de salir a la red. */
 export async function orientar(relato, respuestas) {
   const local = reglas(relato, respuestas);
-  if (!hayBack() || local.emergencia) return { ...local, origen: 'reglas' };
+  // Los otros temas se muestran aparte; la ruta principal sigue siendo la del motor.
+  const otros = local.tipo === 'respuesta' ? otrosTemas(relato, local.ruta) : [];
+  if (!hayBack() || local.emergencia) return { ...local, origen: 'reglas', otros };
   try {
     const o = await pedir('/v1/orientar', { method: 'POST', body: JSON.stringify({ relato: anonimizar(relato), respuestas, preguntar: true }) });
     if (o.tipo === 'pregunta' && o.texto && Array.isArray(o.opciones) && o.opciones.length) return { ...o, origen: 'agente' };
@@ -42,7 +44,7 @@ export async function orientar(relato, respuestas) {
 const comodin = (t) => t.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Z ]/g, '').trim().replace(/[AEIOUN]/g, '_');
 const limpio = (v) => (!v || /^(null|sin registro|no registra|n\/?a)$/i.test(String(v).trim()) ? '' : String(v).trim());
 const SOCRATA = {
-  comisarias: { id: '7tuu-upb2', muni: 'nombre_1', m: (x) => ({ lugar: lugar(x.nombre_1, x.nombre), nombre: x.nombre_comisaria, direccion: x.direcci_n_comisara, telefono: x.telefono_de_contacto, horario: x.horario_de_atenci_n }) },
+  comisarias: { id: '7tuu-upb2', muni: 'nombre_1', m: (x) => ({ lugar: lugar(x.nombre_1, x.nombre), nombre: x.nombre_comisaria, direccion: x.direcci_n_comisara, telefono: x.telefono_de_contacto, horario: x.horario_de_atenci_n, lat: Number(x.latitud_de_ubicaci_n_de_la), lon: Number(x.longitud_de_ubicaci_n_de) }) },
   conciliacion: { id: '7p9a-zd9k', muni: 'ciudad', m: (x) => ({ lugar: lugar(x.ciudad, x.departamento), nombre: x.nombre, direccion: x.direcci_n_centro, telefono: x.tel_fono_centro }) },
   casas: { id: 'bmcc-69wd', muni: 'municipio', m: (x) => ({ lugar: lugar(x.municipio, x.departamento), nombre: x.casa_de_justicia, direccion: x.direcci_n, telefono: x.numero_fijo, horario: x.horario_de_atencion }) },
 };

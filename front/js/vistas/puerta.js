@@ -137,13 +137,39 @@ function responder(o) {
       <p><button type="button" class="enlace" data-a="objetar">Esta respuesta está mal</button></p>
       <div id="objecion"></div>
     </footer>`;
+  if (o.otros?.length) nodo.querySelector('footer').insertAdjacentHTML('beforebegin', otrosHtml(o.otros));
   hilo.append(nodo);
   nodo.addEventListener('click', (ev) => acciones(ev, o, r));
   $('#sede-form', nodo)?.addEventListener('submit', (ev) => sedes(ev, p.sede));
+  $('#btn-cerca', nodo)?.addEventListener('click', cerca);
   $('#municipio', nodo)?.addEventListener('input', (ev) => { const l = $('#campo-localidad'); if (l) l.hidden = !/bogot/i.test(ev.target.value); });
   nodo.scrollIntoView({ block: 'start', behavior: quieto() ? 'auto' : 'smooth' });
   $('#res-titulo', nodo)?.focus({ preventScroll: true });
   setTimeout(() => $('.puerta--abre', nodo)?.classList.add('abierta'), 60);
+}
+
+// Otros temas del mismo mensaje: cada uno tiene su propia puerta, y los que la tabla no cubre piden una persona.
+const otrosHtml = (lista) => `<section class="otros"><h3>También mencionaste</h3><ul>${lista.map((x) => `<li><strong>${e(RUTAS[x.ruta].titulo)}</strong>: ${x.tema ? e(x.senales?.[0] || '') : `Toca: ${e(RUTAS[x.ruta].autoridad)}.`}</li>`).join('')}</ul><p class="menor">Revisa cada tema por separado.</p></section>`;
+
+// Distancia aproximada en km: basta para ordenar comisarías dentro de Bogotá. La ubicación no sale del navegador.
+const distancia = (a1, o1, a2, o2) => Math.hypot((o2 - o1) * 111 * Math.cos(((a1 + a2) / 2) * Math.PI / 180), (a2 - a1) * 111);
+
+async function cerca() {
+  const caja = $('#sedes');
+  if (!navigator.geolocation) { caja.innerHTML = '<p>Tu navegador no permite usar la ubicación. Escribe tu municipio arriba.</p>'; return; }
+  caja.innerHTML = '<p>Buscando la comisaría más cercana…</p>';
+  navigator.geolocation.getCurrentPosition(async ({ coords }) => {
+    try {
+      const { sedes: l, fuente } = await buscarSedes('comisarias', 'Bogotá');
+      const [s] = l.filter((x) => Number.isFinite(x.lat) && Number.isFinite(x.lon))
+        .map((x) => ({ ...x, km: distancia(coords.latitude, coords.longitude, x.lat, x.lon) }))
+        .sort((a, b) => a.km - b.km);
+      caja.innerHTML = s
+        ? `<p>La comisaría más cercana a donde estás:</p><ul class="sedes"><li><strong>${e(s.nombre)}</strong> (a unos ${s.km.toFixed(1)} km)<br>${e(s.direccion)}${s.horario ? `<br>${e(s.horario)}` : ''}${s.telefono ? `<br>Teléfono: ${e(s.telefono)}` : ''}</li></ul>
+           <p class="menor">Tu ubicación se usa solo en tu navegador: no se guarda ni se envía. Datos de <a href="${e(fuente.url)}" target="_blank" rel="noreferrer">${e(fuente.nombre)}</a>. Confirma antes de ir.</p>`
+        : '<p>No encontramos comisarías con coordenadas.</p>';
+    } catch { caja.innerHTML = '<p>No pudimos consultar los datos. Intenta de nuevo o escribe tu municipio arriba.</p>'; }
+  }, () => { caja.innerHTML = '<p>No nos diste permiso de ubicación. Puedes escribir tu municipio arriba.</p>'; }, { timeout: 10000, maximumAge: 0 });
 }
 
 const NOMBRE_SEDE = { comisarias: 'comisarías', inspecciones: 'inspecciones', conciliacion: 'centros de conciliación', casas: 'Casas de Justicia' };
@@ -152,6 +178,7 @@ const formSede = (tipo) => `<section class="no-imprimir"><h3>Dónde queda</h3>
     <div><label for="municipio">Municipio</label><input id="municipio" autocomplete="address-level2" aria-describedby="sedes"></div>
     ${tipo === 'inspecciones' ? `<div id="campo-localidad" hidden><label for="localidad">Localidad</label><select id="localidad"><option value="">Elige una</option>${LOCALIDADES.map((l, i) => `<option value="${i + 1}">${l}</option>`).join('')}</select></div>` : ''}
     <button class="btn btn--azul">Buscar ${NOMBRE_SEDE[tipo]}</button>
+    ${tipo === 'comisarias' ? '<button type="button" id="btn-cerca" class="btn btn--linea">Usar mi ubicación para la más cercana (solo Bogotá)</button>' : ''}
   </form><div id="sedes" aria-live="polite"></div></section>`;
 
 async function sedes(ev, tipo) {
