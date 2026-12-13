@@ -1,6 +1,6 @@
 # Guion del video (≤ 2 min) · «¿A qué puerta toco?»
 
-Solo texto para decir en voz (≈ 270 palabras, ~2:00 a ritmo calmado). Los corchetes son lo que se ve en pantalla, no se dice. Las cifras vienen de [HANDOFF.md](../HANDOFF.md), sección 7; si cambian, se actualizan allí y aquí.
+Solo texto para decir en voz (≈ 290 palabras; con ritmo normal se pasa un poco de 2:00: ensayar con cronómetro y recortar el caso 2 si hace falta). Los corchetes son lo que se ve en pantalla, no se dice. Las cifras vienen de [HANDOFF.md](../HANDOFF.md), sección 7; si cambian, se actualizan allí y aquí.
 
 ## Guion
 
@@ -20,8 +20,8 @@ Ejemplo: «mi ex me golpea y no me da dinero para mi hijo». Responde con las do
 **[1:20 · Caso 2]**
 Otro: un problema de arriendo. Si faltan datos, pregunta. Máximo cinco preguntas. Si aun así no hay una puerta clara, la remite a una persona.
 
-**[1:35 · Confianza]**
-Y el asesor tiene un panel donde ve qué tan confiables son las respuestas y puede verificarlas él mismo.
+**[1:35 · Confianza y trazabilidad]**
+Y todo es trazable. Cada paso de la respuesta cita la ley, y esa cita se comprueba contra el texto oficial: si una sola frase no aparece, el motor no arranca. El asesor, en su panel, ve qué tan confiables son las respuestas y puede repetir cualquier decisión para verificarla él mismo.
 
 **[1:47 · Cierre]**
 Orientamos, no damos asesoría jurídica. Son sugerencias que se pueden comprobar. ¿A qué puerta toco? Ahora lo sabes.
