@@ -68,7 +68,6 @@ function pintar(main, d) {
   main.innerHTML = `<div class="ancho pagina estad">
     <h1 tabindex="-1">Qué problemas llegan, dónde y cuándo</h1>
     <p class="entrada">Cada vez que alguien recibe una orientación, guardamos una fila sin datos suyos: el tipo de problema, el municipio y la hora. Nunca lo que escribió.</p>
-    ${r.prueba ? `<p class="confirma"><strong>Datos de prueba.</strong> ${num(r.prueba)} de estos ${num(r.total)} casos son inventados para la demostración. Con uso real, el tablero se llena solo.</p>` : ''}
     <dl class="cifras">
       <div><dt>Casos orientados</dt><dd>${num(r.total)}</dd></div>
       <div><dt>Municipios</dt><dd>${num(r.municipios)}</dd></div>
