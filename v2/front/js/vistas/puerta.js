@@ -2,7 +2,7 @@ import { $, e, icono, anunciar, copiar } from '../util.js';
 import { api } from '../api.js';
 import { cuadro, conectarCuadro } from './cuadro.js';
 import { HECHOS, nombreHecho, valorHecho, CANAL } from '../etiquetas.js';
-import { sello, fichas, contarRespaldo } from '../citas.js';
+import { sello, fichas } from '../citas.js';
 
 export const titulo = '¿A qué puerta toco?';
 export const descripcion = 'Cuenta tu problema con tus palabras y te decimos a qué autoridad ir, qué hacer paso a paso y qué norma lo respalda.';
@@ -78,7 +78,7 @@ function empezarDeNuevo(conRelato) {
 function mostrar(o, llamada) {
   if (o.error) return fallo(o, llamada);
   caso.last = o;
-  const alerta = o.protection && !caso.protegido ? burbuja(proteccion(o.protection)) : null;
+  const alerta = o.protection && !caso.protegido ? burbuja(proteccion(o.protection, o.outcome === 'ANSWER')) : null;
   if (alerta) caso.protegido = true;
   if (o.outcome === 'ASK') return preguntar(o);
   const segundos = ((performance.now() - caso.t0) / 1000).toFixed(1);
@@ -111,9 +111,10 @@ function fallo(o, llamada) {
   } else b.querySelector('button')?.focus();
 }
 
-function proteccion(p) {
+// Con respuesta completa los pasos de protección ya salen en «Qué hacer»: aquí solo el aviso y la línea 122, sin repetirlos.
+function proteccion(p, resumida = false) {
   return `<div class="urgente" role="alert"><h2>Primero, tu seguridad</h2><p>${e(p.notice)}</p>
-    ${p.steps.map((s) => `<p class="proteccion-paso"><strong>${e(s.authority)}.</strong> ${e(s.text)}</p>${sello(s.legalBasis)}`).join('')}
+    ${resumida ? '' : p.steps.map((s) => `<p class="proteccion-paso"><strong>${e(s.authority)}.</strong> ${e(s.text)}</p>${sello(s.legalBasis)}`).join('')}
     <p class="urgente__linea">Fiscalía: línea gratuita <a href="tel:122">122</a> desde celular, 24 horas.</p></div>`;
 }
 
@@ -172,7 +173,6 @@ function respuesta(o, segundos) {
       ${a.before ? `<div class="puerta-v2__ruta"><p><strong>Antes:</strong> ${e(a.before.name)}</p>${sello(a.before.legalBasis)}</div>` : ''}
       ${a.next ? `<div class="puerta-v2__ruta"><p><strong>Si no hay acuerdo:</strong> ${e(a.next.name)}</p>${sello(a.next.legalBasis)}</div>` : ''}
       ${a.amount ? `<details class="secundario"><summary>¿Por qué este juez?</summary><p>${e(a.amount.text)}</p>${fichas(a.amount.legalBasis)}</details>` : ''}
-      ${respaldo(o)}
     </div>
     ${o.parallelReview ? '<p class="aviso-paralelo">Por seguridad, una persona del equipo también va a revisar tu caso. Abajo puedes dejar cómo contactarte.</p>' : ''}
     <section class="hoja"><h3>Qué hacer</h3><ol class="pasos-v2">${o.steps.map(paso).join('')}</ol></section>
@@ -206,15 +206,6 @@ function revision(o) {
     <details class="porque secundario"><summary>Lo que entendimos de tu relato</summary>${entendimos(o.facts)}${fichas(o.referral.legalBasis)}</details>
     ${tecnico(o, '')}
   </article>`;
-}
-
-// Línea discreta bajo la autoridad: cuántas citas oficiales respaldan esta respuesta. Lleva a «Por qué…».
-function respaldo(o) {
-  const a = o.authority, c = o.conciliation ?? {};
-  const { citas, normas } = contarRespaldo([o.legalBasis, a.before?.legalBasis, a.next?.legalBasis, a.amount?.legalBasis, c.legalBasis,
-    ...(c.exceptions ?? []).map((x) => x.legalBasis), ...o.steps.map((s) => s.legalBasis)]);
-  if (!citas) return '';
-  return `<p class="respaldo"><span aria-hidden="true">✓ </span>Respaldado por ${citas === 1 ? '1 cita' : `${citas} citas`} de ${normas === 1 ? '1 norma oficial' : `${normas} normas oficiales`}, verificadas palabra por palabra. <button type="button" class="btn-texto respaldo__ver no-imprimir" data-a="porque">Por qué esta respuesta</button></p>`;
 }
 
 function tecnico(o, extra) {

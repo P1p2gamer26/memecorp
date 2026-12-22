@@ -109,6 +109,7 @@ Cada paso de la respuesta lleva un **sello de la norma**, una pastilla siempre v
 - Muestra la ley, el artículo, cuántas citas más respaldan el paso y un ✓.
 - El ✓ significa que la cita se comprobó palabra por palabra contra el texto oficial guardado. El motor no arranca si alguna cita no aparece literal (`v2/rules/sources.mjs`).
 - Al tocar el sello se abre la ficha con la cita exacta. Al pie dice «Copiada tal cual del texto oficial», la fecha de consulta y un enlace al texto oficial.
-- Bajo la autoridad, una línea discreta resume el respaldo: «Respaldado por N citas de M normas oficiales».
+- Ya no hay línea de conteo bajo la autoridad («Respaldado por N citas…»): los sellos de cada paso y «Por qué te dimos esta respuesta» ya muestran el respaldo.
+- Con riesgo y respuesta completa, el aviso «Primero, tu seguridad» solo trae el aviso y la línea 122; los pasos (Comisaría, Fiscalía) salen una sola vez, en «Qué hacer». Si el motor todavía pregunta o remite a una persona, el aviso sí lleva los pasos.
 
 **Regla de diseño:** solo se destacan la puerta, los pasos y los sellos, y la alerta de seguridad cuando aplica. Lo demás va en gris y plegado: por qué, hechos entendidos, datos técnicos y aviso legal.
